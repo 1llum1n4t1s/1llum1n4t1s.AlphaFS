@@ -47,5 +47,7 @@ API は `System.IO` の完全な複製ではない。意図した差異は [READ
 - `SetAccessControl` の既定は DACL だけを書く。所有者、グループ、SACL は `AccessControlSections` を取るオーバーロードで書く。`BackupFileStream` は全セクションを対象とする。
 - `System.Security.Permissions` への直接参照を保つ。`NativeError` が `ERROR_BAD_RECOVERY_POLICY` で投げる `PolicyException` が、このパッケージへ型フォワードされているため。
 - ライブラリに `PlatformTarget` を固定しない。固定すると Arm64 ネイティブのプロセスが読み込めなくなる。テストホストは x64 なので、他のアーキテクチャの動作はテストだけでは保証されない。
+- P/Invoke の対象は System32 の DLL に限る。アプリケーションフォルダーの同名 DLL を読み込まないよう、アセンブリ全体の `DefaultDllImportSearchPaths` で検索先を System32 に固定しているため、それ以外の DLL は見つからない。
+- 内部の処理を OS バージョンで分岐させない。対応 OS では常に同じ経路になり、互換モードで古い OS と報告されたときだけ挙動が変わるため。`OperatingSystem` と `EnumOsName` は利用者向けの公開型として残す。
 
 ビルド、テスト、環境依存テストの扱いは [AGENTS.md](AGENTS.md) に記載する。
