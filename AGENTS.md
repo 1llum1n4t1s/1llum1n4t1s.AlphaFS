@@ -29,7 +29,7 @@ dotnet test tests/AlphaFS.UnitTest/AlphaFS.UnitTest.csproj --filter "FullyQualif
 dotnet pack src/AlphaFS/AlphaFS.csproj -c Release -o artifacts
 ```
 
-Tests use **MSTest 4.x** with Microsoft.Testing.Platform (MTP); the exact package versions are defined in `tests/AlphaFS.UnitTest/AlphaFS.UnitTest.csproj`. Many tests require elevated privileges or specific NTFS/network configurations, so some may skip or fail in non-privileged environments — treat those as environment-dependent rather than regressions.
+Tests use **MSTest 4.x** with Microsoft.Testing.Platform (MTP); the exact package versions are defined in `tests/AlphaFS.UnitTest/AlphaFS.UnitTest.csproj`. Many tests require elevated privileges or specific NTFS/network configurations, so some may skip or fail in non-privileged environments. Treat a failure as environment-dependent only after reproducing the same failure on the base commit (for example `main`) in a separate worktree; otherwise treat it as a regression.
 
 Two environment variables change which tests run:
 
