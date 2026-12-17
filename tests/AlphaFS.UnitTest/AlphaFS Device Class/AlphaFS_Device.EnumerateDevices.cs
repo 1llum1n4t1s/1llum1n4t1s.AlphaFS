@@ -47,13 +47,23 @@ namespace AlphaFS.UnitTest
 
          var tempPath = Environment.MachineName;
          var classCnt = 0;
+         var volumeDeviceCount = 0;
 
          foreach (var deviceClass in EnumMemberToList<Alphaleonis.Win32.Filesystem.DeviceGuid>())
          {
             Console.WriteLine("#{0:000}\tClass: [{1}]", ++classCnt, deviceClass);
 
             foreach (var device in Alphaleonis.Win32.Filesystem.Device.EnumerateDevices(tempPath, deviceClass))
+            {
                UnitTestConstants.Dump(device);
+
+               Assert.StartsWith(@"\\?\", device.DevicePath);
+
+               if (deviceClass == Alphaleonis.Win32.Filesystem.DeviceGuid.Volume)
+               {
+                  volumeDeviceCount++;
+               }
+            }
 
             Console.WriteLine();
          }
@@ -62,6 +72,9 @@ namespace AlphaFS.UnitTest
          {
             UnitTestAssert.InconclusiveBecauseResourcesAreUnavailable();
          }
+
+         // Windows にはシステムボリュームがあるため、ボリュームのデバイスは必ず見つかる。
+         Assert.IsGreaterThan(0, volumeDeviceCount);
       }
 
 

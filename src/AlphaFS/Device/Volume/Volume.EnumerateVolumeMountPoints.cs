@@ -37,14 +37,14 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static IEnumerable<string> EnumerateVolumeMountPoints(string volumeGuid)
       {
-         if (Utils.IsNullOrWhiteSpace(volumeGuid))
+         if (string.IsNullOrWhiteSpace(volumeGuid))
          {
-            throw new ArgumentNullException("volumeGuid");
+            throw new ArgumentNullException(nameof(volumeGuid));
          }
 
          if (!volumeGuid.StartsWith(Path.VolumePrefix + "{", StringComparison.OrdinalIgnoreCase))
          {
-            throw new ArgumentException(Resources.Not_A_Valid_Guid, "volumeGuid");
+            throw new ArgumentException(Resources.Not_A_Valid_Guid, nameof(volumeGuid));
          }
 
 

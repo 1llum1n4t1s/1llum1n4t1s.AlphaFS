@@ -93,9 +93,7 @@ namespace AlphaFS.UnitTest
 
                Console.WriteLine("\tGetUniqueVolumeNameForPath\t: [{0}]", uniqueVolumeNameFromlDriveInputPath);
 
-               Assert.IsNotNull(uniqueVolumeNameFromlDriveInputPath);
-
-               Assert.StartsWith(volumePrefix, uniqueVolumeNameFromlDriveInputPath);
+               Assert.AreEqual(volumeGuidFromLogicalDrive, uniqueVolumeNameFromlDriveInputPath);
             }
 
 

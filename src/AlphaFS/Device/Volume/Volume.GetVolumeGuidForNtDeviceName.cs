@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace Alphaleonis.Win32.Filesystem
@@ -33,8 +32,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// </summary>
       /// <param name="dosDevice">DosDevicePath。例: \Device\HarddiskVolumeX\path\filename.ext。</param>
       /// <returns>変換された DOS パス。</returns>
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Nt")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Nt")]
       public static string GetVolumeGuidForNtDeviceName(string dosDevice)
       {
          return (from drive in Directory.EnumerateLogicalDrivesCore(false, false)

@@ -42,7 +42,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">書き込むファイル。</param>
       /// <param name="contents">ファイルに書き込む行。</param>
@@ -63,7 +62,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">書き込むファイル。</param>
       /// <param name="contents">ファイルに書き込む行。</param>
@@ -86,7 +84,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">書き込むファイル。</param>
       /// <param name="contents">ファイルに書き込む文字列配列。</param>
@@ -107,7 +104,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">書き込むファイル。</param>
       /// <param name="contents">ファイルに書き込む文字列配列。</param>
@@ -132,7 +128,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">書き込むファイル。</param>
       /// <param name="contents">ファイルに書き込む行。</param>
@@ -154,7 +149,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">書き込むファイル。</param>
       /// <param name="contents">ファイルに書き込む行。</param>
@@ -177,7 +171,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">書き込むファイル。</param>
       /// <param name="contents">ファイルに書き込む文字列配列。</param>
@@ -199,7 +192,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">書き込むファイル。</param>
       /// <param name="contents">ファイルに書き込む文字列配列。</param>

@@ -38,9 +38,9 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static string GetVolumePathName(string path)
       {
-         if (Utils.IsNullOrWhiteSpace(path))
+         if (string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentNullException("path");
+            throw new ArgumentNullException(nameof(path));
          }
 
 

@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Security;
 using System.Text;
@@ -28,7 +27,6 @@ using System.Text;
 namespace Alphaleonis.Win32.Filesystem
 {
    /// <summary>[AlphaFS] 指定されたディレクトリ内のファイルに関する情報を格納します。ディレクトリハンドルに使用されます。</summary>
-   [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dir")]
    [Serializable]
    [SecurityCritical]
    public sealed class FileIdBothDirectoryInfo

@@ -42,11 +42,18 @@ namespace AlphaFS.UnitTest
       }
 
 
+      /// <summary>環境変数が有効に設定されているかどうか。未設定・空白・"0"・"false" は無効。</summary>
+      private static bool IsEnvironmentFlagEnabled(string variable)
+      {
+         var value = Environment.GetEnvironmentVariable(variable);
+
+         return !string.IsNullOrWhiteSpace(value) && !value.Equals("0", StringComparison.OrdinalIgnoreCase) && !value.Equals("false", StringComparison.OrdinalIgnoreCase);
+      }
+
+
       private static bool DetectNetworkShare()
       {
-         var skip = Environment.GetEnvironmentVariable(SkipNetworkTestsVariable);
-
-         if (!string.IsNullOrWhiteSpace(skip) && !skip.Equals("0", StringComparison.OrdinalIgnoreCase) && !skip.Equals("false", StringComparison.OrdinalIgnoreCase))
+         if (IsEnvironmentFlagEnabled(SkipNetworkTestsVariable))
          {
             return false;
          }
@@ -93,9 +100,7 @@ namespace AlphaFS.UnitTest
       /// </remarks>
       public static void RequireMachineStateOptIn(string what)
       {
-         var enabled = Environment.GetEnvironmentVariable(EnableMachineStateTestsVariable);
-
-         if (string.IsNullOrWhiteSpace(enabled) || enabled.Equals("0", StringComparison.OrdinalIgnoreCase) || enabled.Equals("false", StringComparison.OrdinalIgnoreCase))
+         if (!IsEnvironmentFlagEnabled(EnableMachineStateTestsVariable))
          {
             Assert.Inconclusive(string.Format(CultureInfo.CurrentCulture,
                "{0} はマシン全体の状態を恒久的に変更し取り消せないため skip しました。実行するには環境変数 {1} を 1 に設定してください。", what, EnableMachineStateTestsVariable));

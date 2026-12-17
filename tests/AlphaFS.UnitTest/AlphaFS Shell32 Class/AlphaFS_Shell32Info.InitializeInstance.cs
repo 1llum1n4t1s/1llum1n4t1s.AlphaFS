@@ -43,9 +43,13 @@ namespace AlphaFS.UnitTest
          {
             var file = tempRoot.RandomTxtFileFullPath;
 
-            var shell32Info = new Alphaleonis.Win32.Filesystem.Shell32Info(file);
-            
-            Assert.IsNotNull(shell32Info);
+            using var shell32Info = new Alphaleonis.Win32.Filesystem.Shell32Info(file);
+
+            var expectedFullPath = isNetwork
+               ? Alphaleonis.Win32.Filesystem.Path.LongPathUncPrefix + file.Substring(2)
+               : Alphaleonis.Win32.Filesystem.Path.LongPathPrefix + file;
+
+            Assert.AreEqual(expectedFullPath, shell32Info.FullPath);
 
             UnitTestConstants.Dump(shell32Info);
          }

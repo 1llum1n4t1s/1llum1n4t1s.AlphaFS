@@ -12,7 +12,6 @@
     <PackageId>1llum1n4t1s.AlphaFS</PackageId>
     <Title>1llum1n4t1s.AlphaFS</Title>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
     <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
     <Product>1llum1n4t1s.AlphaFS</Product>
     <Description>AlphaFS is a .NET library providing more complete Win32 file system functionality to the .NET platform than the standard System.IO classes. Features highlights: creating hardlinks, accessing hidden volumes, enumeration of volumes, transactional file operations and much more.</Description>
@@ -58,11 +57,10 @@
     <!-- CAS 由来の型 (SecurityPermission / PermissionSet / FileIOPermission 等) は使っていないが、
          NativeError が ERROR_BAD_RECOVERY_POLICY に対して投げる System.Security.Policy.PolicyException
          がこのパッケージへ型フォワードされているため、参照は必須。削除すると CS1069 でビルドできない。 -->
-    <PackageReference Include="System.Security.Permissions" Version="11.0.0" />
+    <PackageReference Include="System.Security.Permissions" Version="11.0.1" />
   </ItemGroup>
-  <!-- インクリメンタルビルドを毎回破壊する CleanBinObjBeforeBuild は削除。
-       クリーンビルドが必要な場合は `dotnet clean` を明示的に実行する。 -->
-  <Target Name="GenerateAppIcon" BeforeTargets="BeforeBuild"
+  <!-- app.ico はコミット済みなので、GitHub Actions では作り直さない。 -->
+  <Target Name="GenerateAppIcon" BeforeTargets="BeforeBuild" Condition="'$(GITHUB_ACTIONS)' != 'true'"
           Inputs="$(MSBuildThisFileDirectory)..\..\icon\app_icon.png;$(MSBuildThisFileDirectory)..\..\icon\generate_icon.ps1"
           Outputs="$(MSBuildThisFileDirectory)..\..\icon\app.ico">
     <Exec Command="pwsh -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\..\icon\generate_icon.ps1&quot;" WorkingDirectory="$(MSBuildThisFileDirectory)..\.." />

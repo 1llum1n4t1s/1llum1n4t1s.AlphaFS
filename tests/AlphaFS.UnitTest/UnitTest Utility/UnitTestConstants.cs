@@ -53,7 +53,7 @@ namespace AlphaFS.UnitTest
       /// </remarks>
       public static bool DivergesFromSystemIo(string path)
       {
-         if (Alphaleonis.Utils.IsNullOrWhiteSpace(path))
+         if (string.IsNullOrWhiteSpace(path))
          {
             return false;
          }

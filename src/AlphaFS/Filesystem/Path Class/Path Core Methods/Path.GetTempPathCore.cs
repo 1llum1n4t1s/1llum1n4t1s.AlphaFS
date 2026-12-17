@@ -33,7 +33,7 @@ namespace Alphaleonis.Win32.Filesystem
       {
          var tempPath = System.IO.Path.GetTempPath();
 
-         return !Utils.IsNullOrWhiteSpace(combinePath) ? CombineCore(false, tempPath, combinePath) : tempPath;
+         return !string.IsNullOrWhiteSpace(combinePath) ? CombineCore(false, tempPath, combinePath) : tempPath;
       }
    }
 }

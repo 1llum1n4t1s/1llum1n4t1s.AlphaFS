@@ -47,7 +47,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static string LocalToUncCore(string localPath, GetFullPathOptions fullPathOptions, PathFormat pathFormat)
       {
-         if (Utils.IsNullOrWhiteSpace(localPath))
+         if (string.IsNullOrWhiteSpace(localPath))
          {
             return null;
          }
@@ -63,7 +63,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          if (addTrailingDirectorySeparator && removeTrailingDirectorySeparator)
          {
-            throw new ArgumentException(Resources.GetFullPathOptions_Add_And_Remove_DirectorySeparator_Invalid, "fullPathOptions");
+            throw new ArgumentException(Resources.GetFullPathOptions_Add_And_Remove_DirectorySeparator_Invalid, nameof(fullPathOptions));
          }
 
 
@@ -93,7 +93,7 @@ namespace Alphaleonis.Win32.Filesystem
 
             var drive = GetPathRoot(returnUncPath, false);
 
-            if (Utils.IsNullOrWhiteSpace(drive))
+            if (string.IsNullOrWhiteSpace(drive))
             {
                return returnUncPath;
             }
@@ -103,14 +103,14 @@ namespace Alphaleonis.Win32.Filesystem
 
 
             // ネットワーク共有。
-            if (!Utils.IsNullOrWhiteSpace(remoteInfo.lpUniversalName))
+            if (!string.IsNullOrWhiteSpace(remoteInfo.lpUniversalName))
             {
                return getAsLongPath ? GetLongPathCore(remoteInfo.lpUniversalName, fullPathOptions) : GetRegularPathCore(remoteInfo.lpUniversalName, fullPathOptions, false);
             }
 
 
             // ネットワークルート。
-            if (!Utils.IsNullOrWhiteSpace(remoteInfo.lpConnectionName))
+            if (!string.IsNullOrWhiteSpace(remoteInfo.lpConnectionName))
             {
                return getAsLongPath ? GetLongPathCore(remoteInfo.lpConnectionName, fullPathOptions) : GetRegularPathCore(remoteInfo.lpConnectionName, fullPathOptions, false);
             }

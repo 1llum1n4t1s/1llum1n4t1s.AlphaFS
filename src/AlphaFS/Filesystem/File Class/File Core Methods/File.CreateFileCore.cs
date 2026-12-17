@@ -100,7 +100,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          using (var securityAttributes = new Security.NativeMethods.SecurityAttributes(fileSecurity))
          {
-            var safeHandle = transaction == null || !NativeMethods.IsAtLeastWindowsVista
+            var safeHandle = transaction == null
 
                // CreateFile() / CreateFileTransacted()
                // 2013-01-13: MSDNはLongPathの使用を確認しています。

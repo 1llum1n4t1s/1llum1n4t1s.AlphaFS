@@ -44,21 +44,15 @@ namespace Alphaleonis.Win32.Network
       Device = 2,
 
       /// <summary>プロセス間通信 (IPC).</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Ipc")]
       Ipc = 3,
 
       /// <summary>A cluster share.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Fs")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Fs")]
       ClusterFs = 33554432,
 
       /// <summary>A Scale-Out cluster share.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Fs")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Fs")]
       ClusterSoFs = 67108864,
 
       /// <summary>A DFS share in a cluster.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       ClusterDfs = 134217728,
 
 

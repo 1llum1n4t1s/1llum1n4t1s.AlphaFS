@@ -179,7 +179,7 @@ namespace Alphaleonis.Win32.Filesystem
          if ((moveOptions & MoveOptions.DelayUntilReboot) != 0)
 
          {
-            throw new ArgumentException("The DelayUntilReboot flag is invalid for this method.", "moveOptions");
+            throw new ArgumentException("The DelayUntilReboot flag is invalid for this method.", nameof(moveOptions));
          }
 
 
@@ -220,7 +220,7 @@ namespace Alphaleonis.Win32.Filesystem
          if ((moveOptions & MoveOptions.DelayUntilReboot) != 0)
 
          {
-            throw new ArgumentException("The DelayUntilReboot flag is invalid for this method.", "moveOptions");
+            throw new ArgumentException("The DelayUntilReboot flag is invalid for this method.", nameof(moveOptions));
          }
 
 

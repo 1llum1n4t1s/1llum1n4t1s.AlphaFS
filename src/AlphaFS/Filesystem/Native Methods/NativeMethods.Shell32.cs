@@ -20,12 +20,9 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
-using System.Security;
 using System.Text;
 
 namespace Alphaleonis.Win32.Filesystem
@@ -38,8 +35,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// <returns>この関数が成功した場合、S_OK を返します。それ以外の場合、HRESULT エラーコードを返します。</returns>
       /// <remarks>サポートされる最小クライアント: Windows 2000 Professional, Windows XP [デスクトップアプリのみ]</remarks>
       /// <remarks>サポートされる最小サーバー: Windows 2000 Server [デスクトップアプリのみ]</remarks>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode), SuppressUnmanagedCodeSecurity]
+      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode)]
       [return: MarshalAs(UnmanagedType.U4)]
       internal static extern uint AssocCreate(Guid clsid, ref Guid riid, out IntPtr ppv);
 
@@ -47,8 +43,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// <returns>戻り値の型: HRESULT。S_OK、E_POINTER、S_FALSE を含む標準 COM エラー値を返します。</returns>
       /// <remarks>サポートされる最小クライアント: Windows 2000 Professional</remarks>
       /// <remarks>サポートされる最小サーバー: Windows 2000 Server</remarks>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "AssocQueryStringW"), SuppressUnmanagedCodeSecurity]
+      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "AssocQueryStringW")]
       [return: MarshalAs(UnmanagedType.U4)]
       internal static extern uint AssocQueryString(Shell32.AssociationAttributes flags, Shell32.AssociationString str, [MarshalAs(UnmanagedType.LPWStr)] string pszAssoc, [MarshalAs(UnmanagedType.LPWStr)] string pszExtra, StringBuilder pszOut, [MarshalAs(UnmanagedType.U4)] out uint pcchOut);
 
@@ -196,8 +191,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// </remarks>
       /// <remarks>サポートされる最小クライアント: Windows 2000 Professional</remarks>
       /// <remarks>サポートされる最小サーバー: Windows 2000 Server</remarks>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("Shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "PathFileExistsW"), SuppressUnmanagedCodeSecurity]
+      [DllImport("Shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "PathFileExistsW")]
       [return: MarshalAs(UnmanagedType.Bool)]
       internal static extern bool PathFileExists([MarshalAs(UnmanagedType.LPWStr)] string pszPath);
 
@@ -208,8 +202,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// </returns>
       /// <remarks>サポートされる最小クライアント: Windows 2000 Professional, Windows XP [デスクトップアプリのみ]</remarks>
       /// <remarks>サポートされる最小サーバー: Windows 2000 Server [デスクトップアプリのみ]</remarks>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "PathCreateFromUrlW"), SuppressUnmanagedCodeSecurity]
+      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "PathCreateFromUrlW")]
       [return: MarshalAs(UnmanagedType.U4)]
       internal static extern uint PathCreateFromUrl([MarshalAs(UnmanagedType.LPWStr)] string pszUrl, StringBuilder pszPath, [MarshalAs(UnmanagedType.U4)] ref uint pcchPath, [MarshalAs(UnmanagedType.U4)] uint dwFlags);
 
@@ -220,8 +213,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// </returns>
       /// <remarks>サポートされる最小クライアント: Windows Vista [デスクトップアプリのみ]</remarks>
       /// <remarks>サポートされる最小サーバー: Windows Server 2008 [デスクトップアプリのみ]</remarks>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode), SuppressUnmanagedCodeSecurity]
+      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode)]
       [return: MarshalAs(UnmanagedType.U4)]
       internal static extern uint PathCreateFromUrlAlloc([MarshalAs(UnmanagedType.LPWStr)] string pszIn, out StringBuilder pszPath, [MarshalAs(UnmanagedType.U4)] uint dwFlags);
 
@@ -236,8 +228,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// </remarks>
       /// <remarks>サポートされる最小クライアント: Windows 2000 Professional, Windows XP [デスクトップアプリのみ]</remarks>
       /// <remarks>サポートされる最小サーバー: Windows 2000 Server [デスクトップアプリのみ]</remarks>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "UrlCreateFromPathW"), SuppressUnmanagedCodeSecurity]
+      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "UrlCreateFromPathW")]
       [return: MarshalAs(UnmanagedType.U4)]
       internal static extern uint UrlCreateFromPath([MarshalAs(UnmanagedType.LPWStr)] string pszPath, StringBuilder pszUrl, ref uint pcchUrl, [MarshalAs(UnmanagedType.U4)] uint dwFlags);
 
@@ -251,8 +242,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// </returns>
       /// <remarks>サポートされる最小クライアント: Windows 2000 Professional, Windows XP [デスクトップアプリのみ]</remarks>
       /// <remarks>サポートされる最小サーバー: Windows 2000 Server [デスクトップアプリのみ]</remarks>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "UrlIsW"), SuppressUnmanagedCodeSecurity]
+      [DllImport("shlwapi.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "UrlIsW")]
       [return: MarshalAs(UnmanagedType.Bool)]
       internal static extern bool UrlIs([MarshalAs(UnmanagedType.LPWStr)] string pszUrl, Shell32.UrlType urlIs);
 
@@ -262,7 +252,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>アイコンを破棄し、アイコンが占有していたメモリを解放します。</summary>
       /// <remarks>サポートされる最小クライアント: Windows XP [デスクトップアプリのみ]</remarks>
       /// <remarks>サポートされる最小サーバー: Windows 2000 Server [デスクトップアプリのみ]</remarks>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
       [DllImport("user32.dll", SetLastError = false)]
       [return: MarshalAs(UnmanagedType.Bool)]
       internal static extern bool DestroyIcon(IntPtr hIcon);
@@ -272,8 +261,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// <remarks>この関数はバックグラウンドスレッドから呼び出す必要があります。そうしないと、UI が応答しなくなる可能性があります。</remarks>
       /// <remarks>サポートされる最小クライアント: Windows 2000 Professional [デスクトップアプリのみ]</remarks>
       /// <remarks>サポートされる最小サーバー: Windows 2000 Server [デスクトップアプリのみ]</remarks>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("shell32.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "SHGetFileInfoW"), SuppressUnmanagedCodeSecurity]
+      [DllImport("shell32.dll", SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "SHGetFileInfoW")]
       internal static extern IntPtr ShGetFileInfo([MarshalAs(UnmanagedType.LPWStr)] string pszPath, FileAttributes dwFileAttributes, [MarshalAs(UnmanagedType.Struct)] out Shell32.FileInfo psfi, [MarshalAs(UnmanagedType.U4)] uint cbFileInfo, [MarshalAs(UnmanagedType.U4)] Shell32.FileAttributes uFlags);
    }
 }

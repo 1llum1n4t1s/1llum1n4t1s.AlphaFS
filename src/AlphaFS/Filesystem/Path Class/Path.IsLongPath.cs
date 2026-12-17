@@ -30,11 +30,11 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>[AlphaFS] 指定されたパスが <see cref="LongPathPrefix"/> または <see cref="LongPathUncPrefix"/> で始まるかどうかを判定します。</summary>
       /// <returns>指定されたパスに長いパス（UNC）プレフィックスがある場合は <c>true</c>、それ以外は <c>false</c>。</returns>
       /// <param name="path">ファイルまたはディレクトリへのパス。</param>
-      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "Utils.IsNullOrWhiteSpace validates arguments.")]
+      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "string.IsNullOrWhiteSpace validates arguments.")]
       [SecurityCritical]
       public static bool IsLongPath(string path)
       {
-         return !Utils.IsNullOrWhiteSpace(path) && (path.StartsWith(LongPathUncPrefix, StringComparison.OrdinalIgnoreCase) || path.StartsWith(LongPathPrefix, StringComparison.Ordinal));
+         return !string.IsNullOrWhiteSpace(path) && (path.StartsWith(LongPathUncPrefix, StringComparison.OrdinalIgnoreCase) || path.StartsWith(LongPathPrefix, StringComparison.Ordinal));
       }
    }
 }

@@ -21,7 +21,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security;
 
@@ -62,22 +61,10 @@ namespace Alphaleonis.Win32.Filesystem
 
          if (fromEnvironment)
          {
-            var drivesEnv = isReady
-               ? Environment.GetLogicalDrives().Where(ld => File.ExistsCore(null, true, ld, PathFormat.FullPath))
-               : Environment.GetLogicalDrives().Select(ld => ld);
-
-            foreach (var drive in drivesEnv)
+            foreach (var drive in Environment.GetLogicalDrives())
             {
                // Optionally check Drive .IsReady.
-               if (isReady)
-               {
-                  if (File.ExistsCore(null, true, drive, PathFormat.FullPath))
-                  {
-                     yield return new DriveInfo(drive);
-                  }
-               }
-
-               else
+               if (!isReady || File.ExistsCore(null, true, drive, PathFormat.FullPath))
                {
                   yield return new DriveInfo(drive);
                }
@@ -99,22 +86,7 @@ namespace Alphaleonis.Win32.Filesystem
 
 
          var drives = driveBitmask;
-         var count = 0;
-         while (drives != 0)
-         {
-            if ((drives & 1) != 0)
-            {
-               ++count;
-            }
-
-            drives >>= 1;
-         }
-
-         var result = new string[count];
          char[] root = {'A', Path.VolumeSeparatorChar};
-
-         drives = driveBitmask;
-         count = 0;
 
          while (drives != 0)
          {
@@ -135,8 +107,6 @@ namespace Alphaleonis.Win32.Filesystem
                   // Ready or not.
                   yield return new DriveInfo(drive);
                }
-
-               result[count++] = drive;
             }
 
             drives >>= 1;

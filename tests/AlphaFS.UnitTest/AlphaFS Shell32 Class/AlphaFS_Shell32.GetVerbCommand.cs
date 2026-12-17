@@ -58,7 +58,7 @@ namespace AlphaFS.UnitTest
 
 
          // "open" 動詞は .txt に必ず関連付けられているので、実行可能ファイルを指すコマンドが返るはず。
-         Assert.IsFalse(Alphaleonis.Utils.IsNullOrWhiteSpace(result), "The \"open\" verb command is empty, but is expected not to.");
+         Assert.IsFalse(string.IsNullOrWhiteSpace(result), "The \"open\" verb command is empty, but is expected not to.");
          Assert.Contains(".exe", result, StringComparison.OrdinalIgnoreCase);
 
 
@@ -68,7 +68,7 @@ namespace AlphaFS.UnitTest
 
 
          // "print" 動詞は関連付けられたアプリによっては存在しない。存在する場合だけ形式を検証する。
-         if (!Alphaleonis.Utils.IsNullOrWhiteSpace(result))
+         if (!string.IsNullOrWhiteSpace(result))
          {
             Assert.Contains(".exe", result, StringComparison.OrdinalIgnoreCase);
          }

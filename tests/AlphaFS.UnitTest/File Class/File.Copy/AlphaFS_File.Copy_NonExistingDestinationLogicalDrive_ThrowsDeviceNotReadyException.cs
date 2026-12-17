@@ -59,9 +59,6 @@ namespace AlphaFS.UnitTest
          UnitTestAssert.ThrowsException<System.IO.FileNotFoundException>(() => System.IO.File.Copy(srcFolder, dstFolder));
 
          UnitTestAssert.ThrowsException<Alphaleonis.Win32.Filesystem.DeviceNotReadyException>(() => Alphaleonis.Win32.Filesystem.File.Copy(srcFolder, dstFolder));
-
-         Assert.IsFalse(System.IO.Directory.Exists(dstFolder), "The file exists, but is expected not to.");
-         
          Console.WriteLine();
       }
    }

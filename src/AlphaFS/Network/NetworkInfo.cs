@@ -21,8 +21,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 
 namespace Alphaleonis.Win32.Network
 {
@@ -76,8 +74,7 @@ namespace Alphaleonis.Win32.Network
 
       private void ThrowIfDisposed()
       {
-         if (null == _network)
-            throw new ObjectDisposedException(GetType().FullName);
+         ObjectDisposedException.ThrowIf(null == _network, this);
       }
 
       #endregion // プライベートヘルパー
@@ -231,7 +228,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>ネットワークの一意の識別子を取得します。このプロパティの値はキャッシュされません。</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "ID")]
       public Guid NetworkId
       {
          get { ThrowIfDisposed(); return _network.GetNetworkId(); }

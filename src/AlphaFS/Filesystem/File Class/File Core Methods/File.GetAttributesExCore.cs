@@ -38,7 +38,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="path">ファイルまたはディレクトリへのパス。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
       /// <param name="returnErrorOnNotFound"></param>
-      [SuppressMessage("Microsoft.Interoperability", "CA1404:CallGetLastErrorImmediatelyAfterPInvoke", Justification = "Marshal.GetLastWin32Error() is manipulated.")]
       [SecurityCritical]
       internal static T GetAttributesExCore<T>(KernelTransaction transaction, string path, PathFormat pathFormat, bool returnErrorOnNotFound)
       {
@@ -122,7 +121,7 @@ namespace Alphaleonis.Win32.Filesystem
          {
             using (new NativeMethods.ChangeErrorMode(NativeMethods.ErrorMode.FailCriticalErrors))
             {
-               if (!(null == transaction || !NativeMethods.IsAtLeastWindowsVista
+               if (!(null == transaction
 
                   // GetFileAttributesEx() / GetFileAttributesTransacted()
                   // 2013-01-13: MSDNはLongPathの使用を確認しています。

@@ -42,9 +42,9 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static string GetUniqueVolumeNameForPath(string volumePathName)
       {
-         if (Utils.IsNullOrWhiteSpace(volumePathName))
+         if (string.IsNullOrWhiteSpace(volumePathName))
          {
-            throw new ArgumentNullException("volumePathName");
+            throw new ArgumentNullException(nameof(volumePathName));
          }
 
          try

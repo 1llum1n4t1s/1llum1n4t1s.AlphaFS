@@ -19,14 +19,11 @@
  *  THE SOFTWARE. 
  */
 
-using System.Diagnostics.CodeAnalysis;
-
 namespace Alphaleonis.Win32.Network
 {
    /// <summary>DFS 名前空間内の DFS ルートまたはリンクターゲット、または DFS クライアントが管理するキャッシュからの情報を含みます。
    /// <para>このクラスは継承できません。</para>
    /// </summary>
-   [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
    public sealed class DfsStorageInfo
    {
       #region コンストラクター

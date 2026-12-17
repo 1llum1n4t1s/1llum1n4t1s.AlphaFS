@@ -19,9 +19,7 @@
  *  THE SOFTWARE. 
  */
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
-using System.Security;
 
 namespace Alphaleonis.Win32.Filesystem
 {
@@ -44,8 +42,7 @@ namespace Alphaleonis.Win32.Filesystem
       ///   これは、ハンドルを二重に閉じた場合、または FindClose 関数を呼び出す代わりに FindFirstFile 関数が返したハンドルに対して
       ///   CloseHandle を呼び出した場合に発生する可能性があります。</para>
       /// </returns>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("kernel32.dll", SetLastError = false, CharSet = CharSet.Unicode), SuppressUnmanagedCodeSecurity]
+      [DllImport("kernel32.dll", SetLastError = false, CharSet = CharSet.Unicode)]
       [return: MarshalAs(UnmanagedType.Bool)]
       internal static extern bool CloseHandle(IntPtr hObject);
    }

@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Alphaleonis.Win32.Filesystem;
 
@@ -70,7 +69,6 @@ namespace Alphaleonis.Win32.Network
       #region プロパティ
 
       /// <summary>ローカルまたはリモートホスト。</summary>
-      [SuppressMessage("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
       [Obsolete("Use HostName")]
       public string Host { get; private set; }
 
@@ -90,7 +88,6 @@ namespace Alphaleonis.Win32.Network
       public long TotalUsers { get; private set; }
 
       /// <summary>接続が確立されてからの秒数を指定します。</summary>
-      [SuppressMessage("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
       [Obsolete("Use ConnectedTime property.")]
       public long ConnectedSeconds { get; private set; }
 

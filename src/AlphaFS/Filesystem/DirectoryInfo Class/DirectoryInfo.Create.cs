@@ -19,7 +19,6 @@
  *  THE SOFTWARE. 
  */
 
-using System.Diagnostics.CodeAnalysis;
 using System.Security;
 using System.Security.AccessControl;
 
@@ -44,7 +43,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary><see cref="DirectorySecurity"/> オブジェクトを使用してディレクトリを作成します。</summary>
       /// <param name="directorySecurity">ディレクトリに適用するアクセス制御。</param>
       /// <remarks>ディレクトリが既に存在する場合、このメソッドは何もしません。</remarks>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public void Create(DirectorySecurity directorySecurity)
       {
@@ -60,7 +58,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>[AlphaFS] ディレクトリを作成します。</summary>
       /// <param name="compress"><c>true</c> の場合、NTFS 圧縮を使用してディレクトリを圧縮します。</param>
       /// <remarks>ディレクトリが既に存在する場合、このメソッドは何もしません。</remarks>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public DirectoryInfo Create(bool compress)
       {
@@ -77,7 +74,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="directorySecurity">ディレクトリに適用するアクセス制御。</param>
       /// <param name="compress"><c>true</c> の場合、NTFS 圧縮を使用してディレクトリを圧縮します。</param>
       /// <remarks>ディレクトリが既に存在する場合、このメソッドは何もしません。</remarks>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public DirectoryInfo Create(DirectorySecurity directorySecurity, bool compress)
       {

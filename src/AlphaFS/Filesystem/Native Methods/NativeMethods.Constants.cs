@@ -26,10 +26,6 @@ namespace Alphaleonis.Win32.Filesystem
 {
    internal static partial class NativeMethods
    {
-      public static readonly bool IsAtLeastWindows8 = OperatingSystem.IsAtLeast(OperatingSystem.EnumOsName.Windows8);
-      public static readonly bool IsAtLeastWindows7 = OperatingSystem.IsAtLeast(OperatingSystem.EnumOsName.Windows7);
-      public static readonly bool IsAtLeastWindowsVista = OperatingSystem.IsAtLeast(OperatingSystem.EnumOsName.WindowsVista);
-
       /// <summary>FindFirstFileEx 関数がショートファイル名を照会せず、列挙速度全体を向上させます。
       /// <para>&#160;</para>
       /// <remarks>
@@ -38,11 +34,11 @@ namespace Alphaleonis.Win32.Filesystem
       /// <para>この値は Windows Server 2008 R2 および Windows 7 以降でサポートされます。</para>
       /// </remarks>
       /// </summary>
-      public static readonly FINDEX_INFO_LEVELS FindexInfoLevel = IsAtLeastWindows7 ? FINDEX_INFO_LEVELS.Basic : FINDEX_INFO_LEVELS.Standard;
+      public static readonly FINDEX_INFO_LEVELS FindexInfoLevel = FINDEX_INFO_LEVELS.Basic;
 
       /// <summary>ディレクトリクエリにより大きなバッファを使用し、検索操作のパフォーマンスを向上させます。</summary>
       /// <remarks>この値は Windows Server 2008 R2 および Windows 7 以降でサポートされます。</remarks>
-      public static readonly FIND_FIRST_EX_FLAGS UseLargeCache = IsAtLeastWindows7 ? FIND_FIRST_EX_FLAGS.LARGE_FETCH : FIND_FIRST_EX_FLAGS.NONE;
+      public static readonly FIND_FIRST_EX_FLAGS UseLargeCache = FIND_FIRST_EX_FLAGS.LARGE_FETCH;
 
       /// <summary>DefaultFileBufferSize = 65536; ファイルの読み書きに使用されるデフォルトのバッファサイズ。</summary>
       public const int DefaultFileBufferSize = 65536;

@@ -19,36 +19,27 @@
  *  THE SOFTWARE. 
  */
 
-using System.Diagnostics.CodeAnalysis;
-
 namespace Alphaleonis.Win32.Network
 {
    /// <summary>DFS ターゲット優先度クラス設定の可能なセットを定義します.</summary>
-   [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
    public enum DfsTargetPriorityClass
    {
       /// <summary>The priority class is not valid.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       DfsInvalidPriorityClass = -1,
 
       /// <summary>The middle or "normal" site cost priority class for a DFS target.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       DfsSiteCostNormalPriorityClass = 0,
 
       /// <summary>The highest priority class for a DFS target. Targets assigned this class receive global preference.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       DfsGlobalHighPriorityClass = 1,
 
       /// <summary>The highest site cost priority class for a DFS target. Targets assigned this class receive the most preference among targets of the same site cost for a given DFS client.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       DfsSiteCostHighPriorityClass = 2,
 
       /// <summary>The lowest site cost priority class for a DFS target. Targets assigned this class receive the least preference among targets of the same site cost for a given DFS client.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       DfsSiteCostLowPriorityClass = 3,
 
       /// <summary>The lowest level of priority class for a DFS target. Targets assigned this class receive the least preference globally.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       DfsGlobalLowPriorityClass = 4
    }
 }

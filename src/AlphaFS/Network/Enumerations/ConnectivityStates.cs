@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Alphaleonis.Win32.Network
 {
@@ -32,35 +31,27 @@ namespace Alphaleonis.Win32.Network
       None = 0,
 
       /// <summary>ネットワークへの接続はありますが、サービスは IPv4 ネットワークトラフィックを検出できません.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Pv")]
       IPv4NoTraffic = 1,
 
       /// <summary>ネットワークへの接続はありますが、サービスは IPv6 ネットワークトラフィックを検出できません.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Pv")]
       IPv6NoTraffic = 2,
 
       /// <summary>IPv4 プロトコルを使用してローカルサブネットへの接続があります.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Pv")]
       IPv4Subnet = 16,
 
       /// <summary>IPv4 プロトコルを使用してルーティングされたネットワークへの接続があります.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Pv")]
       IPv4LocalNetwork = 32,
 
       /// <summary>There is connectivity to the Internet using the IPv4 protocol.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Pv")]
       IPv4Internet = 64,
 
       /// <summary>IPv6 プロトコルを使用してローカルサブネットへの接続があります.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Pv")]
       IPv6Subnet = 256,
 
       /// <summary>IPv6 プロトコルを使用してローカルネットワークへの接続があります.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Pv")]
       IPv6LocalNetwork = 512,
 
       /// <summary>There is connectivity to the Internet using the IPv6 protocol.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Pv")]
       IPv6Internet = 1024
    }
 }

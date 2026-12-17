@@ -19,8 +19,6 @@
  *  THE SOFTWARE. 
  */
 
-using System.Collections.ObjectModel;
-using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security;
 
@@ -31,7 +29,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static long FindAllStreamsCore(KernelTransaction transaction, string pathLp)
       {
-         var streamSizes = new Collection<long>();
+         long totalSize = 0;
 
          using (var buffer = new SafeGlobalMemoryBufferHandle(Marshal.SizeOf<NativeMethods.WIN32_FIND_STREAM_DATA>()))
          using (var safeFindFileHandle = FindFirstStreamNative(transaction, pathLp, buffer))
@@ -40,7 +38,8 @@ namespace Alphaleonis.Win32.Filesystem
             {
                while (true)
                {
-                  streamSizes.Add(buffer.PtrToStructure<NativeMethods.WIN32_FIND_STREAM_DATA>(0).StreamSize);
+                  // WIN32_FIND_STREAM_DATA の先頭フィールドが StreamSize。名前は使わないため構造体へは変換しない。
+                  totalSize = checked(totalSize + buffer.ReadInt64(0));
 
                   var success = NativeMethods.FindNextStreamW(safeFindFileHandle, buffer);
 
@@ -59,7 +58,7 @@ namespace Alphaleonis.Win32.Filesystem
             }
          }
          
-         return streamSizes.Sum();
+         return totalSize;
       }
    }
 }

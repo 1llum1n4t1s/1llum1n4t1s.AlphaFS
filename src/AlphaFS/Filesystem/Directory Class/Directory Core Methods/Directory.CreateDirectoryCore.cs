@@ -55,16 +55,20 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static DirectoryInfo CreateDirectoryCore(bool returnNull, KernelTransaction transaction, string path, string templatePath, ObjectSecurity directorySecurity, bool compress, PathFormat pathFormat)
       {
+         ArgumentNullException.ThrowIfNull(path);
+
+
          var longPath = path;
+
+         // LongFullPath は正規化を通らないため、空文字はここで他の PathFormat と同じ例外にする。
+         if (pathFormat == PathFormat.LongFullPath && path.Length == 0)
+         {
+            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, nameof(path));
+         }
+
 
          if (pathFormat != PathFormat.LongFullPath)
          {
-            if (null == path)
-            {
-               throw new ArgumentNullException("path");
-            }
-
-
             Path.CheckSupportedPathFormat(path, true, true);
             Path.CheckSupportedPathFormat(templatePath, true, true);
 
@@ -94,7 +98,7 @@ namespace Alphaleonis.Win32.Filesystem
          }
 
 
-         var templatePathLp = Utils.IsNullOrWhiteSpace(templatePath)
+         var templatePathLp = string.IsNullOrWhiteSpace(templatePath)
             ? null
             : Path.GetExtendedLengthPathCore(transaction, templatePath, pathFormat, GetFullPathOptions.TrimEnd | GetFullPathOptions.RemoveTrailingDirectorySeparator);
          
@@ -111,7 +115,7 @@ namespace Alphaleonis.Win32.Filesystem
             // CreateDirectory() / CreateDirectoryEx()
             // 2013-01-13: MSDN confirms LongPath usage.
 
-            if (!(transaction == null || !NativeMethods.IsAtLeastWindowsVista
+            if (!(transaction == null
 
                    ? (templatePathLp == null
 
@@ -191,7 +195,7 @@ namespace Alphaleonis.Win32.Filesystem
          var rootLength = Path.GetRootLength(path, false);
          if (length == 2 && Path.IsDVsc(path[1], false))
          {
-            throw new ArgumentException(Resources.Cannot_Create_Directory, "path");
+            throw new ArgumentException(Resources.Cannot_Create_Directory, nameof(path));
          }
 
 

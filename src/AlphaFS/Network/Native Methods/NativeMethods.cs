@@ -20,9 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
-using System.Net;
 
 namespace Alphaleonis.Win32.Network
 {
@@ -38,28 +35,7 @@ namespace Alphaleonis.Win32.Network
 
       #region GetComputerDomain
 
-      internal static readonly string ComputerDomain = GetComputerDomain();
-
-      [SuppressMessage("Microsoft.Design", "CA1031:DoNotCatchGeneralExceptionTypes")]
-      private static string GetComputerDomain(bool fdqn = false)
-      {
-         var domain = Environment.UserDomainName;
-         var machine = Environment.MachineName.ToUpper(CultureInfo.InvariantCulture);
-
-         try
-         {
-            if (fdqn)
-            {
-               domain = Dns.GetHostEntry("LocalHost").HostName.ToUpper(CultureInfo.InvariantCulture).Replace(machine + ".", string.Empty);
-               domain = domain.Replace(machine, string.Empty);
-            }
-         }
-         catch
-         {
-         }
-
-         return domain;
-      }
+      internal static readonly string ComputerDomain = Environment.UserDomainName;
 
       #endregion // GetComputerDomain
    }

@@ -33,7 +33,7 @@ namespace Alphaleonis.Win32.Filesystem
          {
             if (HasCopyAllowed(moveOptions))
             {
-               throw new ArgumentException(Resources.MoveOptionsDelayUntilReboot_Not_Allowed_With_MoveOptionsCopyAllowed, "moveOptions");
+               throw new ArgumentException(Resources.MoveOptionsDelayUntilReboot_Not_Allowed_With_MoveOptionsCopyAllowed, nameof(moveOptions));
             }
 
 
@@ -42,7 +42,7 @@ namespace Alphaleonis.Win32.Filesystem
 
             if (Path.IsUncPathCore(sourcePath, pathFormat != PathFormat.LongFullPath, false))
             {
-               throw new ArgumentException(Resources.MoveOptionsDelayUntilReboot_Not_Allowed_With_NetworkPath, "moveOptions");
+               throw new ArgumentException(Resources.MoveOptionsDelayUntilReboot_Not_Allowed_With_NetworkPath, nameof(moveOptions));
             }
          }
 

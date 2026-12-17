@@ -49,13 +49,6 @@ namespace AlphaFS.UnitTest
 
          using (var stream = System.IO.File.Create(file))
          {
-            // For Windows versions < Vista, the file must be > 0 bytes.
-            if (!Alphaleonis.Win32.Filesystem.NativeMethods.IsAtLeastWindowsVista)
-            {
-               stream.WriteByte(1);
-            }
-
-
             var handle = stream.SafeFileHandle;
 
             var fileNameNormalized = Alphaleonis.Win32.Filesystem.Path.GetFinalPathNameByHandle(handle);
@@ -67,14 +60,14 @@ namespace AlphaFS.UnitTest
             var volumeNameNone = Alphaleonis.Win32.Filesystem.Path.GetFinalPathNameByHandle(handle, Alphaleonis.Win32.Filesystem.FinalPathFormats.VolumeNameNone);
 
 
-            gotFileNameNormalized = !Alphaleonis.Utils.IsNullOrWhiteSpace(fileNameNormalized) && longTempStream.Equals(fileNameNormalized);
-            gotFileNameOpened = !Alphaleonis.Utils.IsNullOrWhiteSpace(fileNameOpened) && longTempStream.Equals(fileNameOpened);
-            gotVolumeNameDos = !Alphaleonis.Utils.IsNullOrWhiteSpace(volumeNameDos) && longTempStream.Equals(volumeNameDos);
+            gotFileNameNormalized = !string.IsNullOrWhiteSpace(fileNameNormalized) && longTempStream.Equals(fileNameNormalized);
+            gotFileNameOpened = !string.IsNullOrWhiteSpace(fileNameOpened) && longTempStream.Equals(fileNameOpened);
+            gotVolumeNameDos = !string.IsNullOrWhiteSpace(volumeNameDos) && longTempStream.Equals(volumeNameDos);
 
 
-            gotVolumeNameGuid = !Alphaleonis.Utils.IsNullOrWhiteSpace(volumeNameGuid) && volumeNameGuid.StartsWith(Alphaleonis.Win32.Filesystem.Path.VolumePrefix) && volumeNameGuid.EndsWith(volumeNameNone);
-            gotVolumeNameNt = !Alphaleonis.Utils.IsNullOrWhiteSpace(volumeNameNt) && volumeNameNt.StartsWith(Alphaleonis.Win32.Filesystem.Path.DevicePrefix);
-            gotVolumeNameNone = !Alphaleonis.Utils.IsNullOrWhiteSpace(volumeNameNone) && file.EndsWith(volumeNameNone);
+            gotVolumeNameGuid = !string.IsNullOrWhiteSpace(volumeNameGuid) && volumeNameGuid.StartsWith(Alphaleonis.Win32.Filesystem.Path.VolumePrefix) && volumeNameGuid.EndsWith(volumeNameNone);
+            gotVolumeNameNt = !string.IsNullOrWhiteSpace(volumeNameNt) && volumeNameNt.StartsWith(Alphaleonis.Win32.Filesystem.Path.DevicePrefix);
+            gotVolumeNameNone = !string.IsNullOrWhiteSpace(volumeNameNone) && file.EndsWith(volumeNameNone);
 
 
             Console.WriteLine("\tFilestream.Name                : [{0}]", stream.Name);

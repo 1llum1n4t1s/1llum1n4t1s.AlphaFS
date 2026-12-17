@@ -29,7 +29,6 @@ namespace Alphaleonis.Win32.Filesystem
    {
       /// <summary>[AlphaFS] 指定されたファイルの変更日時を協定世界時(UTC)形式で取得します。</summary>
       /// <returns>指定されたファイルの変更日時に設定された<see cref="DateTime"/>構造体。この値はUTC時刻で表されます。</returns>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">変更日時情報を協定世界時(UTC)形式で取得するファイル。</param>
       [SecurityCritical]
       public static DateTime GetChangeTimeUtc(string path)
@@ -40,7 +39,6 @@ namespace Alphaleonis.Win32.Filesystem
 
       /// <summary>[AlphaFS] 指定されたファイルの変更日時を協定世界時(UTC)形式で取得します。</summary>
       /// <returns>指定されたファイルの変更日時に設定された<see cref="DateTime"/>構造体。この値はUTC時刻で表されます。</returns>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">変更日時情報を協定世界時(UTC)形式で取得するファイル。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
       [SecurityCritical]
@@ -52,7 +50,6 @@ namespace Alphaleonis.Win32.Filesystem
 
       /// <summary>[AlphaFS] 指定されたファイルの変更日時を協定世界時(UTC)形式で取得します。</summary>
       /// <returns>指定されたファイルの変更日時に設定された<see cref="DateTime"/>構造体。この値はUTC時刻で表されます。</returns>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="safeFileHandle">情報を取得するファイルまたはディレクトリへのオープンハンドル。</param>
       [SecurityCritical]
       public static DateTime GetChangeTimeUtc(SafeFileHandle safeFileHandle)

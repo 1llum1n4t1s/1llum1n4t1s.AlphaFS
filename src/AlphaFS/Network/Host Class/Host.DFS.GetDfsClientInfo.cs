@@ -19,8 +19,6 @@
  *  THE SOFTWARE. 
  */
 
-using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Net.NetworkInformation;
 using System.Security;
 
@@ -31,10 +29,7 @@ namespace Alphaleonis.Win32.Network
       /// <summary>DFS クライアントが管理するキャッシュから DFS ルートまたはリンクに関する情報を取得します.</summary>
       /// <returns>A <see cref="DfsInfo"/> instance.</returns>
       /// <exception cref="NetworkInformationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="dfsName">DFS ルートまたはリンクの汎用名前付け規則 (UNC) パス。</param>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "dfs")]
       [SecurityCritical]
       public static DfsInfo GetDfsClientInfo(string dfsName)
       {
@@ -45,12 +40,9 @@ namespace Alphaleonis.Win32.Network
       /// <summary>DFS クライアントが管理するキャッシュから DFS ルートまたはリンクに関する情報を取得します.</summary>
       /// <returns>A <see cref="DfsInfo"/> instance.</returns>
       /// <exception cref="NetworkInformationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="dfsName">DFS ルートまたはリンクの汎用名前付け規則 (UNC) パス。</param>
       /// <param name="serverName">The name of the DFS root target or link target server.</param>
       /// <param name="shareName">The name of the share corresponding to the DFS root target or link target.</param>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "dfs")]
       [SecurityCritical]
       public static DfsInfo GetDfsClientInfo(string dfsName, string serverName, string shareName)
       {

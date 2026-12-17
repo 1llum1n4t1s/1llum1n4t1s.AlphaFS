@@ -30,7 +30,7 @@ namespace AlphaFS.UnitTest
       [TestMethod]
       public void CreateDirectory_EmptyAsPath_ThrowsArgumentException_Success()
       {
-         UnitTestAssert.ThrowsException<ArgumentException>(() => Alphaleonis.Win32.Filesystem.Directory.Delete(string.Empty));
+         UnitTestAssert.ThrowsException<ArgumentException>(() => Alphaleonis.Win32.Filesystem.Directory.CreateDirectory(string.Empty));
       }
    }
 }

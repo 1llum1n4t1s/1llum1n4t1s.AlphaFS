@@ -85,11 +85,9 @@ namespace AlphaFS.UnitTest
             sw.Stop();
 
 
-            var waitTime = filters.ErrorRetry * filters.ErrorRetryTimeout;
-
-            Assert.AreEqual(0, waitTime, "The timeout is not what is expected.");
-            Assert.AreEqual(0, sw.Elapsed.Seconds, "The timeout is not what is expected.");
-            Assert.AreEqual(errorCount, 1 + filters.ErrorRetry);
+            // A single attempt and no retry wait; the upper bound only leaves room for a loaded machine.
+            Assert.AreEqual(1, errorCount);
+            Assert.IsLessThan(TimeSpan.FromSeconds(5), sw.Elapsed, "The copy waited, but is expected not to.");
          }
          
          Console.WriteLine();

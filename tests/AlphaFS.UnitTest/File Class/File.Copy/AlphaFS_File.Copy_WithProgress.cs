@@ -54,7 +54,14 @@ namespace AlphaFS.UnitTest
 
 
             // The copy progress handler.
-            var callback = new Alphaleonis.Win32.Filesystem.CopyMoveProgressRoutine(FileCopyProgressHandler);
+            // コールバックが一度も呼ばれないと中の assert は何も検証しないため、最後の通知値を記録する。
+            var lastTransferred = -1L;
+            var callback = new Alphaleonis.Win32.Filesystem.CopyMoveProgressRoutine(
+               (totalFileSize, totalBytesTransferred, streamSize, streamBytesTransferred, streamNumber, callbackReason, userData) =>
+               {
+                  lastTransferred = totalBytesTransferred;
+                  return FileCopyProgressHandler(totalFileSize, totalBytesTransferred, streamSize, streamBytesTransferred, streamNumber, callbackReason, userData);
+               });
 
 
             Console.WriteLine();
@@ -69,6 +76,8 @@ namespace AlphaFS.UnitTest
 
             UnitTestConstants.Dump(copyResult);
 
+
+            Assert.AreEqual(fileSource.Length, lastTransferred, "The progress callback did not report the whole file.");
 
             Assert.IsTrue(System.IO.File.Exists(fileCopy.FullName), "The file does not exists, but is expected to.");
 

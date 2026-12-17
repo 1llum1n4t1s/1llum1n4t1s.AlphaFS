@@ -49,7 +49,7 @@ namespace Alphaleonis.Win32.Filesystem
          if (string.Compare(LongFullName, 0, pathLp, 0, LongFullName.Length, StringComparison.OrdinalIgnoreCase) != 0)
 
          {
-            throw new ArgumentException(Resources.Invalid_Subpath, "path");
+            throw new ArgumentException(Resources.Invalid_Subpath, nameof(path));
          }
 
 

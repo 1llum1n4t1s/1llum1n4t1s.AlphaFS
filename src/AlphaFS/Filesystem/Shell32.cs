@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Security;
@@ -73,7 +72,6 @@ namespace Alphaleonis.Win32.Filesystem
          RemapRunDll = 128,
 
          /// <summary>IQueryAssociationsメソッドに、関数のフレンドリー名が.exeファイルで見つかったものと一致しないなどのレジストリエラーを修正しないよう指示します。</summary>
-         [SuppressMessage("Microsoft.Naming", "CA1702:CompoundWordsShouldBeCasedCorrectly", MessageId = "FixUps")]
          NoFixUps = 256,
 
          /// <summary>BaseClass値を無視することを指定します。</summary>
@@ -142,19 +140,15 @@ namespace Alphaleonis.Win32.Filesystem
          ShellNewValue = 6,
 
          /// <summary>DDEコマンドのテンプレート。</summary>
-         [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dde")]
          DdeCommand = 7,
 
          /// <summary>プロセスを作成するために使用するDDEコマンド。</summary>
-         [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dde")]
          DdeIfExec = 8,
 
          /// <summary>DDEブロードキャスト内のアプリケーション名。</summary>
-         [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dde")]
          DdeApplication = 9,
 
          /// <summary>DDEブロードキャスト内のトピック名。</summary>
-         [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dde")]
          DdeTopic = 10,
 
          /// <summary>
@@ -248,7 +242,6 @@ namespace Alphaleonis.Win32.Filesystem
 
          /// <summary>0x000000008 - PIDLでファイルシステムオブジェクトを取得します。</summary>
          /// <remarks>指定されたファイルがパス名ではなくITEMIDLIST構造体のアドレスを含むことを示します。</remarks>
-         [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Pidl")]
          Pidl = 8,
 
          /// <summary>0x000000010 - 指定されたファイルにアクセスすべきではないことを示します。代わりに、指定されたファイルが存在するかのように動作し、指定された属性を使用します。</summary>
@@ -334,8 +327,6 @@ namespace Alphaleonis.Win32.Filesystem
 
       /// <summary>SFGAO - ファイルシステムオブジェクトから取得できる属性。</summary>
       [SuppressMessage("Microsoft.Usage", "CA2217:DoNotMarkEnumsWithFlags"), SuppressMessage("Microsoft.Design", "CA1034:NestedTypesShouldNotBeVisible")]
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Sh")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Sh")]
       [SuppressMessage("Microsoft.Naming", "CA1714:FlagsEnumsShouldHavePluralNames")]
       [Flags]
       public enum GetAttributesOf
@@ -426,7 +417,6 @@ namespace Alphaleonis.Win32.Filesystem
          FileSystem = 1073741824,
 
          /// <summary>0x80000000 - 指定されたフォルダにはサブフォルダがあります。</summary>
-         [SuppressMessage("Microsoft.Naming", "CA1702:CompoundWordsShouldBeCasedCorrectly", MessageId = "SubFolder")]
          HasSubFolder = unchecked((int)0x80000000)
       }
 
@@ -447,7 +437,6 @@ namespace Alphaleonis.Win32.Filesystem
          IsFileUrl = 3,
 
          /// <summary>URLの有効なスキームを特定しようとします。</summary>
-         [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Appliable")]
          IsAppliable = 4,
 
          /// <summary>URL文字列はディレクトリで終わっていますか？</summary>
@@ -534,7 +523,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static IntPtr GetFileIcon(string filePath, FileAttributes iconAttributes)
       {
-         if (Utils.IsNullOrWhiteSpace(filePath))
+         if (string.IsNullOrWhiteSpace(filePath))
          {
             return IntPtr.Zero;
          }
@@ -633,17 +622,10 @@ namespace Alphaleonis.Win32.Filesystem
       /// <para>ファイルパス。パスが作成できない場合は<c>string.Empty</c>が返されます。</para>
       /// <para><paramref name="urlPath"/>が<c>null</c>の場合は<c>null</c>が返されます。</para>
       /// </returns>
-      /// <exception cref="PlatformNotSupportedException">オペレーティングシステムがWindows Vistaより古い場合。</exception>
       /// <param name="urlPath">URL。</param>
       [SecurityCritical]
       internal static string PathCreateFromUrlAlloc(string urlPath)
       {
-         if (!NativeMethods.IsAtLeastWindowsVista)
-         {
-            throw new PlatformNotSupportedException(new Win32Exception((int)Win32Errors.ERROR_OLD_WIN_VERSION).Message);
-         }
-
-
          if (urlPath == null)
          {
             return null;
@@ -659,14 +641,13 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>ファイルやフォルダなどのファイルシステムオブジェクトへのパスが有効かどうかを判断します。</summary>
       /// <param name="path">検証するオブジェクトへの最大パス長のフルパス。</param>
       /// <returns>ファイルが存在する場合は<c>true</c>、それ以外の場合は<c>false</c>。</returns>
-      [SuppressMessage("Microsoft.Performance", "CA1804:RemoveUnusedLocals", MessageId = "lastError")]
       [SecurityCritical]
       public static bool PathFileExists(string path)
       {
          // PathFileExists()
          // 2013-01-13: MSDNはLongPathの使用を確認していませんが、この関数のUnicodeバージョンが存在します。
 
-         return !Utils.IsNullOrWhiteSpace(path) && NativeMethods.PathFileExists(Path.GetFullPathCore(null, false, path, GetFullPathOptions.AsLongPath | GetFullPathOptions.FullCheck | GetFullPathOptions.ContinueOnNonExist));
+         return !string.IsNullOrWhiteSpace(path) && NativeMethods.PathFileExists(Path.GetFullPathCore(null, false, path, GetFullPathOptions.AsLongPath | GetFullPathOptions.FullCheck | GetFullPathOptions.ContinueOnNonExist));
       }
 
 
@@ -709,7 +690,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          // 例外をスローせず、nullを返します。
          var url = buffer.ToString();
-         if (Utils.IsNullOrWhiteSpace(url))
+         if (string.IsNullOrWhiteSpace(url))
          {
             url = string.Empty;
          }
@@ -759,9 +740,9 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       private static string GetFileAssociationCore(string path, AssociationAttributes attributes, AssociationString associationType)
       {
-         if (Utils.IsNullOrWhiteSpace(path))
+         if (string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentNullException("path");
+            throw new ArgumentNullException(nameof(path));
          }
 
          attributes = attributes | AssociationAttributes.NoTruncate | AssociationAttributes.RemapRunDll;
@@ -826,7 +807,7 @@ namespace Alphaleonis.Win32.Filesystem
             IconIndex = 0
          };
 
-         if (!Utils.IsNullOrWhiteSpace(path))
+         if (!string.IsNullOrWhiteSpace(path))
          {
             // ShGetFileInfo()
             // 2013-01-13: MSDNはLongPathの使用を確認していませんが、この関数のUnicodeバージョンが存在します。

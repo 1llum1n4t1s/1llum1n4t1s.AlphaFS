@@ -41,10 +41,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>[AlphaFS] ローカルホスト上の利用可能な全デバイスを列挙します。</summary>
       /// <returns>ローカルホストからの <see cref="DeviceGuid"/> 型の <see cref="IEnumerable{DeviceInfo}"/> インスタンス。</returns>
       /// <param name="deviceGuid"><see cref="DeviceGuid"/> デバイスのいずれか。</param>
-      /// <remarks>このメソッドは内部で <see cref="DeviceGuid"/> 列挙型の <see cref="System.ComponentModel.DescriptionAttribute"/> を
-      /// リフレクションで読み取るため NativeAOT / トリミングと互換性がありません。AOT publish では呼出側に IL2026 警告が表示されます。</remarks>
       [SecurityCritical]
-      [RequiresUnreferencedCode("Internally reads DescriptionAttribute on DeviceGuid via reflection; not safe under trimming/AOT.")]
       public static IEnumerable<DeviceInfo> EnumerateDevices(DeviceGuid deviceGuid)
       {
          return EnumerateDevicesCore(null, deviceGuid, true);
@@ -55,10 +52,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// <returns>指定された <paramref name="hostName"/> に対する <see cref="DeviceGuid"/> 型の <see cref="IEnumerable{DeviceInfo}"/> インスタンス。</returns>
       /// <param name="hostName">デバイスが存在するローカルまたはリモートホストの名前。<c>null</c> はローカルホストを参照します。</param>
       /// <param name="deviceGuid"><see cref="DeviceGuid"/> デバイスのいずれか。</param>
-      /// <remarks>このメソッドは内部で <see cref="DeviceGuid"/> 列挙型の <see cref="System.ComponentModel.DescriptionAttribute"/> を
-      /// リフレクションで読み取るため NativeAOT / トリミングと互換性がありません。AOT publish では呼出側に IL2026 警告が表示されます。</remarks>
       [SecurityCritical]
-      [RequiresUnreferencedCode("Internally reads DescriptionAttribute on DeviceGuid via reflection; not safe under trimming/AOT.")]
       public static IEnumerable<DeviceInfo> EnumerateDevices(string hostName, DeviceGuid deviceGuid)
       {
          return EnumerateDevicesCore(hostName, deviceGuid, true);
@@ -69,10 +63,9 @@ namespace Alphaleonis.Win32.Filesystem
 
       /// <summary>[AlphaFS] ローカルまたはリモートホスト上の利用可能な全デバイスを列挙します。</summary>
       [SecurityCritical]
-      [RequiresUnreferencedCode("Internally reads DescriptionAttribute on DeviceGuid via reflection; not safe under trimming/AOT.")]
       internal static IEnumerable<DeviceInfo> EnumerateDevicesCore(string hostName, DeviceGuid deviceGuid, bool getAllProperties)
       {
-         if (Utils.IsNullOrWhiteSpace(hostName))
+         if (string.IsNullOrWhiteSpace(hostName))
          {
             hostName = Environment.MachineName;
          }
@@ -89,7 +82,7 @@ namespace Alphaleonis.Win32.Filesystem
          NativeMethods.IsValidHandle(safeMachineHandle, lastError);
 
 
-         var classGuid = new Guid(Utils.GetEnumDescription(deviceGuid));
+         var classGuid = new Guid(GetDeviceGuidString(deviceGuid));
 
 
          // 指定されたマシンのデバイスツリーの「ルート」から開始します。
@@ -152,6 +145,57 @@ namespace Alphaleonis.Win32.Filesystem
 
 
       #region プライベートヘルパー
+
+      /// <summary><see cref="DeviceGuid"/> のデバイスインターフェースクラス GUID を返す。値は各メンバーの Description 属性と一致させる。</summary>
+      /// <remarks>未定義の値は数値の文字列を返し、呼び出し側の <see cref="Guid"/> への変換で <see cref="FormatException"/> になる。</remarks>
+      private static string GetDeviceGuidString(DeviceGuid deviceGuid) => deviceGuid switch
+      {
+         DeviceGuid.Bus1394 => "6BDD1FC1-810F-11d0-BEC7-08002BE2092F",
+         DeviceGuid.Guid61883 => "7EBEFBC0-3200-11d2-B4C2-00A0C9697D07",
+         DeviceGuid.ApplicationLaunchButton => "629758EE-986E-4D9E-8E47-DE27F8AB054D",
+         DeviceGuid.Battery => "72631E54-78A4-11D0-BCF7-00AA00B7B32A",
+         DeviceGuid.Lid => "4AFA3D52-74A7-11d0-be5e-00A0C9062857",
+         DeviceGuid.Memory => "3FD0F03D-92E0-45FB-B75C-5ED8FFB01021",
+         DeviceGuid.MessageIndicator => "CD48A365-FA94-4CE2-A232-A1B764E5D8B4",
+         DeviceGuid.Processor => "97FADB10-4E33-40AE-359C-8BEF029DBDD0",
+         DeviceGuid.SysButton => "4AFA3D53-74A7-11d0-be5e-00A0C9062857",
+         DeviceGuid.ThermalZone => "4AFA3D51-74A7-11d0-be5e-00A0C9062857",
+         DeviceGuid.Bluetooth => "0850302A-B344-4fda-9BE9-90576B8D46F0",
+         DeviceGuid.Brightness => "FDE5BBA4-B3F9-46FB-BDAA-0728CE3100B4",
+         DeviceGuid.DisplayAdapter => "5B45201D-F2F2-4F3B-85BB-30FF1F953599",
+         DeviceGuid.I2C => "2564AA4F-DDDB-4495-B497-6AD4A84163D7",
+         DeviceGuid.StillImage => "6BDD1FC6-810F-11D0-BEC7-08002BE2092F",
+         DeviceGuid.Monitor => "E6F07B5F-EE97-4a90-B076-33F57BF4EAA7",
+         DeviceGuid.OutputProtectionManagement => "BF4672DE-6B4E-4BE4-A325-68A91EA49C09",
+         DeviceGuid.VideoOutputArrival => "1AD9E4F0-F88D-4360-BAB9-4C2D55E564CD",
+         DeviceGuid.DisplayDeviceArrival => "1CA05180-A699-450A-9A0C-DE4FBE3DDD89",
+         DeviceGuid.Hid => "4D1E55B2-F16F-11CF-88CB-001111000030",
+         DeviceGuid.Keyboard => "884B96C3-56EF-11D1-BC8C-00A0C91405DD",
+         DeviceGuid.Mouse => "378DE44C-56EF-11D1-BC8C-00A0C91405DD",
+         DeviceGuid.Modem => "2C7089AA-2E0E-11D1-B114-00C04FC2AAE4",
+         DeviceGuid.Network => "CAC88484-7515-4C03-82E6-71A87ABAC361",
+         DeviceGuid.ComPort => "86E0D1E0-8089-11D0-9CE4-08003E301F73",
+         DeviceGuid.Parallel => "97F76EF0-F883-11D0-AF1F-0000F800845C",
+         DeviceGuid.ParallelClass => "811FC6A5-F728-11D0-A537-0000F8753ED1",
+         DeviceGuid.SerialEnumBusEnumerator => "4D36E978-E325-11CE-BFC1-08002BE10318",
+         DeviceGuid.CdromChanger => "53F56312-B6BF-11D0-94F2-00A0C91EFB8B",
+         DeviceGuid.Cdrom => "53F56308-B6BF-11D0-94F2-00A0C91EFB8B",
+         DeviceGuid.Disk => "53F56307-B6BF-11D0-94F2-00A0C91EFB8B",
+         DeviceGuid.Floppy => "53F56311-B6BF-11D0-94F2-00A0C91EFB8B",
+         DeviceGuid.MediumChanger => "53F56310-B6BF-11D0-94F2-00A0C91EFB8B",
+         DeviceGuid.Partition => "53F5630A-B6BF-11D0-94F2-00A0C91EFB8B",
+         DeviceGuid.StoragePort => "2ACCFE60-C130-11D2-B082-00A0C91EFB8B",
+         DeviceGuid.Tape => "53F5630B-B6BF-11D0-94F2-00A0C91EFB8B",
+         DeviceGuid.Volume => "53F5630D-B6BF-11D0-94F2-00A0C91EFB8B",
+         DeviceGuid.WriteOnceDisk => "53F5630C-B6BF-11D0-94F2-00A0C91EFB8B",
+         DeviceGuid.UsbDevice => "A5DCBF10-6530-11D2-901F-00C04FB951ED",
+         DeviceGuid.UsbHostController => "3ABF6F2D-71C4-462A-8A92-1E6861E6AF27",
+         DeviceGuid.UsbHub => "F18A0E88-C30C-11D0-8815-00A0C906BED8",
+         DeviceGuid.Wpd => "6AC27878-A6FA-4155-BA85-F98F491D4F33",
+         DeviceGuid.WpdPrivate => "BA0C718F-4DED-49B7-BDD3-FABE28661211",
+         _ => deviceGuid.ToString()
+      };
+
 
       [SecurityCritical]
       private static string GetDeviceInstanceId(SafeCmConnectMachineHandle safeMachineHandle, string hostName, NativeMethods.SP_DEVINFO_DATA diData)
@@ -217,7 +261,7 @@ namespace Alphaleonis.Win32.Filesystem
             {
                var value = safeBuffer.PtrToStringUni();
 
-               return !Utils.IsNullOrWhiteSpace(value) ? value.Trim() : null;
+               return !string.IsNullOrWhiteSpace(value) ? value.Trim() : null;
             }
 
 
@@ -508,7 +552,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>[AlphaFS] NTFS ファイルシステム上のマウントポイントまたはシンボリックリンクのターゲットに関する情報を取得します。</summary>
       /// <exception cref="NotAReparsePointException"/>
       /// <exception cref="UnrecognizedReparsePointException"/>
-      [SuppressMessage("Microsoft.Usage", "CA2202:Do not dispose objects multiple times")]
       [SuppressMessage("Microsoft.Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposing is controlled.")]
       [SecurityCritical]
       private static SafeGlobalMemoryBufferHandle GetLinkTargetData(SafeFileHandle safeHandle, string reparsePath)

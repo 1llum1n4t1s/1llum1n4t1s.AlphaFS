@@ -23,15 +23,11 @@
  * AlphaFS has written permission from the author to include the CRC code.
  */
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Security.Cryptography;
 
 namespace Alphaleonis.Win32.Security
 {
    /// <summary>ISO-3309準拠の64ビットCRCハッシュアルゴリズムを実装します。</summary>
-   [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Crc")]
    internal class Crc64 : HashAlgorithm
    {
       private const ulong Iso3309Polynomial = 0xD800000000000000;

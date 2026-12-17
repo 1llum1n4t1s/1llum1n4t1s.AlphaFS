@@ -49,6 +49,13 @@ namespace AlphaFS.UnitTest
             var fid = Alphaleonis.Win32.Filesystem.File.GetFileIdInfo(file.FullName);
 
             Console.WriteLine("\n\tToString(): {0}", fid);
+
+
+            var sameFile = Alphaleonis.Win32.Filesystem.File.GetFileIdInfo(file.FullName.ToUpperInvariant());
+            var otherFile = Alphaleonis.Win32.Filesystem.File.GetFileIdInfo(tempRoot.CreateFile().FullName);
+
+            Assert.AreEqual(fid, sameFile, "The same file is expected to have the same ID.");
+            Assert.AreNotEqual(fid, otherFile, "Different files are expected to have different IDs.");
          }
 
          Console.WriteLine();

@@ -91,7 +91,7 @@ namespace Alphaleonis.Win32.Network
       [SecurityCritical]
       internal static ShareInfo GetShareInfoCore(ShareInfoLevel shareLevel, string host, string share, bool continueOnException)
       {
-         if (Utils.IsNullOrWhiteSpace(share))
+         if (string.IsNullOrWhiteSpace(share))
          {
             return null;
          }
@@ -101,7 +101,7 @@ namespace Alphaleonis.Win32.Network
          // However, the resulting OpenResourceInfo.Host property will be empty.
          // So, explicitly state Environment.MachineName to prevent this.
          // Furthermore, the UNC prefix: \\ is not required and always removed.
-         var stripUnc = Utils.IsNullOrWhiteSpace(host) ? Environment.MachineName : Path.GetRegularPathCore(host, GetFullPathOptions.CheckInvalidPathChars, false).Replace(Path.UncPrefix, string.Empty);
+         var stripUnc = string.IsNullOrWhiteSpace(host) ? Environment.MachineName : GetHostNameWithoutUncPrefix(host);
 
          var fallback = false;
 

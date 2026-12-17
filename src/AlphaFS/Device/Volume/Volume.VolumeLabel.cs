@@ -41,9 +41,9 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static void DeleteVolumeLabel(string rootPathName)
       {
-         if (Utils.IsNullOrWhiteSpace(rootPathName))
+         if (string.IsNullOrWhiteSpace(rootPathName))
          {
-            throw new ArgumentNullException("rootPathName");
+            throw new ArgumentNullException(nameof(rootPathName));
          }
 
 
@@ -69,9 +69,9 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static void SetCurrentVolumeLabel(string volumeName)
       {
-         if (Utils.IsNullOrWhiteSpace(volumeName))
+         if (string.IsNullOrWhiteSpace(volumeName))
          {
-            throw new ArgumentNullException("volumeName");
+            throw new ArgumentNullException(nameof(volumeName));
          }
 
 

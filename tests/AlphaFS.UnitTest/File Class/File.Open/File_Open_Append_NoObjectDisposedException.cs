@@ -46,6 +46,9 @@ namespace AlphaFS.UnitTest
             Console.WriteLine("Input File Path: [{0}]", file.FullName);
 
 
+            var originalLength = file.Length;
+
+
             // Append.
             using (var fs = Alphaleonis.Win32.Filesystem.File.Open(file.FullName, System.IO.FileMode.Append))
             {
@@ -58,6 +61,8 @@ namespace AlphaFS.UnitTest
                   GC.Collect();  // Force garbage collection, one of the subsequent calls to fs.Write will throw an ObjectDisposedException
                }
             }
+
+            Assert.AreEqual(originalLength + 1000, new System.IO.FileInfo(file.FullName).Length);
          }
 
          Console.WriteLine();

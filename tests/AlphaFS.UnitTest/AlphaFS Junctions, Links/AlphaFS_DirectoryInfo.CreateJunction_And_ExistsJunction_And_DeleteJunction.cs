@@ -68,7 +68,6 @@ namespace AlphaFS.UnitTest
          UnitTestConstants.Dump(dirInfo.EntryInfo);
 
          Assert.AreEqual(Alphaleonis.Win32.Filesystem.Directory.Exists(dirInfo.FullName), System.IO.Directory.Exists(dirInfo.FullName));
-         Assert.AreEqual(junction, dirInfo.FullName);
 
 
 

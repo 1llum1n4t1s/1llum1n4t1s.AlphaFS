@@ -19,7 +19,6 @@
  *  THE SOFTWARE. 
  */
 
-using System.Diagnostics.CodeAnalysis;
 using System.Security;
 using System.Security.AccessControl;
 using Microsoft.Win32.SafeHandles;
@@ -38,7 +37,6 @@ namespace Alphaleonis.Win32.Filesystem
       ///   GetAccessControl → ルール追加 → SetAccessControl という通常の流れでは DACL しか変更していないので、
       ///   それ以外を既定で書きに行くと、権限のない環境で不要に (5) Access is denied で失敗します。</para>
       /// </remarks>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static void SetAccessControl(string path, DirectorySecurity directorySecurity)
       {
@@ -57,7 +55,6 @@ namespace Alphaleonis.Win32.Filesystem
       ///   GetAccessControl → ルール追加 → SetAccessControl という通常の流れでは DACL しか変更していないので、
       ///   それ以外を既定で書きに行くと、権限のない環境で不要に (5) Access is denied で失敗します。</para>
       /// </remarks>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static void SetAccessControl(string path, DirectorySecurity directorySecurity, PathFormat pathFormat)
       {
@@ -72,7 +69,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="path">A directory to add or remove access control list (ACL) entries from.</param>
       /// <param name="directorySecurity">A <see cref="DirectorySecurity "/> object that describes an ACL entry to apply to the directory described by the path parameter.</param>
       /// <param name="includeSections">One or more of the <see cref="AccessControlSections"/> values that specifies the type of access control list (ACL) information to set.</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static void SetAccessControl(string path, DirectorySecurity directorySecurity, AccessControlSections includeSections)
       {
@@ -88,7 +84,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="directorySecurity">A <see cref="DirectorySecurity "/> object that describes an ACL entry to apply to the directory described by the path parameter.</param>
       /// <param name="includeSections">One or more of the <see cref="AccessControlSections"/> values that specifies the type of access control list (ACL) information to set.</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static void SetAccessControl(string path, DirectorySecurity directorySecurity, AccessControlSections includeSections, PathFormat pathFormat)
       {
@@ -106,7 +101,6 @@ namespace Alphaleonis.Win32.Filesystem
       ///   GetAccessControl → ルール追加 → SetAccessControl という通常の流れでは DACL しか変更していないので、
       ///   それ以外を既定で書きに行くと、権限のない環境で不要に (5) Access is denied で失敗します。</para>
       /// </remarks>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static void SetAccessControl(SafeFileHandle handle, DirectorySecurity directorySecurity)
       {
@@ -118,7 +112,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="handle">A <see cref="SafeFileHandle"/> to a file to add or remove access control list (ACL) entries from.</param>
       /// <param name="directorySecurity">A <see cref="DirectorySecurity "/> object that describes an ACL entry to apply to the directory described by the path parameter.</param>
       /// <param name="includeSections">One or more of the <see cref="AccessControlSections"/> values that specifies the type of access control list (ACL) information to set.</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static void SetAccessControl(SafeFileHandle handle, DirectorySecurity directorySecurity, AccessControlSections includeSections)
       {

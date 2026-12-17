@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Threading;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AlphaFS.UnitTest
@@ -58,36 +57,32 @@ namespace AlphaFS.UnitTest
 
 
             // We cannot compare ChangeTime against .NET because it does not exist.
-            // Creating a directory and renaming it triggers ChangeTime, so test for that.
+            // Set the other timestamps far into the past: that metadata change sets ChangeTime to now,
+            // so a value within this window cannot come from any of the other timestamps.
 
 
-            folder = tempRoot.RandomDirectoryFullPath;
+            // Allows for the coarse resolution of the file system clock.
+            var tolerance = TimeSpan.FromSeconds(2);
+            var past = new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            var before = DateTime.UtcNow - tolerance;
+
+            folder = tempRoot.CreateDirectory().FullName;
 
             Console.WriteLine("Input Directory Path: [{0}]", folder);
 
-
-            var dirInfo = new System.IO.DirectoryInfo(folder);
-            dirInfo.Create();
-            var fileName = dirInfo.Name;
+            System.IO.Directory.SetCreationTimeUtc(folder, past);
+            System.IO.Directory.SetLastAccessTimeUtc(folder, past);
+            System.IO.Directory.SetLastWriteTimeUtc(folder, past);
 
 
             var changeTimeActual = Alphaleonis.Win32.Filesystem.Directory.GetChangeTime(folder);
             var changeTimeUtcActual = Alphaleonis.Win32.Filesystem.Directory.GetChangeTimeUtc(folder);
+            var after = DateTime.UtcNow + tolerance;
 
 
-            // Sleep for three seconds.
-            var delay = 3;
-
-            dirInfo.MoveTo(dirInfo.FullName.Replace(fileName, fileName + "-Renamed"));
-            Thread.Sleep(delay * 1000);
-            dirInfo.MoveTo(dirInfo.FullName.Replace(fileName + "-Renamed", fileName));
-
-
-            var newChangeTime = changeTimeActual.AddSeconds(delay);
-            Assert.AreEqual(changeTimeActual.AddSeconds(delay), newChangeTime);
-
-            newChangeTime = changeTimeUtcActual.AddSeconds(delay);
-            Assert.AreEqual(changeTimeUtcActual.AddSeconds(delay), newChangeTime);
+            Assert.IsGreaterThanOrEqualTo(before, changeTimeUtcActual);
+            Assert.IsLessThanOrEqualTo(after, changeTimeUtcActual);
+            Assert.AreEqual(changeTimeUtcActual.ToLocalTime(), changeTimeActual);
          }
 
          Console.WriteLine();

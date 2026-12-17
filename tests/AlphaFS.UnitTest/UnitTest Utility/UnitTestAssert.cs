@@ -90,7 +90,7 @@ namespace AlphaFS.UnitTest
          Assert.IsTrue(gotException, $"The {expectedException.Name} is not caught, but is expected to.");
 
 
-         if (gotException && !Alphaleonis.Utils.IsNullOrWhiteSpace(findString))
+         if (gotException && !string.IsNullOrWhiteSpace(findString))
          {
             Assert.Contains(findString, message, "The findString is not found in the exception message, but is expected to.");
          }

@@ -21,10 +21,8 @@
 
 using Alphaleonis.Win32.Security;
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Runtime.InteropServices;
-using System.Security;
 
 namespace Alphaleonis.Win32.Filesystem
 {
@@ -76,7 +74,7 @@ namespace Alphaleonis.Win32.Filesystem
 
             if (throwException)
             {
-               throw new ArgumentException(Resources.Handle_Is_Invalid, "handle");
+               throw new ArgumentException(Resources.Handle_Is_Invalid, nameof(handle));
             }
 
             return false;
@@ -100,7 +98,7 @@ namespace Alphaleonis.Win32.Filesystem
 
             if (throwException)
             {
-               throw new ArgumentException(string.Format(CultureInfo.InvariantCulture, Resources.Handle_Is_Invalid_Win32Error, lastError), "handle");
+               throw new ArgumentException(string.Format(CultureInfo.InvariantCulture, Resources.Handle_Is_Invalid_Win32Error, lastError), nameof(handle));
             }
 
             return false;
@@ -174,20 +172,6 @@ namespace Alphaleonis.Win32.Filesystem
       }
 
 
-      /// <summary>指定された種類の重大なエラーをシステムが処理するか、プロセスが処理するかを制御します。</summary>
-      /// <remarks>
-      ///   エラーモードはプロセス全体に設定されるため、マルチスレッドアプリケーションが異なるエラーモード属性を設定しないようにする必要があります。
-      ///   そうしないと、一貫性のないエラー処理が発生する可能性があります。
-      /// </remarks>
-      /// <remarks>サポートされる最小クライアント: Windows XP [デスクトップアプリのみ]。</remarks>
-      /// <remarks>サポートされる最小サーバー: Windows Server 2003 [デスクトップアプリのみ]。</remarks>
-      /// <param name="uMode">モード。</param>
-      /// <returns>戻り値はエラーモードビット属性の以前の状態です。</returns>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("kernel32.dll", SetLastError = false, CharSet = CharSet.Unicode), SuppressUnmanagedCodeSecurity]
-      [return: MarshalAs(UnmanagedType.U4)]
-      private static extern ErrorMode SetErrorMode(ErrorMode uMode);
-
 
       /// <summary>指定された種類の重大なエラーをシステムが処理するか、呼び出しスレッドが処理するかを制御します。</summary>
       /// <remarks>
@@ -199,8 +183,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="dwNewMode">新しいモード。</param>
       /// <param name="lpOldMode">[out] 以前のモード。</param>
       /// <returns>戻り値はエラーモードビット属性の以前の状態です。</returns>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("kernel32.dll", SetLastError = false, CharSet = CharSet.Unicode), SuppressUnmanagedCodeSecurity]
+      [DllImport("kernel32.dll", SetLastError = false, CharSet = CharSet.Unicode)]
       [return: MarshalAs(UnmanagedType.Bool)]
       private static extern bool SetThreadErrorMode(ErrorMode dwNewMode, [MarshalAs(UnmanagedType.U4)] out ErrorMode lpOldMode);
    }

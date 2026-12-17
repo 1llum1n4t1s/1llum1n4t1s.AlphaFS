@@ -19,7 +19,6 @@
  *  THE SOFTWARE. 
  */
 
-using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 
 namespace Alphaleonis.Win32.Network
@@ -30,12 +29,10 @@ namespace Alphaleonis.Win32.Network
       /// <remarks>The DFS functions use the <see cref="DFS_INFO_300"/> structure to enumerate DFS namespaces hosted on a machine.</remarks>
       /// <remarks>サポートされる最小クライアント: Windows XP with SP1 [desktop apps only]</remarks>
       /// <remarks>サポートされる最小サーバー: Windows Server 2003 [desktop apps only]</remarks>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
       internal struct DFS_INFO_300
       {
          /// <summary>Value that specifies the type of the DFS namespace. This member can be one of the <see cref="DfsNamespaceFlavors"/> values.</summary>
-         [SuppressMessage("Microsoft.Naming", "CA1726:UsePreferredTerms", MessageId = "Flags")]
          [MarshalAs(UnmanagedType.U4)] public readonly DfsNamespaceFlavors Flags;
 
          /// <summary>The name of a DFS namespace.
@@ -46,7 +43,6 @@ namespace Alphaleonis.Win32.Network
          /// \DomainName\DomDfsName
          /// where DomainName is the name of the domain that hosts the domain-based DFS namespace and DomDfsname is the name of the DFS namespace.
          /// </summary>
-         [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
          [MarshalAs(UnmanagedType.LPWStr)] public readonly string DfsName;
       }
    }

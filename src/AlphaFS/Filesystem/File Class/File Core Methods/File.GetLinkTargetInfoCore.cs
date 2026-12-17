@@ -53,7 +53,8 @@ namespace Alphaleonis.Win32.Filesystem
 
 
          using var safeHandle = CreateFileCore(transaction, false, reparsePath, eAttributes, null, FileMode.Open, 0, FileShare.ReadWrite, pathFormat != PathFormat.LongFullPath, continueOnException, pathFormat);
-         return null != safeHandle ? Device.GetLinkTargetInfo(safeHandle, reparsePath) : null;
+         // continueOnException で開けなかった場合は、null ではなく閉じたハンドルが返る。
+         return safeHandle is {IsClosed: false, IsInvalid: false} ? Device.GetLinkTargetInfo(safeHandle, reparsePath) : null;
       }
    }
 }

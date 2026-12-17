@@ -53,7 +53,8 @@ namespace AlphaFS.UnitTest
          var count = 0;
          foreach (var fsei in Alphaleonis.Win32.Filesystem.Directory.EnumerateFileSystemEntryInfos<Alphaleonis.Win32.Filesystem.DirectoryInfo>(tempPath, Alphaleonis.Win32.Filesystem.DirectoryEnumerationOptions.Folders))
          {
-            Assert.IsTrue(fsei.GetType().IsEquivalentTo(typeof(Alphaleonis.Win32.Filesystem.DirectoryInfo)));
+            Assert.AreNotEqual((System.IO.FileAttributes)0, fsei.Attributes & System.IO.FileAttributes.Directory, "A file is enumerated, but only folders are expected.");
+            Assert.StartsWith(tempPath, fsei.FullName, StringComparison.OrdinalIgnoreCase);
             count++;
          }
 

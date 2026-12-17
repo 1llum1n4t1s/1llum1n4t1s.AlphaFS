@@ -42,13 +42,13 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="ArgumentException"/>
       /// <param name="volumeName">有効なドライブパスまたはドライブ文字。大文字または小文字の 'a' ～ 'z'、または \\server\share 形式のネットワーク共有を指定できます。</param>
-      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "Utils.IsNullOrWhiteSpace validates arguments.")]
+      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "string.IsNullOrWhiteSpace validates arguments.")]
       [SecurityCritical]
       public VolumeInfo(string volumeName)
       {
-         if (Utils.IsNullOrWhiteSpace(volumeName))
+         if (string.IsNullOrWhiteSpace(volumeName))
          {
-            throw new ArgumentNullException("volumeName");
+            throw new ArgumentNullException(nameof(volumeName));
          }
 
 
@@ -68,9 +68,9 @@ namespace Alphaleonis.Win32.Filesystem
          }
 
 
-         if (Utils.IsNullOrWhiteSpace(volumeName))
+         if (string.IsNullOrWhiteSpace(volumeName))
          {
-            throw new ArgumentException(Resources.InvalidDriveLetterArgument, "volumeName");
+            throw new ArgumentException(Resources.InvalidDriveLetterArgument, nameof(volumeName));
          }
 
 
@@ -140,7 +140,7 @@ namespace Alphaleonis.Win32.Filesystem
 
             do
             {
-               var success = null != _volumeHandle && NativeMethods.IsAtLeastWindowsVista
+               var success = null != _volumeHandle
 
                   // GetVolumeInformationByHandle() / GetVolumeInformation()
                   // 2013-07-18: MSDN は LongPath の使用を確認していませんが、この関数の Unicode バージョンが存在します。
@@ -190,7 +190,7 @@ namespace Alphaleonis.Win32.Filesystem
          Name = volumeNameBuffer.ToString();
 
          FileSystemName = fileSystemNameBuffer.ToString();
-         FileSystemName = !Utils.IsNullOrWhiteSpace(FileSystemName) ? FileSystemName : null;
+         FileSystemName = !string.IsNullOrWhiteSpace(FileSystemName) ? FileSystemName : null;
 
          MaximumComponentLength = maximumComponentLength;
          SerialNumber = serialNumber;
@@ -250,9 +250,9 @@ namespace Alphaleonis.Win32.Filesystem
       {
          get
          {
-            if (Utils.IsNullOrWhiteSpace(_guid))
+            if (string.IsNullOrWhiteSpace(_guid))
             {
-               _guid = !Utils.IsNullOrWhiteSpace(FullPath) ? Volume.GetUniqueVolumeNameForPath(FullPath) : null;
+               _guid = !string.IsNullOrWhiteSpace(FullPath) ? Volume.GetUniqueVolumeNameForPath(FullPath) : null;
             }
 
             return _guid;
@@ -279,7 +279,6 @@ namespace Alphaleonis.Win32.Filesystem
 
 
       /// <summary>指定されたボリュームはアクセス制御リスト (ACL) を保持および適用します。</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Acls")]
       public bool PersistentAcls
       {
          get { return (_volumeInfoAttributes & NativeMethods.VOLUME_INFO_FLAGS.FILE_PERSISTENT_ACLS) != 0; }
@@ -369,7 +368,6 @@ namespace Alphaleonis.Win32.Filesystem
 
 
       /// <summary>指定されたボリュームは更新シーケンス番号 (USN) ジャーナルをサポートします。</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Usn")]
       public bool SupportsUsnJournal
       {
          get { return (_volumeInfoAttributes & NativeMethods.VOLUME_INFO_FLAGS.FILE_SUPPORTS_USN_JOURNAL) != 0; }

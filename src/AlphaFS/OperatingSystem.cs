@@ -24,7 +24,6 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
-using System.Security;
 
 namespace Alphaleonis.Win32
 {
@@ -42,8 +41,6 @@ namespace Alphaleonis.Win32
       ///   厳密な OS バージョン判定が必要な場合は <see cref="OSVersion"/> の build 番号を比較するか、
       ///   BCL の <c>System.OperatingSystem.IsWindowsVersionAtLeast</c> を使ってください。</para>
       /// </remarks>
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Os")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Os")]
       public enum EnumOsName
       {
          /// <summary>Windows 2000 より前の Windows バージョン。</summary>
@@ -107,7 +104,6 @@ namespace Alphaleonis.Win32
 
 
       /// <summary>オペレーティングシステムが対象とし実行されている現在のプロセッサアーキテクチャを示すフラグのセット。</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Pa")]
       [SuppressMessage("Microsoft.Design", "CA1028:EnumStorageShouldBeInt32")]      
       public enum EnumProcessorArchitecture 
       {
@@ -119,14 +115,11 @@ namespace Alphaleonis.Win32
          /// <summary>PROCESSOR_ARCHITECTURE_ARM
          /// <para>システムは 32 ビット ARM プロセッサ上で実行されています。</para>
          /// </summary>
-         [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Arm")]
          Arm = 5,
 
          /// <summary>PROCESSOR_ARCHITECTURE_IA64
          /// <para>システムは Itanium プロセッサ上で実行されています。</para>
          /// </summary>
-         [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Ia")]
-         [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Ia")]
          IA64 = 6,
 
          /// <summary>PROCESSOR_ARCHITECTURE_AMD64
@@ -137,7 +130,6 @@ namespace Alphaleonis.Win32
          /// <summary>PROCESSOR_ARCHITECTURE_ARM64
          /// <para>システムは 64 ビット ARM プロセッサ上で実行されています。</para>
          /// </summary>
-         [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Arm")]
          Arm64 = 12,
 
          /// <summary>PROCESSOR_ARCHITECTURE_UNKNOWN
@@ -299,7 +291,6 @@ namespace Alphaleonis.Win32
 
       #region Private
 
-      [SuppressMessage("Microsoft.Naming", "CA2204:Literals should be spelled correctly", MessageId = "RtlGetVersion")]
       private static void UpdateData()
       {
          var verInfo = new NativeMethods.RTL_OSVERSIONINFOEXW();
@@ -313,12 +304,10 @@ namespace Alphaleonis.Win32
 
 
          // RtlGetVersion は STATUS_SUCCESS (0) を返す。
-         var success = !NativeMethods.RtlGetVersion(ref verInfo);
-         
-         var lastError = Marshal.GetLastWin32Error();
-         if (!success)
+         var status = NativeMethods.RtlGetVersion(ref verInfo);
+         if (status != 0)
          {
-            throw new Win32Exception(lastError, "Function RtlGetVersion() failed to retrieve the operating system information.");
+            throw new Win32Exception(status, "Function RtlGetVersion() failed to retrieve the operating system information.");
          }
 
 
@@ -535,9 +524,8 @@ namespace Alphaleonis.Win32
          /// <summary>RtlGetVersion ルーチンは、現在実行中のオペレーティングシステムに関するバージョン情報を返します。</summary>
          /// <returns>RtlGetVersion は STATUS_SUCCESS を返します。</returns>
          /// <remarks>Windows 2000 以降で利用可能です。</remarks>
-         [SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule"), DllImport("ntdll.dll", SetLastError = true, CharSet = CharSet.Unicode)]
-         [return: MarshalAs(UnmanagedType.Bool)]
-         internal static extern bool RtlGetVersion([MarshalAs(UnmanagedType.Struct)] ref RTL_OSVERSIONINFOEXW lpVersionInformation);
+         [DllImport("ntdll.dll", CharSet = CharSet.Unicode)]
+         internal static extern int RtlGetVersion([MarshalAs(UnmanagedType.Struct)] ref RTL_OSVERSIONINFOEXW lpVersionInformation);
 
 
          /// <summary>WOW64 で実行されているアプリケーションに現在のシステムに関する情報を取得します。
@@ -547,8 +535,7 @@ namespace Alphaleonis.Win32
          /// <remarks>Win32 ベースのアプリケーションが WOW64 で実行されているかどうかを判定するには、<see cref="IsWow64Process"/> 関数を呼び出してください。</remarks>
          /// <remarks>サポートされる最小クライアント: Windows XP [デスクトップアプリ | Windows ストアアプリ]</remarks>
          /// <remarks>サポートされる最小サーバー: Windows Server 2003 [デスクトップアプリ | Windows ストアアプリ]</remarks>
-         [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-         [DllImport("kernel32.dll", SetLastError = false, CharSet = CharSet.Unicode), SuppressUnmanagedCodeSecurity]
+         [DllImport("kernel32.dll", SetLastError = false, CharSet = CharSet.Unicode)]
          internal static extern void GetNativeSystemInfo([MarshalAs(UnmanagedType.Struct)] ref SYSTEM_INFO lpSystemInfo);
 
 
@@ -559,8 +546,7 @@ namespace Alphaleonis.Win32
          /// </returns>
          /// <remarks>サポートされる最小クライアント: Windows Vista、Windows XP SP2 [デスクトップアプリのみ]</remarks>
          /// <remarks>サポートされる最小サーバー: Windows Server 2008、Windows Server 2003 SP1 [デスクトップアプリのみ]</remarks>
-         [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode), SuppressUnmanagedCodeSecurity]
+         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
          [return: MarshalAs(UnmanagedType.Bool)]
          internal static extern bool IsWow64Process([In] IntPtr hProcess, [Out, MarshalAs(UnmanagedType.Bool)] out bool lpSystemInfo);
       }

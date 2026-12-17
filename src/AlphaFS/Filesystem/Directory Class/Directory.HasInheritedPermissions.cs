@@ -41,9 +41,9 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
       public static bool HasInheritedPermissions(string path, PathFormat pathFormat)
       {
-         if (Utils.IsNullOrWhiteSpace(path))
+         if (string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentNullException("path");
+            throw new ArgumentNullException(nameof(path));
          }
 
 

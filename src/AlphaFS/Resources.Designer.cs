@@ -116,15 +116,6 @@ namespace Alphaleonis.Win32 {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The specified file is hidden: [{0}].
-        /// </summary>
-        internal static string File_Is_Hidden {
-            get {
-                return ResourceManager.GetString("File_Is_Hidden", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The file or directory already exists.
         /// </summary>
         internal static string File_Or_Directory_Already_Exists {
@@ -148,15 +139,6 @@ namespace Alphaleonis.Win32 {
         internal static string GetFullPathOptions_Add_And_Remove_DirectorySeparator_Invalid {
             get {
                 return ResourceManager.GetString("GetFullPathOptions_Add_And_Remove_DirectorySeparator_Invalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The handle is closed..
-        /// </summary>
-        internal static string Handle_Is_Closed {
-            get {
-                return ResourceManager.GetString("Handle_Is_Closed", resourceCulture);
             }
         }
         
@@ -206,15 +188,6 @@ namespace Alphaleonis.Win32 {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The data present in the reparse point buffer is invalid.
-        /// </summary>
-        internal static string Invalid_Reparse_Data {
-            get {
-                return ResourceManager.GetString("Invalid_Reparse_Data", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Invalid stream name..
         /// </summary>
         internal static string Invalid_Stream_Name {
@@ -247,15 +220,6 @@ namespace Alphaleonis.Win32 {
         internal static string InvalidDriveLetterArgument {
             get {
                 return ResourceManager.GetString("InvalidDriveLetterArgument", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The target directory of the directory junction must be on the same local drive..
-        /// </summary>
-        internal static string Junction_And_Target_Must_Be_On_The_Same_Drive {
-            get {
-                return ResourceManager.GetString("Junction_And_Target_Must_Be_On_The_Same_Drive", resourceCulture);
             }
         }
         

@@ -36,14 +36,11 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static string GetLongPathCore(string path, GetFullPathOptions options)
       {
-         if (null == path)
-         {
-            throw new ArgumentNullException("path");
-         }
+         ArgumentNullException.ThrowIfNull(path);
 
-         if (Utils.IsNullOrWhiteSpace(path))
+         if (string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, "path");
+            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, nameof(path));
          }
 
 

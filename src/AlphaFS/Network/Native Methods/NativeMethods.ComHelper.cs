@@ -28,8 +28,6 @@ namespace Alphaleonis.Win32.Network
    /// <summary>AOT 安全な COM ヘルパーユーティリティ.</summary>
    internal static unsafe class ComHelper
    {
-      private static readonly Guid IID_IUnknown = new Guid("00000000-0000-0000-C000-000000000046");
-
       [DllImport("ole32.dll")]
       private static extern int CoCreateInstance(
          ref Guid rclsid,

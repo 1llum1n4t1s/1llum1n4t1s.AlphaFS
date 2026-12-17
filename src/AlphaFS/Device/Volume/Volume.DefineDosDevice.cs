@@ -79,9 +79,9 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static void DefineDosDeviceCore(bool isDefine, string deviceName, string targetPath, DosDeviceAttributes deviceAttributes, bool exactMatch)
       {
-         if (Utils.IsNullOrWhiteSpace(deviceName))
+         if (string.IsNullOrWhiteSpace(deviceName))
          {
-            throw new ArgumentNullException("deviceName");
+            throw new ArgumentNullException(nameof(deviceName));
          }
 
          if (isDefine)
@@ -108,7 +108,7 @@ namespace Alphaleonis.Win32.Filesystem
             // このデバイスを実装するパス文字列へのポインター。
             // DDD_RAW_TARGET_PATH フラグが指定されていない限り、文字列は MS-DOS パス文字列です。
 
-            if (exactMatch && !Utils.IsNullOrWhiteSpace(targetPath))
+            if (exactMatch && !string.IsNullOrWhiteSpace(targetPath))
             {
                deviceAttributes = deviceAttributes | DosDeviceAttributes.ExactMatchOnRemove | DosDeviceAttributes.RawTargetPath;
             }

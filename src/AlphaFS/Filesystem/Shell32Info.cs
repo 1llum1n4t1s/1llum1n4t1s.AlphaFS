@@ -22,7 +22,6 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Security;
 using System.Text;
 
@@ -50,9 +49,9 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
       public Shell32Info(string fileName, PathFormat pathFormat)
       {
-         if (Utils.IsNullOrWhiteSpace(fileName))
+         if (string.IsNullOrWhiteSpace(fileName))
          {
-            throw new ArgumentNullException("fileName");
+            throw new ArgumentNullException(nameof(fileName));
          }
 
          // Shell32は MAX_PATH の長さに制限されています。
@@ -290,7 +289,6 @@ namespace Alphaleonis.Win32.Filesystem
       private string _ddeApplication;
 
       /// <summary>レジストリからShell DDEの関連付けを取得します。</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dde")]
       public string DdeApplication
       {
          get

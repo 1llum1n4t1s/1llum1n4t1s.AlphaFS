@@ -22,7 +22,6 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Security;
 using System.Security.AccessControl;
@@ -46,7 +45,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <para>AOT安全な使用方法については、CreateTransactionを直接呼び出す他のコンストラクタを使用してください。</para>
       /// </remarks>
       /// <param name="transaction">トランザクション操作に使用するトランザクション。</param>
-      [SuppressMessage("Microsoft.Security", "CA2122:DoNotIndirectlyExposeMethodsWithLinkDemands")]
       [SecurityCritical]
       [RequiresUnreferencedCode("This constructor uses TransactionInterop.GetDtcTransaction and Marshal.GetIUnknownForObject which require COM interop not available in NativeAOT. Use the parameterless constructor or the constructor with timeout/description parameters instead.")]
       public unsafe KernelTransaction(Transaction transaction)
@@ -101,7 +99,6 @@ namespace Alphaleonis.Win32.Filesystem
       }
 
       /// <summary><see cref="KernelTransaction"/>クラスの新しいインスタンスを初期化します。</summary>
-      /// <exception cref="PlatformNotSupportedException">オペレーティングシステムがWindows Vistaより古い場合。</exception>
       /// <param name="securityDescriptor"><see cref="ObjectSecurity"/>セキュリティ記述子。</param>
       /// <param name="timeout"><para>トランザクションが準備状態に達していない場合に中止されるまでの時間（ミリ秒）。</para>
       /// <para>無限のタイムアウトを指定するには0を指定します。</para></param>
@@ -109,11 +106,6 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public KernelTransaction(ObjectSecurity securityDescriptor, int timeout, string description)
       {
-         if (!NativeMethods.IsAtLeastWindowsVista)
-         {
-            throw new PlatformNotSupportedException(new Win32Exception((int) Win32Errors.ERROR_OLD_WIN_VERSION).Message);
-         }
-
          using var securityAttributes = new Security.NativeMethods.SecurityAttributes(securityDescriptor);
          _hTrans = NativeMethods.CreateTransaction(securityAttributes, IntPtr.Zero, 0, 0, 0, timeout, description);
          var lastError = Marshal.GetLastWin32Error();            
@@ -124,16 +116,10 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>指定されたトランザクションのコミットを要求します。</summary>
       /// <exception cref="TransactionAlreadyCommittedException"/>
       /// <exception cref="TransactionAlreadyAbortedException"/>
-      /// <exception cref="PlatformNotSupportedException">オペレーティングシステムがWindows Vistaより古い場合。</exception>
       /// <exception cref="Win32Exception"/>
       [SecurityCritical]
       public void Commit()
       {
-         if (!NativeMethods.IsAtLeastWindowsVista)
-         {
-            throw new PlatformNotSupportedException(new Win32Exception((int) Win32Errors.ERROR_OLD_WIN_VERSION).Message);
-         }
-
          if (!NativeMethods.CommitTransaction(_hTrans))
          {
             CheckTransaction();
@@ -143,15 +129,9 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>指定されたトランザクションのロールバックを要求します。この関数は同期的です。</summary>
       /// <exception cref="TransactionAlreadyCommittedException"/>
       /// <exception cref="Win32Exception"/>
-      /// <exception cref="PlatformNotSupportedException">オペレーティングシステムがWindows Vistaより古い場合。</exception>
       [SecurityCritical]
       public void Rollback()
       {
-         if (!NativeMethods.IsAtLeastWindowsVista)
-         {
-            throw new PlatformNotSupportedException(new Win32Exception((int) Win32Errors.ERROR_OLD_WIN_VERSION).Message);
-         }
-
          if (!NativeMethods.RollbackTransaction(_hTrans))
          {
             CheckTransaction();

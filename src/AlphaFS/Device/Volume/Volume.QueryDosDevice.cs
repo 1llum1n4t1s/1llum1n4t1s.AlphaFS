@@ -48,15 +48,15 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static string QueryDosDevice(string deviceName)
       {
-         if (Utils.IsNullOrWhiteSpace(deviceName))
+         if (string.IsNullOrWhiteSpace(deviceName))
          {
-            throw new ArgumentNullException("deviceName");
+            throw new ArgumentNullException(nameof(deviceName));
          }
 
 
          var devName = QueryDosDeviceCore(deviceName, false).ToArray()[0];
 
-         return !Utils.IsNullOrWhiteSpace(devName) ? devName : null;
+         return !string.IsNullOrWhiteSpace(devName) ? devName : null;
       }
 
 
@@ -74,7 +74,7 @@ namespace Alphaleonis.Win32.Filesystem
          // deviceName は null が許可されています: 既存のすべての MS-DOS デバイス名のリストを取得します。
          // deviceName には末尾のバックスラッシュを含めることはできません。
 
-         if (!Utils.IsNullOrWhiteSpace(deviceName))
+         if (!string.IsNullOrWhiteSpace(deviceName))
          {
             if (deviceName.StartsWith(Path.GlobalRootPrefix, StringComparison.OrdinalIgnoreCase))
             {
@@ -145,7 +145,7 @@ namespace Alphaleonis.Win32.Filesystem
                   {
                      var assembledPath = buffer.ToString();
 
-                     assembledPath = !Utils.IsNullOrWhiteSpace(assembledPath) ? assembledPath : null;
+                     assembledPath = !string.IsNullOrWhiteSpace(assembledPath) ? assembledPath : null;
 
 
                      if (sort)

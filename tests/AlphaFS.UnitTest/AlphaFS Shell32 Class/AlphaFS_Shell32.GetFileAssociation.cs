@@ -47,25 +47,21 @@ namespace AlphaFS.UnitTest
          Console.WriteLine("Input Directory Path: [{0}]", inputPath);
 
 
-         var cnt = 0;
-         foreach (var file in System.IO.Directory.EnumerateFiles(inputPath))
-         {
-            var shell32Info = Alphaleonis.Win32.Filesystem.Shell32.GetShell32Info(file);
+         // Only associations which Windows itself defines, so the results do not depend on installed applications.
 
-            // Not much of a test...
-            Assert.IsNotNull(shell32Info);
+         var exeAssociation = Alphaleonis.Win32.Filesystem.Shell32.GetFileAssociation(System.IO.Path.Combine(inputPath, "cmd.exe"));
+         Console.WriteLine("\t.exe association: [{0}]", exeAssociation);
 
-            UnitTestConstants.Dump(shell32Info);
+         // An executable is its own handler.
+         Assert.AreEqual("%1", exeAssociation);
 
-            if (++cnt == 5)
-            {
-               break;
-            }
-         }
+
+         var mscAssociation = Alphaleonis.Win32.Filesystem.Shell32.GetFileAssociation(System.IO.Path.Combine(inputPath, "services.msc"));
+         Console.WriteLine("\t.msc association: [{0}]", mscAssociation);
+
+         Assert.AreEqual(System.IO.Path.Combine(Environment.SystemDirectory, "mmc.exe"), mscAssociation, true);
 
          Console.WriteLine();
-
-         Assert.IsGreaterThan(0, cnt, "No entries enumerated.");
       }
    }
 }

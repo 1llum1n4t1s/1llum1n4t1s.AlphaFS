@@ -42,7 +42,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          try
          {
-            foreach (var m in EnumerateVolumePathNames(volumeName).Where(m => !Utils.IsNullOrWhiteSpace(m) && m.Length < smallestMountPoint[0].Length))
+            foreach (var m in EnumerateVolumePathNames(volumeName).Where(m => !string.IsNullOrWhiteSpace(m) && m.Length < smallestMountPoint[0].Length))
                smallestMountPoint[0] = m;
          }
          catch
@@ -50,7 +50,7 @@ namespace Alphaleonis.Win32.Filesystem
          }
 
          var result = smallestMountPoint[0][0] == Path.WildcardStarMatchAllChar ? null : smallestMountPoint[0];
-         return Utils.IsNullOrWhiteSpace(result) ? null : result;
+         return string.IsNullOrWhiteSpace(result) ? null : result;
       }
    }
 }

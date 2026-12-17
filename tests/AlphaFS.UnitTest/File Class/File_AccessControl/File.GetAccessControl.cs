@@ -49,7 +49,7 @@ namespace AlphaFS.UnitTest
 
          var foundRules = false;
 
-         var sysIO = Alphaleonis.Win32.Filesystem.File.GetAccessControl(file.FullName);
+         var sysIO = System.IO.FileSystemAclExtensions.GetAccessControl(new System.IO.FileInfo(file.FullName));
          var sysIOaccessRules = sysIO.GetAccessRules(true, true, typeof(NTAccount));
 
 

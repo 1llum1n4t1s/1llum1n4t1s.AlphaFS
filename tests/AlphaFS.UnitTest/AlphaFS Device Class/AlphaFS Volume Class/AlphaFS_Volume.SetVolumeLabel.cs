@@ -45,77 +45,45 @@ namespace AlphaFS.UnitTest
          var originalLabel = Alphaleonis.Win32.Filesystem.Volume.GetVolumeLabel(drive);
          Console.WriteLine(template, drive, originalLabel);
 
-         Assert.IsTrue(originalLabel.Equals(Alphaleonis.Win32.Filesystem.Volume.GetVolumeLabel(drive)));
+         // 元のラベルを取り違えると復元で壊すため、書き換える前に System.IO の値と一致することを確かめる。
+         Assert.AreEqual(new System.IO.DriveInfo(drive).VolumeLabel, originalLabel);
 
          #endregion // Get Label
 
 
-         #region Set Label
-
-         var isLabelSet = false;
-         var currentLabel = Alphaleonis.Win32.Filesystem.Volume.GetVolumeLabel(drive);
          try
          {
+            #region Set Label
+
             Alphaleonis.Win32.Filesystem.Volume.SetVolumeLabel(drive, newLabel);
-            isLabelSet = true;
 
             Console.WriteLine(template, drive, newLabel);
             Console.WriteLine("Set label.");
-            Assert.AreNotEqual(newLabel, currentLabel);
-         }
-         catch (Exception ex)
-         {
-            Console.WriteLine("\nCaught (UNEXPECTED) {0}: [{1}]", ex.GetType().FullName, ex.Message.Replace(Environment.NewLine, "  "));
-         }
-         Assert.IsTrue(isLabelSet);
+            Assert.AreEqual(newLabel, new System.IO.DriveInfo(drive).VolumeLabel);
+            Assert.AreEqual(newLabel, Alphaleonis.Win32.Filesystem.Volume.GetVolumeLabel(drive));
 
-         #endregion // Set Label
+            #endregion // Set Label
 
 
-         #region Remove Label
+            #region Remove Label
 
-         var isLabelRemoved = false;
-         try
-         {
             Alphaleonis.Win32.Filesystem.Volume.DeleteVolumeLabel(drive);
-            isLabelRemoved = true;
 
-            currentLabel = Alphaleonis.Win32.Filesystem.Volume.GetVolumeLabel(drive);
-
-            Console.WriteLine(template, drive, currentLabel);
             Console.WriteLine("Removed label.");
-            Assert.IsTrue(currentLabel.Equals(string.Empty));
+            Assert.AreEqual(string.Empty, new System.IO.DriveInfo(drive).VolumeLabel);
+            Assert.AreEqual(string.Empty, Alphaleonis.Win32.Filesystem.Volume.GetVolumeLabel(drive));
+
+            #endregion // Remove Label
          }
-         catch (Exception ex)
+         finally
          {
-            Console.WriteLine("\nCaught (UNEXPECTED) {0}: [{1}]", ex.GetType().FullName, ex.Message.Replace(Environment.NewLine, "  "));
-         }
-         Assert.IsTrue(isLabelRemoved);
-
-         #endregion // Remove Label
-
-
-         #region Restore Label
-
-         isLabelSet = false;
-         try
-         {
+            // 途中で失敗しても、必ず元のラベルへ戻す。
             Alphaleonis.Win32.Filesystem.Volume.SetVolumeLabel(drive, originalLabel);
-            isLabelSet = true;
-
-            currentLabel = Alphaleonis.Win32.Filesystem.Volume.GetVolumeLabel(drive);
-
-            Console.WriteLine(template, drive, currentLabel);
             Console.WriteLine("Restored label.");
-            Assert.IsTrue(currentLabel.Equals(originalLabel));
          }
-         catch (Exception ex)
-         {
-            Console.WriteLine("\nCaught (UNEXPECTED) {0}: [{1}]", ex.GetType().FullName, ex.Message.Replace(Environment.NewLine, "  "));
-         }
-         Assert.IsTrue(isLabelSet);
 
-         #endregion // Restore Label
+
+         Assert.AreEqual(originalLabel, new System.IO.DriveInfo(drive).VolumeLabel);
       }
    }
 }

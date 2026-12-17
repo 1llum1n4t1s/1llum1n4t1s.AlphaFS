@@ -38,10 +38,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static void WriteAllBytesCore(KernelTransaction transaction, string path, byte[] bytes, PathFormat pathFormat)
       {
-         if (null == bytes)
-         {
-            throw new ArgumentNullException("bytes");
-         }
+         ArgumentNullException.ThrowIfNull(bytes);
 
          using var fs = OpenCore(transaction, path, FileMode.Create, FileAccess.Write, FileShare.Read, ExtendedFileAttributes.Normal, null, null, pathFormat);
          fs.Write(bytes, 0, bytes.Length);

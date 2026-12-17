@@ -19,15 +19,12 @@
  *  THE SOFTWARE. 
  */
 
-using System.Diagnostics.CodeAnalysis;
-
 namespace Alphaleonis.Win32.Filesystem
 {
    /// <summary>Represents the encryption status of the specified file.</summary>
    public enum FileEncryptionStatus
    {
       /// <summary>The file can be encrypted.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Encryptable")]
       Encryptable = 0,
 
       /// <summary>The file is encrypted.</summary>
@@ -46,7 +43,6 @@ namespace Alphaleonis.Win32.Filesystem
       Unknown = 5,
 
       /// <summary>The file system does not support file encryption.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Filesystem")]
       NoFilesystemSupport = 6,
 
       /// <summary>Reserved for future use.</summary>

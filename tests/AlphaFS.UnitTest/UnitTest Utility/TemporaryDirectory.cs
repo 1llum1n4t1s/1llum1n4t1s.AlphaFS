@@ -39,12 +39,12 @@ namespace AlphaFS.UnitTest
          // ネットワーク共有へ到達できない環境では、UNC パスを組み立てる前に skip する。
          UnitTestConstants.PrintUnitTestHeader(isNetwork);
 
-         if (Alphaleonis.Utils.IsNullOrWhiteSpace(folderPrefix))
+         if (string.IsNullOrWhiteSpace(folderPrefix))
          {
             folderPrefix = "AlphaFS.TempRoot";
          }
 
-         if (Alphaleonis.Utils.IsNullOrWhiteSpace(root))
+         if (string.IsNullOrWhiteSpace(root))
          {
             root = TempPath;
          }
@@ -289,7 +289,7 @@ namespace AlphaFS.UnitTest
       /// <summary>Returns a <see cref="System.IO.DirectoryInfo"/> instance to an existing directory, possibly with read-only and/or hidden attributes set.</summary>
       private System.IO.DirectoryInfo CreateDirectoryCore(string folderFullPath, bool randomizedDates = false, bool readOnly = false, bool hidden = false)
       {
-         var dirInfo = System.IO.Directory.CreateDirectory(!Alphaleonis.Utils.IsNullOrWhiteSpace(folderFullPath) ? folderFullPath : RandomDirectoryFullPath);
+         var dirInfo = System.IO.Directory.CreateDirectory(!string.IsNullOrWhiteSpace(folderFullPath) ? folderFullPath : RandomDirectoryFullPath);
 
          SetRandomizedDates(dirInfo, randomizedDates);
 
@@ -302,7 +302,7 @@ namespace AlphaFS.UnitTest
       /// <summary>Returns a <see cref="System.IO.FileInfo"/> instance to an existing file, possibly with read-only and/or hidden attributes set.</summary>
       private System.IO.FileInfo CreateFileCore(string fileFullPath, bool randomizedDates = false, bool readOnly = false, bool hidden = false)
       {
-         var fileInfo = new System.IO.FileInfo(!Alphaleonis.Utils.IsNullOrWhiteSpace(fileFullPath) ? fileFullPath : RandomTxtFileFullPath);
+         var fileInfo = new System.IO.FileInfo(!string.IsNullOrWhiteSpace(fileFullPath) ? fileFullPath : RandomTxtFileFullPath);
 
          using (var fs = fileInfo.Create())
             fs.SetLength(new Random(DateTime.UtcNow.Millisecond).Next(0, UnitTestConstants.OneMebibyte));

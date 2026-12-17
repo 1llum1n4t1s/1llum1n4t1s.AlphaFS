@@ -47,16 +47,14 @@ namespace AlphaFS.UnitTest
             // AlphaFS
             try
             {
-               var expected = path.StartsWith(Alphaleonis.Win32.Filesystem.Path.UncPrefix, StringComparison.OrdinalIgnoreCase);
+               // \\server\share and \\?\UNC\server\share are UNC paths; other \\?\ paths (drive, volume, GLOBALROOT) are not.
+               var expected = path.StartsWith(Alphaleonis.Win32.Filesystem.Path.LongPathUncPrefix, StringComparison.OrdinalIgnoreCase) ||
+                              path.StartsWith(Alphaleonis.Win32.Filesystem.Path.UncPrefix, StringComparison.OrdinalIgnoreCase) &&
+                              !path.StartsWith(Alphaleonis.Win32.Filesystem.Path.LongPathPrefix, StringComparison.OrdinalIgnoreCase);
 
                actual = Alphaleonis.Win32.Filesystem.Path.IsUncPath(path);
 
-               if (!(!path.StartsWith(Alphaleonis.Win32.Filesystem.Path.GlobalRootPrefix, StringComparison.OrdinalIgnoreCase) ||
-                     !path.StartsWith(Alphaleonis.Win32.Filesystem.Path.VolumePrefix, StringComparison.OrdinalIgnoreCase)))
-
-               {
-                  Assert.AreEqual(expected, actual);
-               }
+               Assert.AreEqual(expected, actual);
 
                if (actual)
                {

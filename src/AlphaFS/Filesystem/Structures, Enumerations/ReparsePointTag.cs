@@ -19,8 +19,6 @@
  *  THE SOFTWARE. 
  */
 
-using System.Diagnostics.CodeAnalysis;
-
 namespace Alphaleonis.Win32.Filesystem
 {
    /// <summary>Enumeration specifying the different reparse point tags.</summary>
@@ -45,19 +43,16 @@ namespace Alphaleonis.Win32.Filesystem
       DriverExtender = unchecked ((int) 2147483653),
 
       /// <summary>IO_REPARSE_TAG_DEDUP</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dedup")]
       Dedup = unchecked ((int) 2147483667),
 
       /// <summary>IO_REPARSE_TAG_DFS
       /// <para>Used by the DFS filter.</para>
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       Dfs = unchecked ((int) 2147483658),
 
       /// <summary>IO_REPARSE_TAG_DFSR
       /// <para>Used by the DFS filter.</para>
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfsr")]
       Dfsr = unchecked ((int) 2147483666),
 
       /// <summary>IO_REPARSE_TAG_FILTER_MANAGER
@@ -68,19 +63,16 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>IO_REPARSE_TAG_HSM
       /// <para>(Obsolete) Used by legacy Hierarchical Storage Manager Product.</para>
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Hsm")]
       Hsm = unchecked ((int) 3221225476),
 
       /// <summary>IO_REPARSE_TAG_HSM2
       /// <para>(Obsolete) Used by legacy Hierarchical Storage Manager Product.</para>
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Hsm")]
       Hsm2 = unchecked ((int) 2147483654),
 
       /// <summary>IO_REPARSE_TAG_NFS
       /// <para>NFS symlinks, Windows 8 / SMB3 and later.</para>
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Nfs")]
       Nfs = unchecked ((int) 2147483668),
 
       /// <summary>IO_REPARSE_TAG_MOUNT_POINT
@@ -96,11 +88,9 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>IO_REPARSE_TAG_SYMLINK
       /// <para>Used for symbolic link support.</para>
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Sym")]
       SymLink = unchecked ((int) 2684354572),
 
       /// <summary>IO_REPARSE_TAG_WIM</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Wim")]
       Wim = unchecked ((int) 2147483656)
    }
 }

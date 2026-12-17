@@ -41,6 +41,10 @@ namespace AlphaFS.UnitTest
          Console.WriteLine("\n\tCRC64: {0}", hash);
 
          Assert.AreEqual("d7931f909aa8e0c5", hash);
+
+         var secondHash = crc64.ComputeHash(System.Text.Encoding.ASCII.GetBytes(UnitTestConstants.StreamArrayContent[1])).Aggregate(string.Empty, (current, b) => current + b.ToString("x2").ToLower());
+
+         Assert.AreEqual("cff603319a3736cc", secondHash, "CRC64 の2つ目の入力");
       }
    }
 }

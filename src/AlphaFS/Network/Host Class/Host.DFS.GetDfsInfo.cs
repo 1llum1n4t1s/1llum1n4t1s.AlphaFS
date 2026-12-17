@@ -20,8 +20,6 @@
  */
 
 using System;
-using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using System.Net.NetworkInformation;
 using System.Security;
 
@@ -32,10 +30,7 @@ namespace Alphaleonis.Win32.Network
       /// <summary>指定された DFS 名前空間内の DFS ルートまたはリンクに関する情報を取得します.</summary>
       /// <returns>A <see cref="DfsInfo"/> instance.</returns>
       /// <exception cref="NetworkInformationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="dfsName">DFS ルートまたはリンクの汎用名前付け規則 (UNC) パス。</param>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "dfs")]
       [SecurityCritical]
       public static DfsInfo GetDfsInfo(string dfsName)
       {
@@ -49,7 +44,6 @@ namespace Alphaleonis.Win32.Network
       /// <returns>A <see cref="DfsInfo"/> instance.</returns>
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="NetworkInformationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="getFromClient">
       ///   <c>true</c> retrieves information about a Distributed File System (DFS) root or link from the cache maintained by the
       ///   DFS client. When <c>false</c> retrieves information about a specified Distributed File System (DFS) root or link in a
@@ -67,20 +61,14 @@ namespace Alphaleonis.Win32.Network
       [SecurityCritical]
       internal static DfsInfo GetDfsInfoCore(bool getFromClient, string dfsName, string serverName, string shareName)
       {
-         if (!Filesystem.NativeMethods.IsAtLeastWindowsVista)
+         if (string.IsNullOrWhiteSpace(dfsName))
          {
-            throw new PlatformNotSupportedException(new Win32Exception((int) Win32Errors.ERROR_OLD_WIN_VERSION).Message);
+            throw new ArgumentNullException(nameof(dfsName));
          }
 
 
-         if (Utils.IsNullOrWhiteSpace(dfsName))
-         {
-            throw new ArgumentNullException("dfsName");
-         }
-
-
-         serverName = !Utils.IsNullOrWhiteSpace(serverName) ? serverName : null;
-         shareName = !Utils.IsNullOrWhiteSpace(shareName) ? shareName : null;
+         serverName = !string.IsNullOrWhiteSpace(serverName) ? serverName : null;
+         shareName = !string.IsNullOrWhiteSpace(shareName) ? shareName : null;
 
 
          // Level 9 = DFS_INFO_9

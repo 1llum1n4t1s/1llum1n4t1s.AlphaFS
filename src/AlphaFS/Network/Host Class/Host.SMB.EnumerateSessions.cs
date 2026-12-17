@@ -23,7 +23,6 @@ using System;
 using System.Collections.Generic;
 using System.Net.NetworkInformation;
 using System.Security;
-using Alphaleonis.Win32.Filesystem;
 
 namespace Alphaleonis.Win32.Network
 {
@@ -90,7 +89,7 @@ namespace Alphaleonis.Win32.Network
          // clientName is allowed to be null.
          // userName is allowed to be null.
 
-         var stripUnc = !Utils.IsNullOrWhiteSpace(hostName) ? Path.GetRegularPathCore(hostName, GetFullPathOptions.CheckInvalidPathChars, false).Replace(Path.UncPrefix, string.Empty) : null;
+         var stripUnc = !string.IsNullOrWhiteSpace(hostName) ? GetHostNameWithoutUncPrefix(hostName) : null;
 
 
          // Start with SESSION_INFO_502 structure.

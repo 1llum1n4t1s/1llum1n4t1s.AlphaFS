@@ -31,10 +31,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// <returns>名前に無効な文字が含まれていない場合は <c>true</c>。それ以外は <c>false</c>。</returns>
       public static bool IsValidName(string name)
       {
-         if (null == name)
-         {
-            throw new ArgumentNullException("name");
-         }
+         ArgumentNullException.ThrowIfNull(name);
 
          return name.IndexOfAny(GetInvalidFileNameChars()) < 0;
       }

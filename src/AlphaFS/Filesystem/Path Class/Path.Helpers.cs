@@ -40,7 +40,7 @@ namespace Alphaleonis.Win32.Filesystem
             if (tackle.Length >= 2 && tackle[0] == CurrentDirectoryPrefixChar)
 
             {
-               throw new ArgumentException(Resources.UNC_Path_Should_Match_Format, "path");
+               throw new ArgumentException(Resources.UNC_Path_Should_Match_Format, nameof(path));
             }
          }
       }
@@ -56,7 +56,7 @@ namespace Alphaleonis.Win32.Filesystem
       internal static void CheckSupportedPathFormat(string path, bool checkInvalidPathChars, bool checkAdditional)
       {
          // "."
-         if (Utils.IsNullOrWhiteSpace(path) || path.Length == 1)
+         if (string.IsNullOrWhiteSpace(path) || path.Length == 1)
          {
             return;
          }
@@ -71,7 +71,7 @@ namespace Alphaleonis.Win32.Filesystem
          {
             if (isArgumentException)
             {
-               throw new ArgumentException(string.Format(CultureInfo.InvariantCulture, Resources.Unsupported_Path_Format, regularPath), "path");
+               throw new ArgumentException(string.Format(CultureInfo.InvariantCulture, Resources.Unsupported_Path_Format, regularPath), nameof(path));
             }
 
             throw new NotSupportedException(string.Format(CultureInfo.InvariantCulture, Resources.Unsupported_Path_Format, regularPath));
@@ -93,14 +93,11 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       private static void CheckInvalidPathChars(string path, bool checkAdditional, bool allowEmpty)
       {
-         if (null == path)
-         {
-            throw new ArgumentNullException("path");
-         }
+         ArgumentNullException.ThrowIfNull(path);
 
-         if (!allowEmpty && Utils.IsNullOrWhiteSpace(path))
+         if (!allowEmpty && string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, "path");
+            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, nameof(path));
          }
 
          // Unicodeパスでは失敗する可能性がある。
@@ -128,7 +125,7 @@ namespace Alphaleonis.Win32.Filesystem
                case 60: // <  (less than)
                case 62: // >  (greater than)
                case 124: // |  (pipe)
-                  throw new ArgumentException(string.Format(CultureInfo.InvariantCulture, Resources.Illegal_Characters_In_Path, (char) num), "path");
+                  throw new ArgumentException(string.Format(CultureInfo.InvariantCulture, Resources.Illegal_Characters_In_Path, (char) num), nameof(path));
 
                default:
                   // 32: space
@@ -193,7 +190,7 @@ namespace Alphaleonis.Win32.Filesystem
                return GetFullPathCore(transaction, false, path, GetFullPathOptions.AsLongPath | options);
 
             default:
-               throw new ArgumentException("Invalid value: " + pathFormat, "pathFormat");
+               throw new ArgumentException("Invalid value: " + pathFormat, nameof(pathFormat));
          }
       }
 
@@ -262,7 +259,6 @@ namespace Alphaleonis.Win32.Filesystem
 
 
       [SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
-      [SuppressMessage("Microsoft.Performance", "CA1809:AvoidExcessiveLocals")]
       private static string NormalizePath(string path, GetFullPathOptions options)
       {
          var newBuffer = new StringBuilder(path.Length);
@@ -292,7 +288,7 @@ namespace Alphaleonis.Win32.Filesystem
          // LEGACY: This code is here for backwards compatibility reasons.
          // It ensures that "\\foo.cs\bar.cs" stays "\\foo.cs\bar.cs" instead of being turned into "\foo.cs\bar.cs".
 
-         if (!Utils.IsNullOrWhiteSpace(path) && (path[0] == DirectorySeparatorChar || path[0] == AltDirectorySeparatorChar))
+         if (!string.IsNullOrWhiteSpace(path) && (path[0] == DirectorySeparatorChar || path[0] == AltDirectorySeparatorChar))
          {
             newBuffer.Append(DirectorySeparatorChar);
             index++;
@@ -411,7 +407,7 @@ namespace Alphaleonis.Win32.Filesystem
 
                         if (!validPath)
                         {
-                           throw new ArgumentException(path, "path");
+                           throw new ArgumentException(path, nameof(path));
                         }
 
 
@@ -491,7 +487,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          if (newBuffer.Length == 0)
          {
-            throw new ArgumentException(path, "path");
+            throw new ArgumentException(path, nameof(path));
          }
 
 
@@ -499,14 +495,14 @@ namespace Alphaleonis.Win32.Filesystem
          // Note we've probably turned them into "file:\D:\foo.tmp" by now.
          // But for compatibility, ensure that callers that aren't doing a full check aren't rejected here.
 
+         var normalizedPath = newBuffer.ToString();
+
          if ((options & GetFullPathOptions.FullCheck) != 0)
          {
-            var newBufferString = newBuffer.ToString();
-
-            if (newBufferString.StartsWith(Uri.UriSchemeHttp + ":", StringComparison.OrdinalIgnoreCase) ||
-                newBufferString.StartsWith(Uri.UriSchemeFile + ":", StringComparison.OrdinalIgnoreCase))
+            if (normalizedPath.StartsWith("http:", StringComparison.OrdinalIgnoreCase) ||
+                normalizedPath.StartsWith("file:", StringComparison.OrdinalIgnoreCase))
             {
-               throw new ArgumentException(path, "path");
+               throw new ArgumentException(path, nameof(path));
             }
          }
 
@@ -518,7 +514,7 @@ namespace Alphaleonis.Win32.Filesystem
          // この検証を本当に有効化すると現在通っているパスを弾き始めるので、復活させるなら
          // 受け入れ可能なパスの範囲を決め直したうえで別途行う。
 
-         return newBuffer.ToString();
+         return normalizedPath;
       }
 
 
@@ -533,7 +529,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          if (path[start] != CurrentDirectoryPrefixChar)
          {
-            throw new ArgumentException(path, "path");
+            throw new ArgumentException(path, nameof(path));
          }
 
 
@@ -545,7 +541,7 @@ namespace Alphaleonis.Win32.Filesystem
 
             if (startedWithVolumeSeparator && numDots > 2)
             {
-               throw new ArgumentException(path, "path");
+               throw new ArgumentException(path, nameof(path));
             }
 
 
@@ -557,7 +553,7 @@ namespace Alphaleonis.Win32.Filesystem
                {
                   if (path[i] != CurrentDirectoryPrefixChar)
                   {
-                     throw new ArgumentException(path, "path");
+                     throw new ArgumentException(path, nameof(path));
                   }
                }
 
@@ -568,7 +564,7 @@ namespace Alphaleonis.Win32.Filesystem
             {
                if (numDots > 1)
                {
-                  throw new ArgumentException(path, "path");
+                  throw new ArgumentException(path, nameof(path));
                }
 
                numDots = 1;

@@ -20,8 +20,6 @@
  */
 
 using System;
-using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
 
@@ -108,39 +106,7 @@ namespace Alphaleonis
       }
 
 
-      /// <summary>列挙フィールド値の属性を取得します。</summary>
-      /// <returns>列挙オプションに属する説明（文字列として）。</returns>
-      /// <param name="enumValue"><see cref="Alphaleonis.Win32.Filesystem.DeviceGuid"/> 列挙型のいずれか。</param>
-      /// <remarks>列挙型のフィールドと <see cref="DescriptionAttribute"/> をリフレクションで読み取るため、NativeAOT / トリミングでは
-      /// 該当属性が削除されるとマッピングが壊れる可能性がある。利用側は呼び出し対象 enum 型のメタデータが保持されるよう注意すること。</remarks>
-      [RequiresUnreferencedCode("Uses reflection (Type.GetField + GetCustomAttributes) to read DescriptionAttribute. Enum type metadata and DescriptionAttribute must be preserved for AOT/trimming.")]
-      public static string GetEnumDescription(Enum enumValue)
-      {
-         var enumValueString = enumValue.ToString();
-
-         var fi = enumValue.GetType().GetField(enumValueString);
-
-         if (fi is null)
-         {
-            return enumValueString;
-         }
-
-         var attributes = (DescriptionAttribute[]) fi.GetCustomAttributes(typeof(DescriptionAttribute), false);
-
-         return attributes.Length > 0 ? attributes[0].Description : enumValueString;
-      }
-
-
-      /// <summary>指定された文字列が null、空、または空白文字のみで構成されているかどうかを示します。</summary>
-      /// <returns><paramref name="value"/> パラメーターが null または <see cref="string.Empty"/>、もしくは <paramref name="value"/> が空白文字のみで構成されている場合は <c>true</c>。</returns>
-      /// <param name="value">テストする文字列。</param>
-      public static bool IsNullOrWhiteSpace(string value)
-      {
-         return string.IsNullOrWhiteSpace(value);
-      }
-
-
-      /// <summary>型 T の数値を <see cref="CultureInfo.InvariantCulture"/> を使用してフォーマットし、単位サイズのサフィックスを付けた文字列に変換します。</summary>
+      /// <summary>型 T の数値を <see cref="CultureInfo.CurrentCulture"/> を使用してフォーマットし、単位サイズのサフィックスを付けた文字列に変換します。</summary>
       public static string UnitSizeToText<T>(T numberOfBytes)
       {
          // CultureInfo.CurrentCulture は地域アプレットで設定されたカルチャを使用する。

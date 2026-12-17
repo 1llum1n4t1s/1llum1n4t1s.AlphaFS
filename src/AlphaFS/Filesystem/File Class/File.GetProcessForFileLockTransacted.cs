@@ -36,7 +36,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="ArgumentOutOfRangeException"/>
       /// <exception cref="InvalidOperationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="filePath">ファイルへのパス。</param>
       public static Collection<Process> GetProcessForFileLockTransacted(KernelTransaction transaction, string filePath)
@@ -54,7 +53,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="ArgumentOutOfRangeException"/>
       /// <exception cref="InvalidOperationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="filePath">ファイルへのパス。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
@@ -73,7 +71,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="ArgumentOutOfRangeException"/>
       /// <exception cref="InvalidOperationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="filePaths">1つ以上のファイルパスのリスト。</param>
       public static Collection<Process> GetProcessForFileLockTransacted(KernelTransaction transaction, Collection<string> filePaths)
@@ -91,7 +88,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="ArgumentOutOfRangeException"/>
       /// <exception cref="InvalidOperationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="filePaths">1つ以上のファイルパスのリスト。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>

@@ -61,7 +61,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// <returns><c>true</c> if the drive exists, <c>false</c> otherwise.</returns>
       internal static bool ExistsDriveOrFolderOrFile(KernelTransaction transaction, string path, bool isFolder, int lastError, bool throwIfDriveNotExists, bool throwIfFolderOrFileNotExists)
       {
-         if (Utils.IsNullOrWhiteSpace(path))
+         if (string.IsNullOrWhiteSpace(path))
          {
             return false;
          }

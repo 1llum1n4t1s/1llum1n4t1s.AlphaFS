@@ -49,7 +49,9 @@ namespace AlphaFS.UnitTest
             long streamLength;
             var tenNumbers = "0123456789";
             var thousand = 100 * tenNumbers.Length;
-            var compressedSize = 4096;
+
+            // ネットワーク側も同じローカルボリュームを指すため、クラスタサイズはローカルのパスから取る。
+            var clusterSize = Alphaleonis.Win32.Filesystem.Volume.GetDiskFreeSpace(System.IO.Path.GetPathRoot(System.IO.Path.GetTempPath())).ClusterSize;
 
 
             // Size: 9,76 KB(10.000 bytes)
@@ -77,7 +79,12 @@ namespace AlphaFS.UnitTest
             Console.WriteLine("\tFile size (compressed)  : {0:N0} bytes ({1})", fileLength, Alphaleonis.Utils.UnitSizeToText(fileLength));
 
 
-            Assert.IsTrue(fileLength == compressedSize && fileLength != streamLength, $"File should be [{compressedSize:N0}] bytes in size.");
+            // NTFS は 16 クラスタ単位で圧縮する。この繰り返しデータは、各単位が 1 クラスタに収まる。
+            var compressionUnit = 16 * clusterSize;
+            var compressedSize = (streamLength + compressionUnit - 1) / compressionUnit * clusterSize;
+
+            Assert.AreEqual(compressedSize, fileLength, $"File should be [{compressedSize:N0}] bytes in size.");
+            Assert.IsLessThan(streamLength, fileLength);
          }
 
          Console.WriteLine();

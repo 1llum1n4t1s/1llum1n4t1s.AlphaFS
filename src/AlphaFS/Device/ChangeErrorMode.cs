@@ -36,28 +36,12 @@ namespace Alphaleonis.Win32.Filesystem
          /// <param name="mode"><see cref="ErrorMode"/> 値のいずれか。</param>
          public ChangeErrorMode(ErrorMode mode)
          {
-            if (IsAtLeastWindows7)
-            {
-               SetThreadErrorMode(mode, out _oldMode);
-            }
-            else
-            {
-               _oldMode = SetErrorMode(mode);
-            }
+            SetThreadErrorMode(mode, out _oldMode);
          }
 
          void IDisposable.Dispose()
          {
-            ErrorMode oldMode;
-
-            if (IsAtLeastWindows7)
-            {
-               SetThreadErrorMode(_oldMode, out oldMode);
-            }
-            else
-            {
-               SetErrorMode(_oldMode);
-            }
+            SetThreadErrorMode(_oldMode, out _);
          }
       }
    }

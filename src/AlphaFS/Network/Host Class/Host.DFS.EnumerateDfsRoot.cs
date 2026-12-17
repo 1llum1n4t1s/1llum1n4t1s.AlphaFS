@@ -21,12 +21,9 @@
 
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Net.NetworkInformation;
 using System.Security;
-using Alphaleonis.Win32.Filesystem;
 
 namespace Alphaleonis.Win32.Network
 {
@@ -35,8 +32,6 @@ namespace Alphaleonis.Win32.Network
       /// <summary>ローカルホストから DFS 名前空間を列挙します.</summary>
       /// <returns><see cref="IEnumerable{String}"/> of DFS Root namespaces from the local host.</returns>
       /// <exception cref="NetworkInformationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       [SecurityCritical]
       public static IEnumerable<string> EnumerateDfsRoot()
       {
@@ -47,10 +42,8 @@ namespace Alphaleonis.Win32.Network
       /// <summary>Enumerates the DFS namespaces from a host.</summary>
       /// <returns><see cref="IEnumerable{String}"/> of DFS Root namespaces from a host.</returns>
       /// <exception cref="NetworkInformationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="host">The DNS or NetBIOS name of a host.</param>
       /// <param name="continueOnException"><c>true</c> リソース不足などの失敗から発生する可能性のある例外を抑制します。</param>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       [SecurityCritical]
       public static IEnumerable<string> EnumerateDfsRoot(string host, bool continueOnException)
       {
@@ -64,19 +57,11 @@ namespace Alphaleonis.Win32.Network
       /// <returns><see cref="IEnumerable{String}"/> of DFS Root namespaces from a host.</returns>
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="NetworkInformationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="host">The DNS or NetBIOS name of a host.</param>
       /// <param name="continueOnException"><c>true</c> リソース不足などの失敗から発生する可能性のある例外を抑制します。</param>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       [SecurityCritical]
       internal static IEnumerable<string> EnumerateDfsRootCore(string host, bool continueOnException)
       {
-         if (!Filesystem.NativeMethods.IsAtLeastWindowsVista)
-         {
-            throw new PlatformNotSupportedException(new Win32Exception((int) Win32Errors.ERROR_OLD_WIN_VERSION).Message);
-         }
-
-
          return EnumerateNetworkObjectCore(new FunctionData(), (NativeMethods.DFS_INFO_300 structure, SafeNetApiBufferHandle buffer) => new DfsInfo {EntryPath = structure.DfsName},
 
             (FunctionData functionData, out SafeNetApiBufferHandle buffer, int prefMaxLen, out uint entriesRead, out uint totalEntries, ref uint resumeHandle) =>
@@ -87,7 +72,7 @@ namespace Alphaleonis.Win32.Network
                // However, the resulting OpenResourceInfo.Host property will be empty.
                // So, explicitly state Environment.MachineName to prevent this.
                // Furthermore, the UNC prefix: \\ is not required and always removed.
-               var stripUnc = !Utils.IsNullOrWhiteSpace(host) ? Path.GetRegularPathCore(host, GetFullPathOptions.CheckInvalidPathChars, false).Replace(Path.UncPrefix, string.Empty) : Environment.MachineName;
+               var stripUnc = !string.IsNullOrWhiteSpace(host) ? GetHostNameWithoutUncPrefix(host) : Environment.MachineName;
 
                return NativeMethods.NetDfsEnum(stripUnc, 300, prefMaxLen, out buffer, out entriesRead, ref resumeHandle);
 

@@ -60,8 +60,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="junk1">使用しません。</param>
       /// <param name="junk2">使用しません。</param>
       /// <remarks>このコンストラクターはディレクトリの存在を確認しません。このコンストラクターは、後続の操作でディスクにアクセスするために使用される文字列のプレースホルダーです。</remarks>
-      [SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "junk1")]
-      [SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "junk2")]
       private DirectoryInfo(KernelTransaction transaction, string fullPath, bool junk1, bool junk2)
       {
          IsDirectory = true;

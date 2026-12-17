@@ -27,7 +27,7 @@ using System.Threading;
 
 namespace AlphaFS.UnitTest
 {
-   public partial class CopyTest
+   public partial class CopyRetryTest
    {
       // Pattern: <class>_<function>_<scenario>_<expected result>
 
@@ -97,11 +97,8 @@ namespace AlphaFS.UnitTest
                sw.Stop();
 
 
-               var waitTime = filters.ErrorRetry * filters.ErrorRetryTimeout;
-
-               Assert.AreEqual(6, waitTime, "The timeout is not what is expected.");
-               Assert.AreEqual(6, sw.Elapsed.Seconds, "The timeout is not what is expected.");
-               Assert.AreEqual(errorCount, 1 + filters.ErrorRetry);
+               AssertRetryWait(sw.Elapsed, filters.ErrorRetry, filters.ErrorRetryTimeout);
+               Assert.AreEqual(3, errorCount);
             }
          }
          

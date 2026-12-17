@@ -29,7 +29,6 @@ namespace Alphaleonis.Win32.Filesystem
    {
       /// <summary>[AlphaFS] 指定されたファイルの変更日時を取得します。</summary>
       /// <returns>指定されたファイルの変更日時に設定された<see cref="DateTime"/>構造体。この値はローカル時刻で表されます。</returns>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">作成日時情報を取得するファイル。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
       [SecurityCritical]
@@ -41,7 +40,6 @@ namespace Alphaleonis.Win32.Filesystem
 
       /// <summary>[AlphaFS] 指定されたファイルの変更日時を取得します。</summary>
       /// <returns>指定されたファイルの変更日時に設定された<see cref="DateTime"/>構造体。この値はローカル時刻で表されます。</returns>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">作成日時情報を取得するファイル。</param>
       [SecurityCritical]
       public static DateTime GetChangeTime(string path)
@@ -52,7 +50,6 @@ namespace Alphaleonis.Win32.Filesystem
 
       /// <summary>[AlphaFS] 指定されたファイルの変更日時を取得します。</summary>
       /// <returns>指定されたファイルの変更日時に設定された<see cref="DateTime"/>構造体。この値はローカル時刻で表されます。</returns>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="safeFileHandle">情報を取得するファイルまたはディレクトリへのオープンハンドル。</param>
       [SecurityCritical]
       public static DateTime GetChangeTime(SafeFileHandle safeFileHandle)

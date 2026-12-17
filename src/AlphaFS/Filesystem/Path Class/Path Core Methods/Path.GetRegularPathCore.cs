@@ -42,14 +42,11 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static string GetRegularPathCore(string path, GetFullPathOptions options, bool allowEmpty)
       {
-         if (null == path)
-         {
-            throw new ArgumentNullException("path");
-         }
+         ArgumentNullException.ThrowIfNull(path);
 
-         if (!allowEmpty && Utils.IsNullOrWhiteSpace(path))
+         if (!allowEmpty && string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, "path");
+            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, nameof(path));
          }
 
          if (options != GetFullPathOptions.None)
@@ -65,7 +62,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          // DosDeviceUncPrefix (\??\UNC\) — LongPathPrefix で始まらないため別途チェック
          if (path.StartsWith(DosDeviceUncPrefix, StringComparison.OrdinalIgnoreCase))
-            return UncPrefix + path.Substring(DosDeviceUncPrefix.Length);
+            return string.Concat(UncPrefix, path.AsSpan(DosDeviceUncPrefix.Length));
 
          // LogicalDrivePrefix (\\.\) — LongPathPrefix で始まらないため別途チェック
          if (path.StartsWith(LogicalDrivePrefix, StringComparison.Ordinal))
@@ -81,7 +78,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          // 以下、LongPathPrefix で始まるパスのみ到達
          if (path.StartsWith(LongPathUncPrefix, StringComparison.OrdinalIgnoreCase))
-            return UncPrefix + path.Substring(LongPathUncPrefix.Length);
+            return string.Concat(UncPrefix, path.AsSpan(LongPathUncPrefix.Length));
 
          if (path.StartsWith(GlobalRootPrefix, StringComparison.OrdinalIgnoreCase) ||
              path.StartsWith(VolumePrefix, StringComparison.OrdinalIgnoreCase))

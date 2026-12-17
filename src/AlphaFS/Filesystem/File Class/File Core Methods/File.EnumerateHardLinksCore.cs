@@ -19,9 +19,7 @@
  *  THE SOFTWARE. 
  */
 
-using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -31,17 +29,11 @@ namespace Alphaleonis.Win32.Filesystem
    {
       /// <summary>[AlphaFS] 指定された<paramref name="path"/>へのすべてのハードリンクの列挙を作成します。</summary>
       /// <returns>指定された<paramref name="path"/>へのすべてのハードリンクの<see cref="string"/>の列挙可能なコレクション</returns>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">ファイルの名前。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
       internal static IEnumerable<string> EnumerateHardLinksCore(KernelTransaction transaction, string path, PathFormat pathFormat)
       {
-         if (!NativeMethods.IsAtLeastWindowsVista)
-         {
-            throw new PlatformNotSupportedException(new Win32Exception((int) Win32Errors.ERROR_OLD_WIN_VERSION).Message);
-         }
-
          var pathLp = Path.GetExtendedLengthPathCore(transaction, path, pathFormat, GetFullPathOptions.RemoveTrailingDirectorySeparator | GetFullPathOptions.FullCheck);
 
          // デフォルトのバッファ長。必要に応じて拡張されますが、通常は発生しません。

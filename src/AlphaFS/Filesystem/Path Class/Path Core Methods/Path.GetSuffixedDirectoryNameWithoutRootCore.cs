@@ -57,10 +57,10 @@ namespace Alphaleonis.Win32.Filesystem
                tmpParent = parentFolder.Parent.Parent;
             }
 
-         } while (null != tmpParent && null != tmpParent.Root.Parent && null != tmpParent.Parent && !Utils.IsNullOrWhiteSpace(tmpParent.Parent.ToString()));
+         } while (null != tmpParent && null != tmpParent.Root.Parent && null != tmpParent.Parent && !string.IsNullOrWhiteSpace(tmpParent.Parent.ToString()));
 
 
-         return !Utils.IsNullOrWhiteSpace(suffixedDirectoryNameWithoutRoot)
+         return !string.IsNullOrWhiteSpace(suffixedDirectoryNameWithoutRoot)
 
             ? AddTrailingDirectorySeparator(suffixedDirectoryNameWithoutRoot.TrimStart(DirectorySeparatorChar), false)
 

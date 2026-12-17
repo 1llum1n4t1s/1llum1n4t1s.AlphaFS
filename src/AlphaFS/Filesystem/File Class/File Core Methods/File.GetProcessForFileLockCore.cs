@@ -21,7 +21,6 @@
 
 using System;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -40,27 +39,17 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="ArgumentOutOfRangeException"/>
       /// <exception cref="InvalidOperationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="filePaths">1つ以上のファイルパスのリスト。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
       [SuppressMessage("Microsoft.Usage", "CA1806:DoNotIgnoreMethodResults", MessageId = "Alphaleonis.Win32.Filesystem.NativeMethods.RmEndSession(System.UInt32)")]
       internal static Collection<Process> GetProcessForFileLockCore(KernelTransaction transaction, Collection<string> filePaths, PathFormat pathFormat)
       {
-         if (!NativeMethods.IsAtLeastWindowsVista)
-         {
-            throw new PlatformNotSupportedException(new Win32Exception((int) Win32Errors.ERROR_OLD_WIN_VERSION).Message);
-         }
-
-         if (null == filePaths)
-         {
-            throw new ArgumentNullException("filePaths");
-         }
+         ArgumentNullException.ThrowIfNull(filePaths);
 
          if (filePaths.Count == 0)
          {
-            throw new ArgumentOutOfRangeException("filePaths", "No paths specified.");
+            throw new ArgumentOutOfRangeException(nameof(filePaths), "No paths specified.");
          }
 
 

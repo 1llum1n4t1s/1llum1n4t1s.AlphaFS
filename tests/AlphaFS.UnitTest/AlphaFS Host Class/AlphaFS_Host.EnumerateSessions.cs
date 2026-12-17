@@ -46,7 +46,7 @@ namespace AlphaFS.UnitTest
 
             UnitTestConstants.Dump(sessionsInfo);
 
-            Assert.IsNotNull(sessionsInfo);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(sessionsInfo.NetName), "A session without a client name is enumerated.");
 
             sessionCount++;
 

@@ -105,7 +105,7 @@ namespace AlphaFS.UnitTest
             fullPath = Alphaleonis.Win32.Filesystem.Path.LocalToUnc(fullPath);
          }
 
-         suffixedDirectoryName = Alphaleonis.Win32.Filesystem.Path.GetSuffixedDirectoryNameWithoutRoot(fullPath);
+         suffixedDirectoryName = Alphaleonis.Win32.Filesystem.Path.GetSuffixedDirectoryName(fullPath);
 
          Console.WriteLine("\nFull Path               : " + fullPath);
          Console.WriteLine("GetSuffixedDirectoryName: " + suffixedDirectoryName);

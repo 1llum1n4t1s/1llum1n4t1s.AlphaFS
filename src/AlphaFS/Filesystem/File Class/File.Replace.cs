@@ -19,7 +19,6 @@
  *  THE SOFTWARE. 
  */
 
-using System.Diagnostics.CodeAnalysis;
 using System.Security;
 
 namespace Alphaleonis.Win32.Filesystem
@@ -67,7 +66,6 @@ namespace Alphaleonis.Win32.Filesystem
       ///   <c>true</c> to ignore merge errors (such as attributes and access control lists (ACLs)) from the replaced file to the
       ///   replacement file; otherwise, <c>false</c>.
       /// </param>      
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "dest")]
       [SecurityCritical]
       public static void Replace(string sourceFileName, string destinationFileName, string destinationBackupFileName, bool ignoreMetadataErrors)
       {
@@ -96,7 +94,6 @@ namespace Alphaleonis.Win32.Filesystem
       ///   replacement file; otherwise, <c>false</c>.
       /// </param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>      
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "dest")]
       [SecurityCritical]
       public static void Replace(string sourceFileName, string destinationFileName, string destinationBackupFileName, bool ignoreMetadataErrors, PathFormat pathFormat)
       {

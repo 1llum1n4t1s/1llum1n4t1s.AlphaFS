@@ -75,12 +75,12 @@ namespace Alphaleonis.Win32.Filesystem
          // Check if drive letter is a mapped network drive.
          if (new DriveInfo(directoryPath).IsUnc)
          {
-            throw new ArgumentException(string.Format(CultureInfo.InvariantCulture, Resources.Network_Path_Not_Allowed, directoryPath), "directoryPath");
+            throw new ArgumentException(string.Format(CultureInfo.InvariantCulture, Resources.Network_Path_Not_Allowed, directoryPath), nameof(directoryPath));
          }
 
          if (new DriveInfo(junctionPath).IsUnc)
          {
-            throw new ArgumentException(string.Format(CultureInfo.InvariantCulture, Resources.Network_Path_Not_Allowed, junctionPath), "junctionPath");
+            throw new ArgumentException(string.Format(CultureInfo.InvariantCulture, Resources.Network_Path_Not_Allowed, junctionPath), nameof(junctionPath));
          }
 
 

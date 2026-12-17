@@ -36,23 +36,23 @@ namespace Alphaleonis.Win32.Filesystem
       ///   または別のボリュームのディレクトリ（例: "Y:\MountX\"）を指定できます。
       /// </param>
       /// <param name="volumeGuid">ボリューム <see cref="Guid"/> を含む <see cref="string"/>。</param>      
-      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "1", Justification = "Utils.IsNullOrWhiteSpace validates arguments.")]
+      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "1", Justification = "string.IsNullOrWhiteSpace validates arguments.")]
       [SecurityCritical]
       public static void SetVolumeMountPoint(string volumeMountPoint, string volumeGuid)
       {
-         if (Utils.IsNullOrWhiteSpace(volumeMountPoint))
+         if (string.IsNullOrWhiteSpace(volumeMountPoint))
          {
-            throw new ArgumentNullException("volumeMountPoint");
+            throw new ArgumentNullException(nameof(volumeMountPoint));
          }
 
-         if (Utils.IsNullOrWhiteSpace(volumeGuid))
+         if (string.IsNullOrWhiteSpace(volumeGuid))
          {
-            throw new ArgumentNullException("volumeGuid");
+            throw new ArgumentNullException(nameof(volumeGuid));
          }
 
          if (!volumeGuid.StartsWith(Path.VolumePrefix + "{", StringComparison.OrdinalIgnoreCase))
          {
-            throw new ArgumentException(Resources.Not_A_Valid_Guid, "volumeGuid");
+            throw new ArgumentException(Resources.Not_A_Valid_Guid, nameof(volumeGuid));
          }
 
 

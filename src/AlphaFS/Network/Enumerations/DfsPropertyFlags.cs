@@ -20,13 +20,10 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Alphaleonis.Win32.Network
 {
    /// <summary>DFS 名前空間、ルート、またはリンクの特定のプロパティを記述するビットフラグのセット.</summary>
-   [SuppressMessage("Microsoft.Naming", "CA1726:UsePreferredTerms", MessageId = "Flags")]
-   [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
    [Flags]
    public enum DfsPropertyFlags
    {
@@ -44,7 +41,6 @@ namespace Alphaleonis.Win32.Network
       ///   Targets in the two global priority classes are always returned, regardless of their site location.
       /// </para>
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Insite")]
       InsiteReferrals = 1,
 
       /// <summary>DFS_PROPERTY_FLAG_ROOT_SCALABILITY

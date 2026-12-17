@@ -39,11 +39,12 @@ namespace AlphaFS.UnitTest
 
 
          var count = 0;
+         var shareNames = new System.Collections.Generic.List<string>();
          foreach (var shareInfo in Alphaleonis.Win32.Network.Host.EnumerateShares(host, true))
          {
             UnitTestConstants.Dump(shareInfo);
 
-            Assert.IsNotNull(shareInfo);
+            shareNames.Add(shareInfo.NetName);
 
             count++;
 
@@ -54,6 +55,9 @@ namespace AlphaFS.UnitTest
          {
             UnitTestAssert.InconclusiveBecauseResourcesAreUnavailable();
          }
+
+         // Server サービスが共有を返す限り、IPC$ は削除できないため必ず含まれる。
+         Assert.Contains("IPC$", shareNames);
       }
    }
 }

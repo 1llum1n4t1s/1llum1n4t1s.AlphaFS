@@ -40,7 +40,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// </para>
       /// </summary>
       /// <param name="path">The path to which the current working directory is set.</param>
-      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "Utils.IsNullOrWhiteSpace validates arguments.")]
+      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "string.IsNullOrWhiteSpace validates arguments.")]
       [SecurityCritical]
       public static void SetCurrentDirectory(string path)
       {
@@ -61,13 +61,13 @@ namespace Alphaleonis.Win32.Filesystem
       /// </summary>
       /// <param name="path">The path to which the current working directory is set.</param>
       /// <param name="pathFormat">Indicates the format of the path parameter.</param>
-      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "Utils.IsNullOrWhiteSpace validates arguments.")]
+      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "string.IsNullOrWhiteSpace validates arguments.")]
       [SecurityCritical]
       public static void SetCurrentDirectory(string path, PathFormat pathFormat)
       {
-         if (Utils.IsNullOrWhiteSpace(path))
+         if (string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentNullException("path");
+            throw new ArgumentNullException(nameof(path));
          }
 
          var fullCheck = pathFormat == PathFormat.RelativePath;

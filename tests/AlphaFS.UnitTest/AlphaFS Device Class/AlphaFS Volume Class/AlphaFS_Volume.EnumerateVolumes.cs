@@ -38,9 +38,12 @@ namespace AlphaFS.UnitTest
 
 
          var volumeCount = 0;
+         var volumes = new System.Collections.Generic.List<string>();
 
          foreach (var volume in Alphaleonis.Win32.Filesystem.Volume.EnumerateVolumes())
          {
+            volumes.Add(volume);
+
             Console.WriteLine("#{0:000}\tVolume: [{1}]", ++volumeCount, volume);
             Console.WriteLine();
             
@@ -60,6 +63,14 @@ namespace AlphaFS.UnitTest
          {
             UnitTestAssert.InconclusiveBecauseResourcesAreUnavailable();
          }
+
+
+         // システムドライブのボリュームは、必ず列挙に含まれる。
+         var systemDrivePath = UnitTestConstants.SysDrive + @"\";
+         var systemVolume = Alphaleonis.Win32.Filesystem.Volume.GetVolumeGuid(systemDrivePath);
+
+         Assert.Contains(systemVolume, volumes);
+         Assert.Contains(systemDrivePath, Alphaleonis.Win32.Filesystem.Volume.EnumerateVolumePathNames(systemVolume));
       }
    }
 }

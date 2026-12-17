@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Threading;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AlphaFS.UnitTest
@@ -57,33 +56,30 @@ namespace AlphaFS.UnitTest
 
 
          // We can not compare ChangeTime against .NET because it does not exist.
-         // Creating a file and renaming it triggers ChangeTime, so test for that.
+         // Set the other timestamps far into the past: that metadata change sets ChangeTime to now,
+         // so a value within this window cannot come from any of the other timestamps.
+
+         // Allows for the coarse resolution of the file system clock.
+         var tolerance = TimeSpan.FromSeconds(2);
+         var past = new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+         var before = DateTime.UtcNow - tolerance;
 
          var file = tempRoot.CreateFile();
          Console.WriteLine("Input File Path: [{0}]\n", file.FullName);
 
-
-         var fileName = file.Name;
+         System.IO.File.SetCreationTimeUtc(file.FullName, past);
+         System.IO.File.SetLastAccessTimeUtc(file.FullName, past);
+         System.IO.File.SetLastWriteTimeUtc(file.FullName, past);
 
 
          var changeTimeActual = Alphaleonis.Win32.Filesystem.File.GetChangeTime(file.FullName);
-
          var changeTimeUtcActual = Alphaleonis.Win32.Filesystem.File.GetChangeTimeUtc(file.FullName);
+         var after = DateTime.UtcNow + tolerance;
 
 
-         // Sleep for three seconds.
-         var delay = 3;
-
-         file.MoveTo(file.FullName.Replace(fileName, fileName + "-Renamed"));
-         Thread.Sleep(delay * 1000);
-         file.MoveTo(file.FullName.Replace(fileName + "-Renamed", fileName));
-
-
-         var newChangeTime = changeTimeActual.AddSeconds(3);
-         Assert.AreEqual(changeTimeActual.AddSeconds(3), newChangeTime);
-
-         newChangeTime = changeTimeUtcActual.AddSeconds(3);
-         Assert.AreEqual(changeTimeUtcActual.AddSeconds(3), newChangeTime);
+         Assert.IsGreaterThanOrEqualTo(before, changeTimeUtcActual);
+         Assert.IsLessThanOrEqualTo(after, changeTimeUtcActual);
+         Assert.AreEqual(changeTimeUtcActual.ToLocalTime(), changeTimeActual);
       }
    }
 }

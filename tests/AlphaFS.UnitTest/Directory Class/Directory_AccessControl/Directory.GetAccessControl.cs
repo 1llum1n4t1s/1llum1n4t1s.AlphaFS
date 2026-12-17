@@ -47,7 +47,7 @@ namespace AlphaFS.UnitTest
             
             var foundRules = false;
 
-            var sysIO = Alphaleonis.Win32.Filesystem.Directory.GetAccessControl(folder.FullName);
+            var sysIO = System.IO.FileSystemAclExtensions.GetAccessControl(new System.IO.DirectoryInfo(folder.FullName));
             var sysIOaccessRules = sysIO.GetAccessRules(true, true, typeof(System.Security.Principal.NTAccount));
 
             var alphaFS = Alphaleonis.Win32.Filesystem.Directory.GetAccessControl(folder.FullName);

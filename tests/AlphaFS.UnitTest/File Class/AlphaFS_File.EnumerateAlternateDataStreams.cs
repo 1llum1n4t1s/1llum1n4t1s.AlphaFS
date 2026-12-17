@@ -98,7 +98,7 @@ namespace AlphaFS.UnitTest
 
                // The default stream, a file as we know it.
 
-               if (Alphaleonis.Utils.IsNullOrWhiteSpace(stream.StreamName))
+               if (string.IsNullOrWhiteSpace(stream.StreamName))
                {
                   Assert.AreEqual(fileSize, stream.Size);
                }

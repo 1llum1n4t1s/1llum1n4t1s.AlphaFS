@@ -38,6 +38,7 @@ namespace AlphaFS.UnitTest
 
 
          var networkCount = 0;
+         var networkIds = new System.Collections.Generic.HashSet<Guid>();
 
          foreach (var networkInfo in Host.EnumerateNetworks().OrderBy(network => network.Name))
          {
@@ -46,12 +47,20 @@ namespace AlphaFS.UnitTest
 
             UnitTestConstants.Dump(networkInfo);
 
+            Assert.AreNotEqual(Guid.Empty, networkInfo.NetworkId);
+            Assert.IsTrue(networkIds.Add(networkInfo.NetworkId), "The same network is enumerated twice.");
+
 
             if (null != networkInfo.Connections)
             {
                foreach (var connectionInfo in networkInfo.Connections)
-
+               {
                   UnitTestConstants.Dump(connectionInfo.NetworkInterface, true);
+
+                  // 接続から辿り直したネットワークは、元のネットワークと一致する。
+                  using var owner = connectionInfo.GetNetworkInfo();
+                  Assert.AreEqual(networkInfo.NetworkId, owner.NetworkId);
+               }
             }
 
 

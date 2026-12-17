@@ -22,9 +22,7 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
 using Microsoft.Win32;
@@ -72,7 +70,6 @@ namespace Alphaleonis.Win32.Security
 
       /// <summary>[AlphaFS] ローカルコンピューターの"EnableLUA"レジストリキーを読み取ることでUACが有効かどうかを判定します。</summary>
       /// <returns>UACのステータスがレジストリから正常に読み取られた場合は<c>true</c>、それ以外の場合は<c>false</c>。</returns>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Uac")]
       public static bool IsUacEnabled
       {
          get
@@ -116,8 +113,6 @@ namespace Alphaleonis.Win32.Security
 
       /// <summary>[AlphaFS] 現在のプロセスの昇格タイプを取得します。</summary>
       /// <returns><see cref="NativeMethods.TOKEN_ELEVATION_TYPE"/>の値。</returns>
-      [SuppressMessage("Microsoft.Naming", "CA2204:Literals should be spelled correctly", MessageId = "GetTokenInformation")]
-      [SuppressMessage("Microsoft.Naming", "CA2204:Literals should be spelled correctly", MessageId = "OpenProcessToken")]
       private static NativeMethods.TOKEN_ELEVATION_TYPE GetProcessElevationType()
       {
 

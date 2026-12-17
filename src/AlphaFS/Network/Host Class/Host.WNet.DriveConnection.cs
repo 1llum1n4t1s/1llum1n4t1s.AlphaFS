@@ -122,7 +122,7 @@ namespace Alphaleonis.Win32.Network
 
       private void Dispose(bool isDisposing)
       {
-         if (isDisposing && !Utils.IsNullOrWhiteSpace(LocalName))
+         if (isDisposing && !string.IsNullOrWhiteSpace(LocalName))
          {
             Host.ConnectDisconnectCore(new Host.ConnectDisconnectArguments
             {

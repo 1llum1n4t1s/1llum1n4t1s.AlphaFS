@@ -561,13 +561,16 @@ namespace Alphaleonis.Win32.Filesystem
 
          OriginalPath = FullPath.Length == 2 && FullPath[1] == Path.VolumeSeparatorChar ? Path.CurrentDirectoryPrefix : path;
 
-         DisplayPath = OriginalPath.Length != 2 || OriginalPath[1] != Path.VolumeSeparatorChar ? Path.GetRegularPathCore(OriginalPath, GetFullPathOptions.None, false) : Path.CurrentDirectoryPrefix;
+         // OriginalPath が LongFullName と同じ文字列なら変換結果は FullPath と同じになるため、再利用する。
+         DisplayPath = OriginalPath.Length != 2 || OriginalPath[1] != Path.VolumeSeparatorChar
+            ? string.Equals(OriginalPath, LongFullName, StringComparison.Ordinal) ? FullPath : Path.GetRegularPathCore(OriginalPath, GetFullPathOptions.None, false)
+            : Path.CurrentDirectoryPrefix;
       }
 
 
       internal static SafeFindFileHandle FindFirstFileNative(KernelTransaction transaction, string pathLp, NativeMethods.FINDEX_INFO_LEVELS infoLevel, NativeMethods.FINDEX_SEARCH_OPS searchOption, NativeMethods.FIND_FIRST_EX_FLAGS additionalFlags, out int lastError, out NativeMethods.WIN32_FIND_DATA win32FindData)
       {
-         var safeHandle = null == transaction || !NativeMethods.IsAtLeastWindowsVista
+         var safeHandle = null == transaction
 
             // FindFirstFileEx() / FindFirstFileTransacted()
             // 2013-01-13: MSDNがLongPathの使用を確認。

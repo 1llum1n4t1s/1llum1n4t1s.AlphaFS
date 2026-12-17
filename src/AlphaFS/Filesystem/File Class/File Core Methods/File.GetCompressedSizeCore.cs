@@ -40,14 +40,14 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static long GetCompressedSizeCore(KernelTransaction transaction, string path, PathFormat pathFormat)
       {
-         if (pathFormat != PathFormat.LongFullPath && Utils.IsNullOrWhiteSpace(path))
+         if (pathFormat != PathFormat.LongFullPath && string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentNullException("path");
+            throw new ArgumentNullException(nameof(path));
          }
 
          var pathLp = Path.GetExtendedLengthPathCore(transaction, path, pathFormat, GetFullPathOptions.RemoveTrailingDirectorySeparator | GetFullPathOptions.FullCheck);
 
-         var fileSizeLow = null == transaction || !NativeMethods.IsAtLeastWindowsVista
+         var fileSizeLow = null == transaction
 
             // GetCompressedFileSize() / GetCompressedFileSizeTransacted()
             // 2013-01-13: MSDNはLongPathの使用を確認していませんが、この関数のUnicodeバージョンが存在します。

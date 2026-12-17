@@ -54,25 +54,16 @@ namespace AlphaFS.UnitTest
                   Assert.StartsWith(Alphaleonis.Win32.Filesystem.Path.LongPathUncPrefix, actual, "Path should start with a long unc path prefix.");
                }
 
+               // A drive path such as C:\ gets the long path prefix; a bare "C:" does not.
+               else if (path.Length > 2 && char.IsAsciiLetter(path[0]) && path[1] == ':')
+               {
+                  Assert.AreEqual(Alphaleonis.Win32.Filesystem.Path.LongPathPrefix + path, actual, "Path should start with a long path prefix.");
+               }
+
+               // Relative, root-relative and already prefixed paths are returned as they are.
                else
                {
-                  var c = path[0];
-
-                  if (!System.IO.Path.IsPathRooted(path) && (c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z'))
-
-                  {
-                     Assert.DoesNotStartWith(Alphaleonis.Win32.Filesystem.Path.LongPathPrefix, actual, "Path should not start with a long path prefix.");
-                  }
-
-                  else
-                  {
-                     if (!System.IO.Path.IsPathRooted(path) &&
-                         !Alphaleonis.Utils.IsNullOrWhiteSpace(System.IO.Path.GetDirectoryName(path)))
-
-                     {
-                        Assert.StartsWith(Alphaleonis.Win32.Filesystem.Path.LongPathUncPrefix, actual, "Path should start with a long path prefix.");
-                     }
-                  }
+                  Assert.AreEqual(path, actual, "Path should be returned unchanged.");
                }
             }
             catch (Exception ex)

@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Security;
 using System.Security.AccessControl;
@@ -41,7 +40,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="path">The path to a file or directory containing a <see cref="FileSecurity"/>/<see cref="DirectorySecurity"/> object that describes the file's/directory's access control list (ACL) information.</param>
       /// <param name="includeSections">受信するアクセス制御リスト(ACL)情報の種類を指定する<see cref="AccessControlSections"/>値の1つ(または複数)。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
-      [SuppressMessage("Microsoft.Usage", "CA2202:Do not dispose objects multiple times", Justification = "Disposing is controlled.")]
       [SecurityCritical]
       internal static T GetAccessControlCore<T>(bool isFolder, string path, AccessControlSections includeSections, PathFormat pathFormat)
       {
@@ -158,7 +156,7 @@ namespace Alphaleonis.Win32.Filesystem
             // MSDN: GetNamedSecurityInfo() / GetSecurityInfo(): If the function fails, the return value is zero.
             if (lastError != Win32Errors.ERROR_SUCCESS)
             {
-               NativeError.ThrowException(lastError, !Utils.IsNullOrWhiteSpace(path) ? path : null);
+               NativeError.ThrowException(lastError, !string.IsNullOrWhiteSpace(path) ? path : null);
             }
 
             if (!NativeMethods.IsValidHandle(securityDescriptor, false))

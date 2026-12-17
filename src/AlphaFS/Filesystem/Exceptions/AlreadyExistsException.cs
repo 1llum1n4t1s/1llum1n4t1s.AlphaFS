@@ -21,7 +21,6 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 namespace Alphaleonis.Win32.Filesystem
 {
@@ -53,7 +52,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>[AlphaFS] <see cref="AlreadyExistsException"/>クラスの新しいインスタンスを初期化します。</summary>
       /// <param name="path">ファイルシステムオブジェクトへのパス。</param>
       /// <param name="isPath">このコンストラクタを使用する場合は常にtrueに設定します。</param>
-      [SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "isPath")]
       public AlreadyExistsException(string path, bool isPath) : base(string.Format(CultureInfo.InvariantCulture, "{0}: [{1}]", ErrorText, path), ErrorCode)
       {
       }

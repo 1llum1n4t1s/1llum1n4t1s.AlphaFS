@@ -95,14 +95,14 @@ namespace Alphaleonis.Win32
       {
          if (null == destination || destination.Length == 0)
          {
-            throw new ArgumentNullException("destination");
+            throw new ArgumentNullException(nameof(destination));
          }
 
          var length = destination.Length;
 
          if (sourceOffset + length > Capacity)
          {
-            throw new ArgumentOutOfRangeException("sourceOffset", Resources.Source_OffsetAndLength_Outside_Bounds);
+            throw new ArgumentOutOfRangeException(nameof(sourceOffset), Resources.Source_OffsetAndLength_Outside_Bounds);
          }
 
          Marshal.Copy(new IntPtr(handle.ToInt64() + sourceOffset), destination, 0, length);
@@ -115,29 +115,26 @@ namespace Alphaleonis.Win32
       /// <param name="length">コピーする配列要素の数。</param>
       public void CopyTo(byte[] destination, int destinationOffset, int length)
       {
-         if (null == destination)
-         {
-            throw new ArgumentNullException("destination");
-         }
+         ArgumentNullException.ThrowIfNull(destination);
 
          if (destinationOffset < 0)
          {
-            throw new ArgumentOutOfRangeException("destinationOffset", Resources.Negative_Destination_Offset);
+            throw new ArgumentOutOfRangeException(nameof(destinationOffset), Resources.Negative_Destination_Offset);
          }
 
          if (length < 0)
          {
-            throw new ArgumentOutOfRangeException("length", Resources.Negative_Length);
+            throw new ArgumentOutOfRangeException(nameof(length), Resources.Negative_Length);
          }
 
          if (destinationOffset + length > destination.Length)
          {
-            throw new ArgumentException(Resources.Destination_Buffer_Not_Large_Enough, "length");
+            throw new ArgumentException(Resources.Destination_Buffer_Not_Large_Enough, nameof(length));
          }
 
          if (length > Capacity)
          {
-            throw new ArgumentOutOfRangeException("length", Resources.Source_OffsetAndLength_Outside_Bounds);
+            throw new ArgumentOutOfRangeException(nameof(length), Resources.Source_OffsetAndLength_Outside_Bounds);
          }
 
          Marshal.Copy(handle, destination, destinationOffset, length);
@@ -151,29 +148,26 @@ namespace Alphaleonis.Win32
       /// <param name="length">コピーする配列要素の数。</param>
       public void CopyTo(int sourceOffset, byte[] destination, int destinationOffset, int length)
       {
-         if (null == destination)
-         {
-            throw new ArgumentNullException("destination");
-         }
+         ArgumentNullException.ThrowIfNull(destination);
 
          if (destinationOffset < 0)
          {
-            throw new ArgumentOutOfRangeException("destinationOffset", Resources.Negative_Destination_Offset);
+            throw new ArgumentOutOfRangeException(nameof(destinationOffset), Resources.Negative_Destination_Offset);
          }
 
          if (length < 0)
          {
-            throw new ArgumentOutOfRangeException("length", Resources.Negative_Length);
+            throw new ArgumentOutOfRangeException(nameof(length), Resources.Negative_Length);
          }
 
          if (destinationOffset + length > destination.Length)
          {
-            throw new ArgumentException(Resources.Destination_Buffer_Not_Large_Enough, "length");
+            throw new ArgumentException(Resources.Destination_Buffer_Not_Large_Enough, nameof(length));
          }
 
          if (length > Capacity)
          {
-            throw new ArgumentOutOfRangeException("length", Resources.Source_OffsetAndLength_Outside_Bounds);
+            throw new ArgumentOutOfRangeException(nameof(length), Resources.Source_OffsetAndLength_Outside_Bounds);
          }
 
          Marshal.Copy(new IntPtr(handle.ToInt64() + sourceOffset), destination, destinationOffset, length);

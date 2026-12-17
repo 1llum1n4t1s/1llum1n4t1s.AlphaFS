@@ -19,9 +19,7 @@
  *  THE SOFTWARE. 
  */
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
-using System.Security;
 
 namespace Alphaleonis.Win32.Filesystem
 {
@@ -40,8 +38,7 @@ namespace Alphaleonis.Win32.Filesystem
       ///   <para>関数が成功した場合、戻り値はトランザクションへのハンドルです。</para>
       ///   <para>関数が失敗した場合、戻り値は INVALID_HANDLE_VALUE です。拡張エラー情報を取得するには GetLastError 関数を呼び出してください。</para>
       /// </returns>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("ktmw32.dll", SetLastError = true, CharSet = CharSet.Unicode), SuppressUnmanagedCodeSecurity]
+      [DllImport("ktmw32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
       internal static extern SafeKernelTransactionHandle CreateTransaction([MarshalAs(UnmanagedType.LPStruct)] Security.NativeMethods.SecurityAttributes lpTransactionAttributes, IntPtr uow, [MarshalAs(UnmanagedType.U4)] uint createOptions, [MarshalAs(UnmanagedType.U4)] uint isolationLevel, [MarshalAs(UnmanagedType.U4)] uint isolationFlags, [MarshalAs(UnmanagedType.U4)] int timeout, [MarshalAs(UnmanagedType.LPWStr)] string description);
 
       /// <summary>指定されたトランザクションのコミットを要求します。</summary>
@@ -56,8 +53,7 @@ namespace Alphaleonis.Win32.Filesystem
       ///   <para>関数が成功した場合、戻り値はゼロ以外です。</para>
       ///   <para>関数が失敗した場合、戻り値は 0 (ゼロ) です。拡張エラー情報を取得するには GetLastError 関数を呼び出してください。</para>
       /// </returns>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("ktmw32.dll", SetLastError = true, CharSet = CharSet.Unicode), SuppressUnmanagedCodeSecurity]
+      [DllImport("ktmw32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
       [return: MarshalAs(UnmanagedType.Bool)]
       internal static extern bool CommitTransaction(SafeHandle hTrans);
 
@@ -68,8 +64,7 @@ namespace Alphaleonis.Win32.Filesystem
       ///   <para>関数が成功した場合、戻り値はゼロ以外です。</para>
       ///   <para>関数が失敗した場合、戻り値はゼロです。拡張エラー情報を取得するには GetLastError 関数を呼び出してください。</para>
       /// </returns>
-      [SuppressMessage("Microsoft.Security", "CA2118:ReviewSuppressUnmanagedCodeSecurityUsage"), SuppressMessage("Microsoft.Security", "CA5122:PInvokesShouldNotBeSafeCriticalFxCopRule")]
-      [DllImport("ktmw32.dll", SetLastError = true, CharSet = CharSet.Unicode), SuppressUnmanagedCodeSecurity]
+      [DllImport("ktmw32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
       [return: MarshalAs(UnmanagedType.Bool)]
       internal static extern bool RollbackTransaction(SafeHandle hTrans);
    }

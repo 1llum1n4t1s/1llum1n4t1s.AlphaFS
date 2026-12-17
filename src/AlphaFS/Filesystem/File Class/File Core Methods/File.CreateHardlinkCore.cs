@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Security;
 
@@ -36,7 +35,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="fileName">新しいファイルの名前。このパラメータではディレクトリの名前を指定できません。</param>
       /// <param name="existingFileName">既存のファイルの名前。このパラメータではディレクトリの名前を指定できません。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>      
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Hardlink")]
       [SecurityCritical]
       internal static void CreateHardLinkCore(KernelTransaction transaction, string fileName, string existingFileName, PathFormat pathFormat)
       {
@@ -49,7 +47,7 @@ namespace Alphaleonis.Win32.Filesystem
          }
 
 
-         if (!(transaction == null || !NativeMethods.IsAtLeastWindowsVista
+         if (!(transaction == null
 
             // CreateHardLink() / CreateHardLinkTransacted()
             // 2013-01-13: MSDNはLongPathの使用を確認していませんが、この関数のUnicodeバージョンが存在します。

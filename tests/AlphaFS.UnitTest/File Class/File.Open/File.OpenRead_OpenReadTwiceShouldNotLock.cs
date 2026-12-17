@@ -45,8 +45,12 @@ namespace AlphaFS.UnitTest
 
             Console.WriteLine("Input File Path: [{0}]", file.FullName);
 
-            using (Alphaleonis.Win32.Filesystem.File.OpenRead(file.FullName))
-            using (Alphaleonis.Win32.Filesystem.File.OpenRead(file.FullName)) {}
+            using (var first = Alphaleonis.Win32.Filesystem.File.OpenRead(file.FullName))
+            using (var second = Alphaleonis.Win32.Filesystem.File.OpenRead(file.FullName))
+            {
+               Assert.AreEqual(file.Length, first.Length);
+               Assert.AreEqual(file.Length, second.Length);
+            }
          }
 
 

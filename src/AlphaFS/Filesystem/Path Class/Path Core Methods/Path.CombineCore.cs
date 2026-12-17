@@ -41,10 +41,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static string CombineCore(bool checkInvalidPathChars, params string[] paths)
       {
-         if (null == paths)
-         {
-            throw new ArgumentNullException("paths");
-         }
+         ArgumentNullException.ThrowIfNull(paths);
 
          var capacity = 0;
          var num = 0;
@@ -53,7 +50,7 @@ namespace Alphaleonis.Win32.Filesystem
          {
             if (null == paths[index])
             {
-               throw new ArgumentNullException("paths");
+               throw new ArgumentNullException(nameof(paths));
             }
 
             if (paths[index].Length != 0)

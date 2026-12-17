@@ -41,7 +41,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static string GetExtension(string path)
       {
-         return GetExtensionCore(path, !Utils.IsNullOrWhiteSpace(path));
+         return GetExtensionCore(path, !string.IsNullOrWhiteSpace(path));
       }
 
       #endregion // .NET

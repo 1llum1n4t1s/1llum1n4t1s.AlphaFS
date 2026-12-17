@@ -58,21 +58,21 @@ namespace Alphaleonis.Win32.Filesystem
       ///   <para>大文字または小文字のいずれかを使用できます。</para>
       ///   <para>'a' ～ 'z' または \\server\share 形式のネットワーク共有を指定できます。</para>
       /// </param>
-      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "Utils.IsNullOrWhiteSpace validates arguments.")]
+      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "string.IsNullOrWhiteSpace validates arguments.")]
       [SecurityCritical]
       public DriveInfo(string driveName)
       {
-         if (Utils.IsNullOrWhiteSpace(driveName))
+         if (string.IsNullOrWhiteSpace(driveName))
          {
-            throw new ArgumentNullException("driveName");
+            throw new ArgumentNullException(nameof(driveName));
          }
 
 
          driveName = driveName.Length == 1 ? driveName + Path.VolumeSeparatorChar : Path.GetPathRoot(driveName, false);
 
-         if (Utils.IsNullOrWhiteSpace(driveName))
+         if (string.IsNullOrWhiteSpace(driveName))
          {
-            throw new ArgumentException(Resources.InvalidDriveLetterArgument, "driveName");
+            throw new ArgumentException(Resources.InvalidDriveLetterArgument, nameof(driveName));
          }
 
 
@@ -218,7 +218,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>[AlphaFS] このドライブが SUBST.EXE / DefineDosDevice ドライブマッピングかどうかを示します。</summary>
       public bool IsDosDeviceSubstitute
       {
-         get { return !Utils.IsNullOrWhiteSpace(DosDeviceName) && DosDeviceName.StartsWith(Path.NonInterpretedPathPrefix, StringComparison.OrdinalIgnoreCase); }
+         get { return !string.IsNullOrWhiteSpace(DosDeviceName) && DosDeviceName.StartsWith(Path.NonInterpretedPathPrefix, StringComparison.OrdinalIgnoreCase); }
       }
 
 
@@ -338,7 +338,7 @@ namespace Alphaleonis.Win32.Filesystem
 
                // VolumeInfo プロパティ。
                case 0:
-                  if (Utils.IsNullOrWhiteSpace(_volumeInfo.FullPath))
+                  if (string.IsNullOrWhiteSpace(_volumeInfo.FullPath))
                   {
                      _volumeInfo.Refresh();
                   }

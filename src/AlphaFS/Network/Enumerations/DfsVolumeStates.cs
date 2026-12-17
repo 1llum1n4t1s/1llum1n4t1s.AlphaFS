@@ -29,7 +29,6 @@ namespace Alphaleonis.Win32.Network
    /// <para>One <see cref="DfsVolumeStates"/> flag is set, and one DFS_VOLUME_FLAVOR flag is set.</para>
    /// </summary>
    [SuppressMessage("Microsoft.Design", "CA1008:EnumsShouldHaveZeroValue")]
-   [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
    [Flags]
    public enum DfsVolumeStates
    {

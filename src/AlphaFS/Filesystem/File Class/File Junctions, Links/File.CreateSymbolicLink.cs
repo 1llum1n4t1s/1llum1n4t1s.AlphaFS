@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Security;
 
@@ -34,11 +33,9 @@ namespace Alphaleonis.Win32.Filesystem
       /// <remarks>このメソッドを昇格された状態で実行するには、<see cref="Security.Privilege.CreateSymbolicLink"/>を参照してください。</remarks>
       /// <exception cref="ArgumentException"/>
       /// <exception cref="ArgumentNullException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="symlinkFileName">作成するシンボリックリンクのターゲット名。</param>
       /// <param name="targetFileName">作成するシンボリックリンク。</param>
       /// <param name="targetType">リンクターゲット<paramref name="targetFileName"/>がファイルかディレクトリかを示します。</param>      
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "symlink")]
       [SecurityCritical]
       [Obsolete("Methods with SymbolicLinkTarget parameter are obsolete.")]
       public static void CreateSymbolicLink(string symlinkFileName, string targetFileName, SymbolicLinkTarget targetType)
@@ -51,12 +48,10 @@ namespace Alphaleonis.Win32.Filesystem
       /// <remarks>このメソッドを昇格された状態で実行するには、<see cref="Security.Privilege.CreateSymbolicLink"/>を参照してください。</remarks>
       /// <exception cref="ArgumentException"/>
       /// <exception cref="ArgumentNullException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="symlinkFileName">作成するシンボリックリンクのターゲット名。</param>
       /// <param name="targetFileName">作成するシンボリックリンク。</param>
       /// <param name="targetType">リンクターゲット<paramref name="targetFileName"/>がファイルかディレクトリかを示します。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>      
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "symlink")]
       [SecurityCritical]
       [Obsolete("Methods with SymbolicLinkTarget parameter are obsolete.")]
       public static void CreateSymbolicLink(string symlinkFileName, string targetFileName, SymbolicLinkTarget targetType, PathFormat pathFormat)
@@ -69,12 +64,10 @@ namespace Alphaleonis.Win32.Filesystem
       /// <remarks>このメソッドを昇格された状態で実行するには、<see cref="Security.Privilege.CreateSymbolicLink"/>を参照してください。</remarks>
       /// <exception cref="ArgumentException"/>
       /// <exception cref="ArgumentNullException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="symlinkFileName">作成するシンボリックリンクのターゲット名。</param>
       /// <param name="targetFileName">作成するシンボリックリンク。</param>
       /// <param name="targetType">リンクターゲット<paramref name="targetFileName"/>がファイルかディレクトリかを示します。</param>      
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "symlink")]
       [SecurityCritical]
       [Obsolete("Methods with SymbolicLinkTarget parameter are obsolete.")]
       public static void CreateSymbolicLinkTransacted(KernelTransaction transaction, string symlinkFileName, string targetFileName, SymbolicLinkTarget targetType)
@@ -87,13 +80,11 @@ namespace Alphaleonis.Win32.Filesystem
       /// <remarks>このメソッドを昇格された状態で実行するには、<see cref="Security.Privilege.CreateSymbolicLink"/>を参照してください。</remarks>
       /// <exception cref="ArgumentException"/>
       /// <exception cref="ArgumentNullException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="symlinkFileName">作成するシンボリックリンクのターゲット名。</param>
       /// <param name="targetFileName">作成するシンボリックリンク。</param>
       /// <param name="targetType">リンクターゲット<paramref name="targetFileName"/>がファイルかディレクトリかを示します。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>      
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "symlink")]
       [SecurityCritical]
       [Obsolete("Methods with SymbolicLinkTarget parameter are obsolete.")]
       public static void CreateSymbolicLinkTransacted(KernelTransaction transaction, string symlinkFileName, string targetFileName, SymbolicLinkTarget targetType, PathFormat pathFormat)
@@ -116,10 +107,8 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentException"/>
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="IOException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="symlinkFileName">作成するシンボリックリンクのターゲット名。</param>
       /// <param name="targetFileName">作成するシンボリックリンク。</param>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "symlink")]
       [SecurityCritical]
       public static void CreateSymbolicLink(string symlinkFileName, string targetFileName)
       {
@@ -139,11 +128,9 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentException"/>
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="IOException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="symlinkFileName">作成するシンボリックリンクのターゲット名。</param>
       /// <param name="targetFileName">作成するシンボリックリンク。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>      
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "symlink")]
       [SecurityCritical]
       public static void CreateSymbolicLink(string symlinkFileName, string targetFileName, PathFormat pathFormat)
       {

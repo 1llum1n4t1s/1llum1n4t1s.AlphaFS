@@ -19,7 +19,6 @@
  *  THE SOFTWARE. 
  */
 
-using System.Diagnostics.CodeAnalysis;
 using System.Security;
 using System.Security.AccessControl;
 
@@ -38,7 +37,6 @@ namespace Alphaleonis.Win32.Filesystem
       ///   GetAccessControl → ルール追加 → SetAccessControl という通常の流れでは DACL しか変更していないので、
       ///   それ以外を既定で書きに行くと、権限のない環境で不要に (5) Access is denied で失敗します。</para>
       /// </remarks>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public void SetAccessControl(DirectorySecurity directorySecurity)
       {
@@ -49,7 +47,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>現在の DirectoryInfo オブジェクトで記述されたディレクトリに、<see cref="DirectorySecurity"/> オブジェクトで記述されたアクセス制御リスト (ACL) エントリを適用します。</summary>
       /// <param name="directorySecurity">path パラメーターで記述されたディレクトリに適用する ACL エントリを記述する <see cref="DirectorySecurity"/> オブジェクト。</param>
       /// <param name="includeSections">設定するアクセス制御リスト (ACL) 情報の種類を指定する <see cref="AccessControlSections"/> 値の 1 つ以上。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public void SetAccessControl(DirectorySecurity directorySecurity, AccessControlSections includeSections)
       {

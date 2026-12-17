@@ -49,10 +49,7 @@ namespace Alphaleonis.Win32.Filesystem
       {
          if (null == fsEntryInfo)
          {
-            if (null == path)
-            {
-               throw new ArgumentNullException("path");
-            }
+            ArgumentNullException.ThrowIfNull(path);
 
             fsEntryInfo = File.GetFileSystemEntryInfoCore(transaction, true, Path.GetExtendedLengthPathCore(transaction, path, pathFormat, GetFullPathOptions.RemoveTrailingDirectorySeparator), continueOnNotFound, pathFormat);
 

@@ -31,10 +31,12 @@ namespace Alphaleonis.Win32.Filesystem
       [SuppressMessage("Microsoft.Design", "CA1031:DoNotCatchGeneralExceptionTypes")]
       private static void DeleteDirectoryNative(KernelTransaction transaction, string pathLp, bool ignoreReadOnly, bool continueOnNotFound, FileAttributes attributes)
       {
+         // 属性を外しての再試行は1回だけ。外しても拒否される原因は属性ではない (ACL など)。
+         var retried = false;
 
       startRemoveDirectory:
 
-         var success = null == transaction || !NativeMethods.IsAtLeastWindowsVista
+         var success = null == transaction
 
             // RemoveDirectory() / RemoveDirectoryTransacted()
             // 2014-09-09: MSDN confirms LongPath usage.
@@ -94,7 +96,7 @@ namespace Alphaleonis.Win32.Filesystem
                   }
 
 
-                  if (File.IsReadOnlyOrHidden(attributes))
+                  if (File.IsReadOnlyOrHidden(attributes) && !retried)
                   {
                      // MSDN: .NET 3.5+: IOException: The directory specified by path is read-only.
 
@@ -103,6 +105,7 @@ namespace Alphaleonis.Win32.Filesystem
                         // Reset attributes to Normal.
                         File.SetAttributesCore(transaction, true, pathLp, FileAttributes.Normal, PathFormat.LongFullPath);
 
+                        retried = true;
                         goto startRemoveDirectory;
                      }
 

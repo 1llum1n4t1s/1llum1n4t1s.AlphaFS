@@ -37,12 +37,12 @@ namespace Alphaleonis.Win32.Filesystem
       {
          if (string.IsNullOrEmpty(startPath))
          {
-            throw new ArgumentNullException("startPath");
+            throw new ArgumentNullException(nameof(startPath));
          }
 
          if (string.IsNullOrEmpty(selectedPath))
          {
-            throw new ArgumentNullException("selectedPath");
+            throw new ArgumentNullException(nameof(selectedPath));
          }
 
 

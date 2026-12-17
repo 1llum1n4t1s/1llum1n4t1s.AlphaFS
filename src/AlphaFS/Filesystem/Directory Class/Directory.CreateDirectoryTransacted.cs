@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Security;
 using System.Security.AccessControl;
@@ -57,7 +56,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">作成するディレクトリ。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, PathFormat pathFormat)
       {
@@ -76,7 +74,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">作成するディレクトリ。</param>
       /// <param name="compress">When <c>true</c> compresses the directory using NTFS compression.</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, bool compress)
       {
@@ -96,7 +93,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="path">作成するディレクトリ。</param>
       /// <param name="compress">When <c>true</c> compresses the directory using NTFS compression.</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, bool compress, PathFormat pathFormat)
       {
@@ -115,7 +111,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">作成するディレクトリ。</param>
       /// <param name="directorySecurity">ディレクトリに適用するアクセス制御。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, DirectorySecurity directorySecurity)
       {
@@ -135,7 +130,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="path">作成するディレクトリ。</param>
       /// <param name="directorySecurity">ディレクトリに適用するアクセス制御。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, DirectorySecurity directorySecurity, PathFormat pathFormat)
       {
@@ -155,7 +149,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="path">作成するディレクトリ。</param>
       /// <param name="directorySecurity">ディレクトリに適用するアクセス制御。</param>
       /// <param name="compress">When <c>true</c> compresses the directory using NTFS compression.</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, DirectorySecurity directorySecurity, bool compress)
       {
@@ -176,7 +169,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="directorySecurity">ディレクトリに適用するアクセス制御。</param>
       /// <param name="compress">When <c>true</c> compresses the directory using NTFS compression.</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, DirectorySecurity directorySecurity, bool compress, PathFormat pathFormat)
       {
@@ -195,7 +187,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">作成するディレクトリ。</param>
       /// <param name="templatePath">新しいディレクトリ作成時にテンプレートとして使用するディレクトリのパス。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, string templatePath)
       {
@@ -214,7 +205,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="path">作成するディレクトリ。</param>
       /// <param name="templatePath">新しいディレクトリ作成時にテンプレートとして使用するディレクトリのパス。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, string templatePath, PathFormat pathFormat)
       {
@@ -234,7 +224,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="path">作成するディレクトリ。</param>
       /// <param name="templatePath">新しいディレクトリ作成時にテンプレートとして使用するディレクトリのパス。</param>
       /// <param name="compress">When <c>true</c> compresses the directory using NTFS compression.</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, string templatePath, bool compress)
       {
@@ -255,7 +244,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="templatePath">新しいディレクトリ作成時にテンプレートとして使用するディレクトリのパス。</param>
       /// <param name="compress">When <c>true</c> compresses the directory using NTFS compression.</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, string templatePath, bool compress, PathFormat pathFormat)
       {
@@ -275,7 +263,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="path">作成するディレクトリ。</param>
       /// <param name="templatePath">新しいディレクトリ作成時にテンプレートとして使用するディレクトリのパス。</param>
       /// <param name="directorySecurity">ディレクトリに適用するアクセス制御。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, string templatePath, DirectorySecurity directorySecurity)
       {
@@ -296,7 +283,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="templatePath">新しいディレクトリ作成時にテンプレートとして使用するディレクトリのパス。</param>
       /// <param name="directorySecurity">ディレクトリに適用するアクセス制御。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, string templatePath, DirectorySecurity directorySecurity, PathFormat pathFormat)
       {
@@ -317,7 +303,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="templatePath">新しいディレクトリ作成時にテンプレートとして使用するディレクトリのパス。</param>
       /// <param name="directorySecurity">ディレクトリに適用するアクセス制御。</param>
       /// <param name="compress">When <c>true</c> compresses the directory using NTFS compression.</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, string templatePath, DirectorySecurity directorySecurity, bool compress)
       {
@@ -339,7 +324,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="directorySecurity">ディレクトリに適用するアクセス制御。</param>
       /// <param name="compress">When <c>true</c> compresses the directory using NTFS compression.</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
-      [SuppressMessage("Microsoft.Design", "CA1011:ConsiderPassingBaseTypesAsParameters")]
       [SecurityCritical]
       public static DirectoryInfo CreateDirectoryTransacted(KernelTransaction transaction, string path, string templatePath, DirectorySecurity directorySecurity, bool compress, PathFormat pathFormat)
       {

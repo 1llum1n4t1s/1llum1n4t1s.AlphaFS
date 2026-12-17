@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Alphaleonis.Win32.Network
 {
@@ -38,13 +37,11 @@ namespace Alphaleonis.Win32.Network
       /// <summary>SHI1005_FLAGS_DFS
       /// <para>The specified share is present in a DFS tree structure. This flag cannot be set with NetShareSetInfo.</para>
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       Dfs = 1,
 
       /// <summary>SHI1005_FLAGS_DFS_ROOT
       /// <para>The specified share is the root volume in a DFS tree structure. This flag cannot be set with NetShareSetInfo.</para>
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       DfsRoot = 2,
 
       /// <summary>SHI1005_FLAGS_RESTRICT_EXCLUSIVE_OPENS 
@@ -84,8 +81,6 @@ namespace Alphaleonis.Win32.Network
 
       /// <summary>SHI1005_FLAGS_ENABLE_CA (0X4000) - Enables server-side functionality needed for peer caching support. Clients on high-latency or low-bandwidth connections can use alternate methods to retrieve data from peers if available, instead of sending requests to the server. This is only supported on shares configured for manual caching (CSC_CACHE_MANUAL_REINT).</summary>
       /// <remarks>Windows 7, Windows Server 2008 R2, Windows Vista, Windows Server 2008, and Windows Server 2003:  This flag is not supported.</remarks>
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Ca")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Ca")]
       EnableCa = 16384
    }
 }

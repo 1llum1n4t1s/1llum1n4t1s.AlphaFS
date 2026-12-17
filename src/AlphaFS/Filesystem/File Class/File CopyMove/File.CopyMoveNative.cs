@@ -57,7 +57,7 @@ namespace Alphaleonis.Win32.Filesystem
       {
          cancel = false;
 
-         var success = null == cma.Transaction || !NativeMethods.IsAtLeastWindowsVista
+         var success = null == cma.Transaction
 
             // CopyFileEx() / CopyFileTransacted() / MoveFileWithProgress() / MoveFileTransacted()
             // 2013-04-15: MSDNはLongPathの使用を確認しています。

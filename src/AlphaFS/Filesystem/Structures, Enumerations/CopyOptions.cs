@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Alphaleonis.Win32.Filesystem
 {
@@ -41,7 +40,6 @@ namespace Alphaleonis.Win32.Filesystem
       ///   forexisting file name and new file name as those used in the call that failed. This can significantly slow down the copy operation as the new file may be
       ///   flushed multiple times during the copy operation.
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Restartable")]
       Restartable = NativeMethods.COPY_FILE_FLAGS.COPY_FILE_RESTARTABLE,
 
 

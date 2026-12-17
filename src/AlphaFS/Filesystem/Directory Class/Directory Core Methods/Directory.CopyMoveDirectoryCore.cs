@@ -53,7 +53,7 @@ namespace Alphaleonis.Win32.Filesystem
             var srcLp = dirs.Dequeue();
 
             var dstLp = srcLp.StartsWith(cma.SourcePathLp, StringComparison.OrdinalIgnoreCase)
-               ? cma.DestinationPathLp + srcLp.Substring(cma.SourcePathLp.Length)
+               ? string.Concat(cma.DestinationPathLp, srcLp.AsSpan(cma.SourcePathLp.Length))
                : srcLp.ReplaceIgnoreCase(cma.SourcePathLp, cma.DestinationPathLp);
             
 

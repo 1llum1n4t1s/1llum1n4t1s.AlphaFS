@@ -47,7 +47,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">行を追記するファイル。ファイルが存在しない場合は作成されます。</param>
       /// <param name="contents">ファイルに追記する行。</param>
       [SecurityCritical]
@@ -73,14 +72,13 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">行を追記するファイル。ファイルが存在しない場合は作成されます。</param>
       /// <param name="contents">ファイルに追記する行。</param>
       /// <param name="encoding">使用する文字<see cref="Encoding"/>。</param>
       [SecurityCritical]
       public static void AppendAllLines(string path, IEnumerable<string> contents, Encoding encoding)
       {
-         WriteAppendAllLinesCore(null, path, contents, encoding, true, false, PathFormat.RelativePath);
+         WriteAppendAllLinesCore(null, path, contents, encoding, true, true, PathFormat.RelativePath);
       }
 
       #endregion // .NET
@@ -102,14 +100,13 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">行を追記するファイル。ファイルが存在しない場合は作成されます。</param>
       /// <param name="contents">ファイルに追記する行。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
       [SecurityCritical]
       public static void AppendAllLines(string path, IEnumerable<string> contents, PathFormat pathFormat)
       {
-         WriteAppendAllLinesCore(null, path, contents, NativeMethods.DefaultFileEncoding, true, false, pathFormat);
+         WriteAppendAllLinesCore(null, path, contents, NativeMethods.DefaultFileEncoding, true, true, pathFormat);
       }
 
 
@@ -130,7 +127,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">
       ///   行を追記するファイル。ファイルが存在しない場合は作成されます。
       /// </param>
@@ -140,7 +136,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static void AppendAllLines(string path, IEnumerable<string> contents, Encoding encoding, PathFormat pathFormat)
       {
-         WriteAppendAllLinesCore(null, path, contents, encoding, true, false, pathFormat);
+         WriteAppendAllLinesCore(null, path, contents, encoding, true, true, pathFormat);
       }
    }
 }

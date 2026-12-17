@@ -52,6 +52,18 @@ namespace AlphaFS.UnitTest
 
             UnitTestConstants.Dump(networkConnection.NetworkInterface, true);
 
+
+            // 列挙した接続は、その接続が属するネットワークの接続一覧にも含まれる。
+            var siblingIds = networkInfo.Connections.Select(sibling =>
+            {
+               using (sibling)
+               {
+                  return sibling.ConnectionId;
+               }
+            }).ToArray();
+
+            Assert.Contains(networkConnection.ConnectionId, siblingIds);
+
             Console.WriteLine();
          }
 

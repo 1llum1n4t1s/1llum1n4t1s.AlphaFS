@@ -21,8 +21,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Net.NetworkInformation;
@@ -36,8 +34,6 @@ namespace Alphaleonis.Win32.Network
       /// <summary>ドメインから DFS 名前空間を列挙します.</summary>
       /// <returns><see cref="IEnumerable{String}"/> of DFS Root namespaces from the domain.</returns>
       /// <exception cref="NetworkInformationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       [SecurityCritical]
       public static IEnumerable<string> EnumerateDomainDfsRoot()
       {
@@ -48,10 +44,8 @@ namespace Alphaleonis.Win32.Network
       /// <summary>Enumerates the DFS namespaces from a domain.</summary>
       /// <returns><see cref="IEnumerable{String}"/> of DFS Root namespaces from a domain.</returns>
       /// <exception cref="NetworkInformationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="domain">A domain name.</param>
       /// <param name="continueOnException"><c>true</c> リソース不足などの失敗から発生する可能性のある例外を抑制します。</param>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       [SecurityCritical]
       public static IEnumerable<string> EnumerateDomainDfsRoot(string domain, bool continueOnException)
       {
@@ -65,22 +59,14 @@ namespace Alphaleonis.Win32.Network
       /// <returns><see cref="IEnumerable{String}"/> of DFS Root namespaces from a domain.</returns>
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="NetworkInformationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="domain">A domain name.</param>
       /// <param name="continueOnException"><c>true</c> リソース不足などの失敗から発生する可能性のある例外を抑制します。</param>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       [SecurityCritical]
       internal static IEnumerable<string> EnumerateDomainDfsRootCore(string domain, bool continueOnException)
       {
-         if (!Filesystem.NativeMethods.IsAtLeastWindowsVista)
-         {
-            throw new PlatformNotSupportedException(new Win32Exception((int) Win32Errors.ERROR_OLD_WIN_VERSION) .Message);
-         }
-
-
          return EnumerateNetworkObjectCore(new FunctionData(), (NativeMethods.DFS_INFO_200 structure, SafeNetApiBufferHandle buffer) =>
 
-               new DfsInfo {EntryPath = string.Format(CultureInfo.InvariantCulture, "{0}{1}{2}{3}", Path.UncPrefix, !Utils.IsNullOrWhiteSpace(domain) ? domain : NativeMethods.ComputerDomain, Path.DirectorySeparatorChar, structure.FtDfsName)},
+               new DfsInfo {EntryPath = string.Format(CultureInfo.InvariantCulture, "{0}{1}{2}{3}", Path.UncPrefix, !string.IsNullOrWhiteSpace(domain) ? domain : NativeMethods.ComputerDomain, Path.DirectorySeparatorChar, structure.FtDfsName)},
 
             (FunctionData functionData, out SafeNetApiBufferHandle buffer, int prefMaxLen, out uint entriesRead, out uint totalEntries, ref uint resumeHandle) =>
             {
@@ -90,7 +76,7 @@ namespace Alphaleonis.Win32.Network
                // However, the resulting Host property will be empty.
                // So, explicitly state Environment.MachineName to prevent this.
                // Furthermore, the UNC prefix: \\ is not required and always removed.
-               var stripUnc = !Utils.IsNullOrWhiteSpace(domain) ? Path.GetRegularPathCore(domain, GetFullPathOptions.CheckInvalidPathChars, false).Replace(Path.UncPrefix, string.Empty) : NativeMethods.ComputerDomain;
+               var stripUnc = !string.IsNullOrWhiteSpace(domain) ? GetHostNameWithoutUncPrefix(domain) : NativeMethods.ComputerDomain;
 
                return NativeMethods.NetDfsEnum(stripUnc, 200, prefMaxLen, out buffer, out entriesRead, ref resumeHandle);
 

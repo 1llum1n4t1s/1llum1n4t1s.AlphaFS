@@ -53,7 +53,7 @@ namespace Alphaleonis.Win32.Network
       /// <summary>Create a ServerStatisticsInfo instance from the specified host name.</summary>
       internal ServerStatisticsInfo(string hostName, NativeMethods.STAT_SERVER_0? serverStat)
       {
-         HostName = !Utils.IsNullOrWhiteSpace(hostName) ? hostName : Environment.MachineName;
+         HostName = !string.IsNullOrWhiteSpace(hostName) ? hostName : Environment.MachineName;
 
          if (serverStat.HasValue)
          {

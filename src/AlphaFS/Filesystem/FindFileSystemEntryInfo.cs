@@ -94,7 +94,7 @@ namespace Alphaleonis.Win32.Filesystem
       {
          if (null == options)
          {
-            throw new ArgumentNullException("options");
+            throw new ArgumentNullException(nameof(options));
          }
 
 
@@ -106,8 +106,6 @@ namespace Alphaleonis.Win32.Filesystem
 
          IsRelativePath = !Path.IsPathRooted(OriginalInputPath, false);
 
-         RelativeAbsolutePrefix = IsRelativePath ? InputPath.Replace(OriginalInputPath, string.Empty) : null;
-         
          SearchPattern = searchPattern.TrimEnd(Path.TrimEndChars); // .NET behaviour.
 
          FileSystemObjectType = null;
@@ -218,10 +216,6 @@ namespace Alphaleonis.Win32.Filesystem
       public string InputPath { get; private set; }
 
 
-      /// <summary>相対パスの絶対フルパスプレフィックスを取得または設定します。</summary>
-      private string RelativeAbsolutePrefix { get; set; }
-
-      
       /// <summary>使用する<see cref="NativeMethods.FINDEX_INFO_LEVELS"/>を示す値を取得または設定します。</summary>
       /// <value><c>true</c>はフォルダオブジェクト、<c>false</c>はファイルオブジェクトを示します。</value>
       public bool IsDirectory { get; private set; }
@@ -251,10 +245,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          internal set
          {
-            if (null == value)
-            {
-               throw new ArgumentNullException("SearchPattern");
-            }
+            ArgumentNullException.ThrowIfNull(value, nameof(SearchPattern));
 
             _searchPattern = value;
 
@@ -304,7 +295,13 @@ namespace Alphaleonis.Win32.Filesystem
 
          var searchOption = null != FileSystemObjectType && (bool) FileSystemObjectType ? NativeMethods.FINDEX_SEARCH_OPS.SearchLimitToDirectories : NativeMethods.FINDEX_SEARCH_OPS.SearchNameMatch;
 
-         var handle = FileSystemInfo.FindFirstFileNative(Transaction, pathLp, FindExInfoLevel, searchOption, LargeCache, out lastError, out win32FindData);
+         SafeFindFileHandle handle;
+
+         // エラーモードの変更はネイティブ呼び出しの間だけにする (列挙の yield をまたがせない)。
+         using (new NativeMethods.ChangeErrorMode(NativeMethods.ErrorMode.FailCriticalErrors))
+         {
+            handle = FileSystemInfo.FindFirstFileNative(Transaction, pathLp, FindExInfoLevel, searchOption, LargeCache, out lastError, out win32FindData);
+         }
 
 
          if (!suppressException && !ContinueOnException)
@@ -331,11 +328,24 @@ namespace Alphaleonis.Win32.Filesystem
       }
 
 
-      private FileSystemEntryInfo NewFilesystemEntry(string pathLp, string fileName, NativeMethods.WIN32_FIND_DATA win32FindData)
+      private static bool FindNextFile(SafeFindFileHandle handle, out NativeMethods.WIN32_FIND_DATA win32FindData, out int lastError)
       {
-         var fullPath = (IsRelativePath ? pathLp.Replace(RelativeAbsolutePrefix, string.Empty) : pathLp) + fileName;
+         using (new NativeMethods.ChangeErrorMode(NativeMethods.ErrorMode.FailCriticalErrors))
+         {
+            var success = NativeMethods.FindNextFile(handle, out win32FindData);
 
-         return new FileSystemEntryInfo(win32FindData) {FullPath = fullPath};
+            // エラーモードを戻す呼び出しより前に取得する。
+            lastError = Marshal.GetLastWin32Error();
+
+            return success;
+         }
+      }
+
+
+      // entryDirectory は返すパスの前置部分。相対パスの入力では呼び出し側の表記を使う。
+      private static FileSystemEntryInfo NewFilesystemEntry(string entryDirectory, string fileName, NativeMethods.WIN32_FIND_DATA win32FindData)
+      {
+         return new FileSystemEntryInfo(win32FindData) {FullPath = entryDirectory + fileName};
       }
 
 
@@ -343,8 +353,7 @@ namespace Alphaleonis.Win32.Filesystem
       {
          // yield（返却）を決定します。例えば、フォルダのみが要求された場合はファイルを返さず、その逆も同様です。
 
-         if (null != FileSystemObjectType && (!(bool) FileSystemObjectType || !isFolder) && (!(bool) !FileSystemObjectType || isFolder))
-
+         if (null != FileSystemObjectType && (bool) FileSystemObjectType != isFolder)
          {
             return (T) (object) null;
          }
@@ -352,16 +361,16 @@ namespace Alphaleonis.Win32.Filesystem
 
          // 名前フィルタリングからyield（返却）を決定します。
 
-         if (null != fileName && !(null == _nameFilter || null != _nameFilter && _nameFilter.IsMatch(fileName)))
-
+         if (null != fileName && null != _nameFilter && !_nameFilter.IsMatch(fileName))
          {
             return (T) (object) null;
          }
 
 
+         // fsei が null なのは Get() だけで、pathLp は入力パスそのもの。
          if (null == fsei)
          {
-            fsei = NewFilesystemEntry(pathLp, fileName, win32FindData);
+            fsei = NewFilesystemEntry(IsRelativePath ? OriginalInputPath : pathLp, fileName, win32FindData);
          }
 
 
@@ -481,116 +490,122 @@ namespace Alphaleonis.Win32.Filesystem
 
          var dirs = new Queue<string>(NativeMethods.DefaultDirectoryQueueCapacity);
 
-         dirs.Enqueue(Path.AddTrailingDirectorySeparator(InputPath, false));
+         var rootPathLp = Path.AddTrailingDirectorySeparator(InputPath, false);
+
+         dirs.Enqueue(rootPathLp);
+
+         // 相対パスの入力では System.IO と同じく「呼び出し側の入力 + 入力より下の相対部分 + 名前」を返す。
+         var relativeRoot = IsRelativePath ? Path.AddTrailingDirectorySeparator(OriginalInputPath, false) : null;
 
 
-         using (new NativeMethods.ChangeErrorMode(NativeMethods.ErrorMode.FailCriticalErrors))
+         while (dirs.Count > 0
+            && !CancellationToken.IsCancellationRequested
+         )
+         {
 
-            while (dirs.Count > 0
-               && !CancellationToken.IsCancellationRequested
-            )
+
+            // キューの先頭からオブジェクトを削除します。
+            // このアルゴリズムの計算量はO(1)です。要素をループしません。
+
+            var pathLp = dirs.Dequeue();
+
+            var entryDirectory = IsRelativePath ? string.Concat(relativeRoot, pathLp.AsSpan(rootPathLp.Length)) : pathLp;
+
+
+            using var handle = FindFirstFile(pathLp + Path.WildcardStarMatchAll, out var win32FindData, out var lastError);
+            // ハンドルがnullでここにいるということは、ErrorHandlerがアクティブであることを意味します。
+            // アクセスできないフォルダに遭遇したため、中断して次のフォルダに進みます。
+            if (null == handle)
             {
+               continue;
+            }
+
+            var nextError = 0;
+
+            do
+            {
+               if (lastError == (int) Win32Errors.ERROR_NO_MORE_FILES)
+               {
+                  lastError = (int) Win32Errors.NO_ERROR;
+                  continue;
+               }
 
 
-               // キューの先頭からオブジェクトを削除します。
-               // このアルゴリズムの計算量はO(1)です。要素をループしません。
-
-               var pathLp = dirs.Dequeue();
-
-
-               using var handle = FindFirstFile(pathLp + Path.WildcardStarMatchAll, out var win32FindData, out var lastError);
-               // ハンドルがnullでここにいるということは、ErrorHandlerがアクティブであることを意味します。
-               // アクセスできないフォルダに遭遇したため、中断して次のフォルダに進みます。
-               if (null == handle)
+               // リパースポイントをスキップして、通常のディレクトリとリンクをきれいに分離します。
+               if (SkipReparsePoints && (win32FindData.dwFileAttributes & FileAttributes.ReparsePoint) != 0)
                {
                   continue;
                }
 
-               do
+
+               var fileName = win32FindData.cFileName;
+
+               var isFolder = (win32FindData.dwFileAttributes & FileAttributes.Directory) != 0;
+
+               // ".."と"."エントリをスキップします。
+               if (isFolder && (fileName.Equals(Path.ParentDirectoryPrefix, StringComparison.Ordinal) || fileName.Equals(Path.CurrentDirectoryPrefix, StringComparison.Ordinal)))
                {
-                  if (lastError == (int) Win32Errors.ERROR_NO_MORE_FILES)
-                  {
-                     lastError = (int) Win32Errors.NO_ERROR;
-                     continue;
-                  }
-
-
-                  // リパースポイントをスキップして、通常のディレクトリとリンクをきれいに分離します。
-                  if (SkipReparsePoints && (win32FindData.dwFileAttributes & FileAttributes.ReparsePoint) != 0)
-                  {
-                     continue;
-                  }
-
-
-                  var fileName = win32FindData.cFileName;
-
-                  var isFolder = (win32FindData.dwFileAttributes & FileAttributes.Directory) != 0;
-
-                  // ".."と"."エントリをスキップします。
-                  if (isFolder && (fileName.Equals(Path.ParentDirectoryPrefix, StringComparison.Ordinal) || fileName.Equals(Path.CurrentDirectoryPrefix, StringComparison.Ordinal)))
-                  {
-                     continue;
-                  }
-
-
-                  // 事前フィルタリング: WIN32_FIND_DATA から直接判定してオブジェクト生成を回避
-                  // フォルダは再帰キューイングが必要なためスキップしない
-                  if (!isFolder)
-                  {
-                     // フォルダのみ要求なのにファイル → スキップ
-                     if (null != FileSystemObjectType && (bool) FileSystemObjectType)
-                     {
-                        continue;
-                     }
-
-                     // _nameFilter にマッチしないファイル → オブジェクト生成をスキップ
-                     if (null != _nameFilter && !_nameFilter.IsMatch(fileName))
-                     {
-                        continue;
-                     }
-                  }
-
-
-                  var fsei = NewFilesystemEntry(pathLp, fileName, win32FindData);
-
-                  var res = NewFileSystemEntryType<T>(isFolder, fsei, fileName, pathLp, win32FindData);
-
-
-                  // 再帰が要求された場合、後でトラバースするためにキューに追加します。
-                  if (isFolder && Recursive && (null == RecursionFilter || RecursionFilter(fsei)))
-
-                  {
-                     dirs.Enqueue(Path.AddTrailingDirectorySeparator(pathLp + fileName, false));
-                  }
-
-
-                  // Codacy: ジェネリック型パラメータを参照型に制限する制約が適用されていない場合、structなどの値型も渡される可能性があります。
-                  // そのような場合、型パラメータとnullの比較は常にfalseになります。
-                  // structは空にはなれますが、nullにはなれないためです。値型が本当に期待されるものであれば、比較にはdefault()を使用するべきです。
-                  // そうでなければ、値型が渡せないように制約を追加するべきです。
-
-                  if (Equals(res, default(T)))
-                  {
-                     continue;
-                  }
-
-
-                  yield return res;
-
-               } while (
-                  !CancellationToken.IsCancellationRequested &&
-                  NativeMethods.FindNextFile(handle, out win32FindData));
-
-
-               lastError = Marshal.GetLastWin32Error();
-
-               if (!ContinueOnException
-                   && !CancellationToken.IsCancellationRequested
-                  )
-               {
-                  ThrowPossibleException((uint) lastError, pathLp);
+                  continue;
                }
+
+
+               // 事前フィルタリング: WIN32_FIND_DATA から直接判定してオブジェクト生成を回避
+               // フォルダは再帰キューイングが必要なためスキップしない
+               if (!isFolder)
+               {
+                  // フォルダのみ要求なのにファイル → スキップ
+                  if (null != FileSystemObjectType && (bool) FileSystemObjectType)
+                  {
+                     continue;
+                  }
+
+                  // _nameFilter にマッチしないファイル → オブジェクト生成をスキップ
+                  if (null != _nameFilter && !_nameFilter.IsMatch(fileName))
+                  {
+                     continue;
+                  }
+               }
+
+
+               var fsei = NewFilesystemEntry(entryDirectory, fileName, win32FindData);
+
+               // ファイルは上の事前フィルタで名前を判定済みなので、名前を渡すのはフォルダだけ (fsei があるため他には使われない)。
+               var res = NewFileSystemEntryType<T>(isFolder, fsei, isFolder ? fileName : null, pathLp, win32FindData);
+
+
+               // 再帰が要求された場合、後でトラバースするためにキューに追加します。
+               if (isFolder && Recursive && (null == RecursionFilter || RecursionFilter(fsei)))
+
+               {
+                  dirs.Enqueue(Path.AddTrailingDirectorySeparator(pathLp + fileName, false));
+               }
+
+
+               // Codacy: ジェネリック型パラメータを参照型に制限する制約が適用されていない場合、structなどの値型も渡される可能性があります。
+               // そのような場合、型パラメータとnullの比較は常にfalseになります。
+               // structは空にはなれますが、nullにはなれないためです。値型が本当に期待されるものであれば、比較にはdefault()を使用するべきです。
+               // そうでなければ、値型が渡せないように制約を追加するべきです。
+
+               if (Equals(res, default(T)))
+               {
+                  continue;
+               }
+
+
+               yield return res;
+
+            } while (
+               !CancellationToken.IsCancellationRequested &&
+               FindNextFile(handle, out win32FindData, out nextError));
+
+
+            if (!ContinueOnException
+                && !CancellationToken.IsCancellationRequested
+               )
+            {
+               ThrowPossibleException((uint) nextError, pathLp);
             }
+         }
       }
 
 

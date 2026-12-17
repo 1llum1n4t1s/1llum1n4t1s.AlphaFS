@@ -58,7 +58,7 @@ namespace AlphaFS.UnitTest
 
             // Some USB drives do not report drive format when path is UNC.
 
-            if (!Alphaleonis.Utils.IsNullOrWhiteSpace(driveFormat))
+            if (!string.IsNullOrWhiteSpace(driveFormat))
 
             {
                Assert.AreEqual(driveInfo.DriveFormat, driveFormat);

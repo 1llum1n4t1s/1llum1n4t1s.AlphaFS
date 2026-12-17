@@ -43,8 +43,8 @@ namespace AlphaFS.UnitTest
          {
             var nonExistingDriveLetter = Alphaleonis.Win32.Filesystem.DriveInfo.GetFreeDriveLetter();
 
-            var srcFolder = nonExistingDriveLetter + @":\NonExisting Source Folder";
-            var dstFolder = System.IO.Path.Combine(tempRoot.Directory.FullName, "NonExisting Destination Folder");
+            var srcFolder = tempRoot.CreateTree().FullName;
+            var dstFolder = nonExistingDriveLetter + @":\NonExisting Destination Folder";
 
             if (isNetwork)
             {
@@ -58,7 +58,7 @@ namespace AlphaFS.UnitTest
 
             UnitTestAssert.ThrowsException<Alphaleonis.Win32.Filesystem.DeviceNotReadyException>(() => Alphaleonis.Win32.Filesystem.Directory.Copy(srcFolder, dstFolder));
 
-            Assert.IsFalse(System.IO.Directory.Exists(dstFolder), "The directory exists, but is expected not to.");
+            Assert.IsTrue(System.IO.Directory.Exists(srcFolder), "The source directory does not exist, but is expected to.");
          }
 
          Console.WriteLine();

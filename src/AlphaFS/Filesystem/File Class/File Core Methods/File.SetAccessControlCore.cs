@@ -50,10 +50,7 @@ namespace Alphaleonis.Win32.Filesystem
             Path.CheckSupportedPathFormat(path, true, true);
          }
 
-         if (objectSecurity == null)
-         {
-            throw new ArgumentNullException("objectSecurity");
-         }
+         ArgumentNullException.ThrowIfNull(objectSecurity);
 
 
          var managedDescriptor = objectSecurity.GetSecurityDescriptorBinaryForm();
@@ -178,7 +175,7 @@ namespace Alphaleonis.Win32.Filesystem
 
 
 
-            if (!Utils.IsNullOrWhiteSpace(pathLp))
+            if (!string.IsNullOrWhiteSpace(pathLp))
             {
                // SetNamedSecurityInfo()
                // 2013-01-13: MSDNはLongPathの使用を確認していませんが、この関数のUnicodeバージョンが存在します。

@@ -21,7 +21,6 @@
 
 using System;
 using System.Security;
-using System.Text;
 
 namespace Alphaleonis.Win32.Filesystem
 {
@@ -50,7 +49,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="path">絶対パス情報を取得するファイルまたはディレクトリ。</param>
       /// <param name="options">完全パス取得を制御するオプション。</param>
       [SecurityCritical]
-      internal static string GetFullPathCore(KernelTransaction transaction, bool checkSupported, string path, GetFullPathOptions options)
+      internal static unsafe string GetFullPathCore(KernelTransaction transaction, bool checkSupported, string path, GetFullPathOptions options)
       {
          // Windowsカーネルのみが認識する特殊パスをスキップする。
 
@@ -107,21 +106,27 @@ namespace Alphaleonis.Win32.Filesystem
 
          uint bufferSize = NativeMethods.MaxPath;  // 大多数のパスは260文字以下。不足時はgoto startGetFullPathNameで自動拡大
 
+         // 通常はスタックを使い、不足時だけヒープに確保して再試行する。末尾の 1 文字はゼロのまま残して終端にする。
+         Span<char> buffer = stackalloc char[NativeMethods.MaxPath + 1];
+
          using (new NativeMethods.ChangeErrorMode(NativeMethods.ErrorMode.FailCriticalErrors))
          {
-         
+
       startGetFullPathName:
 
-            var buffer = new StringBuilder((int) bufferSize);
+            uint returnLength;
 
-            var returnLength = null == transaction || !NativeMethods.IsAtLeastWindowsVista
+            fixed (char* pBuffer = buffer)
+            {
+               returnLength = null == transaction
 
-               // GetFullPathName() / GetFullPathNameTransacted()
-               // 2013-04-15: MSDN confirms LongPath usage.
+                  // GetFullPathName() / GetFullPathNameTransacted()
+                  // 2013-04-15: MSDN confirms LongPath usage.
 
-               ? NativeMethods.GetFullPathName(pathLp, bufferSize, buffer, IntPtr.Zero)
+                  ? NativeMethods.GetFullPathName(pathLp, bufferSize, pBuffer, IntPtr.Zero)
 
-               : NativeMethods.GetFullPathNameTransacted(pathLp, bufferSize, buffer, IntPtr.Zero, transaction.SafeHandle);
+                  : NativeMethods.GetFullPathNameTransacted(pathLp, bufferSize, pBuffer, IntPtr.Zero, transaction.SafeHandle);
+            }
 
 
             if (returnLength != Win32Errors.NO_ERROR)
@@ -129,6 +134,7 @@ namespace Alphaleonis.Win32.Filesystem
                if (returnLength > bufferSize)
                {
                   bufferSize = returnLength;
+                  buffer = new char[bufferSize + 1];
                   goto startGetFullPathName;
                }
             }
@@ -146,7 +152,15 @@ namespace Alphaleonis.Win32.Filesystem
             }
 
 
-            var finalFullPath = (options & GetFullPathOptions.AsLongPath) != 0 ? GetLongPathCore(buffer.ToString(), GetFullPathOptions.None) : GetRegularPathCore(buffer.ToString(), GetFullPathOptions.None, false);
+            string nativeFullPath;
+
+            fixed (char* pBuffer = buffer)
+            {
+               nativeFullPath = new string(pBuffer);
+            }
+
+
+            var finalFullPath = (options & GetFullPathOptions.AsLongPath) != 0 ? GetLongPathCore(nativeFullPath, GetFullPathOptions.None) : GetRegularPathCore(nativeFullPath, GetFullPathOptions.None, false);
             
             finalFullPath = NormalizePath(finalFullPath, options);
             

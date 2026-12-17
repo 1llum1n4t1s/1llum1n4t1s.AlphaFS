@@ -44,7 +44,6 @@ namespace Alphaleonis.Win32.Filesystem
       private readonly bool _canWrite;
       private readonly bool _processSecurity;
 
-      [SuppressMessage("Microsoft.Reliability", "CA2006:UseSafeHandleToEncapsulateNativeResources")]
       private IntPtr _context = IntPtr.Zero;
       private bool _contextIsForWrite;
 
@@ -310,14 +309,10 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentOutOfRangeException"/>
       /// <exception cref="NotSupportedException"/>
       /// <exception cref="ObjectDisposedException"/>
-      [SuppressMessage("Microsoft.Security", "CA2122:DoNotIndirectlyExposeMethodsWithLinkDemands")]
       [SecurityCritical]
       public int Read(byte[] buffer, int offset, int count, bool processSecurity)
       {
-         if (buffer == null)
-         {
-            throw new ArgumentNullException("buffer");
-         }
+         ArgumentNullException.ThrowIfNull(buffer);
 
          if (!CanRead)
          {
@@ -326,17 +321,17 @@ namespace Alphaleonis.Win32.Filesystem
 
          if (offset + count > buffer.Length)
          {
-            throw new ArgumentException("The sum of offset and count is larger than the size of the buffer.", "offset");
+            throw new ArgumentException("The sum of offset and count is larger than the size of the buffer.", nameof(offset));
          }
 
          if (offset < 0)
          {
-            throw new ArgumentOutOfRangeException("offset", offset, Resources.Negative_Offset);
+            throw new ArgumentOutOfRangeException(nameof(offset), offset, Resources.Negative_Offset);
          }
 
          if (count < 0)
          {
-            throw new ArgumentOutOfRangeException("count", count, Resources.Negative_Count);
+            throw new ArgumentOutOfRangeException(nameof(count), count, Resources.Negative_Count);
          }
 
 
@@ -393,39 +388,44 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="System.ArgumentOutOfRangeException"/>
       /// <exception cref="NotSupportedException"/>
       /// <exception cref="ObjectDisposedException"/>
-      [SuppressMessage("Microsoft.Security", "CA2122:DoNotIndirectlyExposeMethodsWithLinkDemands")]
       [SecurityCritical]
       public void Write(byte[] buffer, int offset, int count, bool processSecurity)
       {
-         if (buffer == null)
-         {
-            throw new ArgumentNullException("buffer");
-         }
+         ArgumentNullException.ThrowIfNull(buffer);
 
          if (offset < 0)
          {
-            throw new ArgumentOutOfRangeException("offset", offset, Resources.Negative_Offset);
+            throw new ArgumentOutOfRangeException(nameof(offset), offset, Resources.Negative_Offset);
          }
 
          if (count < 0)
          {
-            throw new ArgumentOutOfRangeException("count", count, Resources.Negative_Count);
+            throw new ArgumentOutOfRangeException(nameof(count), count, Resources.Negative_Count);
          }
 
          if (offset + count > buffer.Length)
          {
-            throw new ArgumentException(Resources.Buffer_Not_Large_Enough, "offset");
+            throw new ArgumentException(Resources.Buffer_Not_Large_Enough, nameof(offset));
          }
 
 
-         using var safeBuffer = new SafeGlobalMemoryBufferHandle(count);
-         safeBuffer.CopyFrom(buffer, offset, count);
+         // offset + count が桁あふれすると上の検証を通り抜けるため、固定する前に ArgumentOutOfRangeException にする。
+         _ = buffer.AsSpan(offset, count);
 
          uint bytesWritten;
+         bool success;
 
          _contextIsForWrite = true;
-         var success = NativeMethods.BackupWrite(SafeFileHandle, safeBuffer, (uint)safeBuffer.Capacity, out bytesWritten, false, processSecurity, ref _context);
-            
+
+         unsafe
+         {
+            // 配列の先頭を固定することで、空の範囲でも null ではないポインターを渡す。
+            fixed (byte* pBuffer = &MemoryMarshal.GetArrayDataReference(buffer))
+            {
+               success = NativeMethods.BackupWrite(SafeFileHandle, pBuffer + offset, (uint) count, out bytesWritten, false, processSecurity, ref _context);
+            }
+         }
+
          var lastError = Marshal.GetLastWin32Error();
          if (!success)
          {
@@ -542,12 +542,12 @@ namespace Alphaleonis.Win32.Filesystem
       {
          if (position < 0)
          {
-            throw new ArgumentOutOfRangeException("position", position, new Win32Exception((int) Win32Errors.ERROR_NEGATIVE_SEEK).Message);
+            throw new ArgumentOutOfRangeException(nameof(position), position, new Win32Exception((int) Win32Errors.ERROR_NEGATIVE_SEEK).Message);
          }
 
          if (length < 0)
          {
-            throw new ArgumentOutOfRangeException("length", length, Resources.Negative_Lock_Length);
+            throw new ArgumentOutOfRangeException(nameof(length), length, Resources.Negative_Lock_Length);
          }
 
 
@@ -572,12 +572,12 @@ namespace Alphaleonis.Win32.Filesystem
       {
          if (position < 0)
          {
-            throw new ArgumentOutOfRangeException("position", position, new Win32Exception((int) Win32Errors.ERROR_NEGATIVE_SEEK).Message);
+            throw new ArgumentOutOfRangeException(nameof(position), position, new Win32Exception((int) Win32Errors.ERROR_NEGATIVE_SEEK).Message);
          }
 
          if (length < 0)
          {
-            throw new ArgumentOutOfRangeException("length", length, Resources.Negative_Lock_Length);
+            throw new ArgumentOutOfRangeException(nameof(length), length, Resources.Negative_Lock_Length);
          }
 
 

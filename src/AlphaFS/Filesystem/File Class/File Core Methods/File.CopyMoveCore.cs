@@ -24,7 +24,6 @@ using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Security;
-using System.Threading;
 
 namespace Alphaleonis.Win32.Filesystem
 {

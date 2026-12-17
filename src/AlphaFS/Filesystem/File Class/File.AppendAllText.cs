@@ -40,7 +40,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">指定された文字列を追記するファイル。</param>
       /// <param name="contents">ファイルに追記する文字列。</param>
       [SecurityCritical]
@@ -60,7 +59,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">指定された文字列を追記するファイル。</param>
       /// <param name="contents">ファイルに追記する文字列。</param>
       /// <param name="encoding">使用する文字<see cref="Encoding"/>。</param>
@@ -83,7 +81,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">指定された文字列を追記するファイル。</param>
       /// <param name="contents">ファイルに追記する文字列。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
@@ -104,7 +101,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="path">指定された文字列を追記するファイル。</param>
       /// <param name="contents">ファイルに追記する文字列。</param>
       /// <param name="encoding">使用する文字<see cref="Encoding"/>。</param>

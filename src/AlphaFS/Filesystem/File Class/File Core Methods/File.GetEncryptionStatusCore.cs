@@ -34,9 +34,9 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static FileEncryptionStatus GetEncryptionStatusCore(string path, PathFormat pathFormat)
       {
-         if (pathFormat != PathFormat.LongFullPath && Utils.IsNullOrWhiteSpace(path))
+         if (pathFormat != PathFormat.LongFullPath && string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentNullException("path");
+            throw new ArgumentNullException(nameof(path));
          }
 
          var pathLp = Path.GetExtendedLengthPathCore(null, path, pathFormat, GetFullPathOptions.RemoveTrailingDirectorySeparator | GetFullPathOptions.FullCheck);

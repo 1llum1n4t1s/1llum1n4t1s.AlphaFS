@@ -21,6 +21,7 @@
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
+using System.Linq;
 using System.Security.AccessControl;
 
 namespace AlphaFS.UnitTest
@@ -75,6 +76,21 @@ namespace AlphaFS.UnitTest
          Console.WriteLine("\tAlphaFS   .AreAuditRulesCanonical: [{0}]", alphaFS.AreAuditRulesCanonical);
          Console.WriteLine();
          Assert.AreEqual(sysIO.AreAuditRulesCanonical, alphaFS.AreAuditRulesCanonical);
+
+
+         // 所有者、グループ、DACL の中身そのものを比較する。
+         const AccessControlSections sections = AccessControlSections.Access | AccessControlSections.Owner | AccessControlSections.Group;
+         Assert.AreEqual(sysIO.GetSecurityDescriptorSddlForm(sections), alphaFS.GetSecurityDescriptorSddlForm(sections));
+      }
+
+
+      /// <summary>アクセス規則を、順序に依存せず比較できる文字列にする。</summary>
+      public static string[] DescribeAccessRules(FileSystemSecurity security, bool includeInherited = true)
+      {
+         return security.GetAccessRules(true, includeInherited, typeof(System.Security.Principal.SecurityIdentifier))
+            .Cast<FileSystemAccessRule>()
+            .Select(rule => $"{rule.IdentityReference.Value} {rule.FileSystemRights} {rule.AccessControlType} {rule.InheritanceFlags} {rule.PropagationFlags} inherited={rule.IsInherited}")
+            .ToArray();
       }
    }
 }

@@ -47,7 +47,7 @@ namespace AlphaFS.UnitTest
          {
             var folder = tempRoot.CreateDirectory();
 
-            var sysIO = Alphaleonis.Win32.Filesystem.Directory.GetAccessControl(folder.FullName);
+            var sysIO = System.IO.FileSystemAclExtensions.GetAccessControl(new System.IO.DirectoryInfo(folder.FullName));
             var sysIOaccessRules = sysIO.GetAccessRules(true, true, typeof(NTAccount));
 
             var alphaFS = Alphaleonis.Win32.Filesystem.Directory.GetAccessControl(folder.FullName);
@@ -62,6 +62,10 @@ namespace AlphaFS.UnitTest
             // Sanity check.
             UnitTestConstants.TestAccessRules(sysIO, alphaFS);
 
+            Assert.IsFalse(sysIO.AreAccessRulesProtected);
+            var originalRules = UnitTestConstants.DescribeAccessRules(sysIO);
+            var originalExplicitRules = UnitTestConstants.DescribeAccessRules(sysIO, false);
+
 
             // Remove inherited properties.
             // Passing true for first parameter protects the new permission from inheritance,
@@ -71,11 +75,14 @@ namespace AlphaFS.UnitTest
             Alphaleonis.Win32.Filesystem.Directory.SetAccessControl(folder.FullName, alphaFS, AccessControlSections.Access);
 
 
-            sysIO = Alphaleonis.Win32.Filesystem.Directory.GetAccessControl(folder.FullName, AccessControlSections.Access);
+            sysIO = System.IO.FileSystemAclExtensions.GetAccessControl(new System.IO.DirectoryInfo(folder.FullName), AccessControlSections.Access);
             alphaFS = new Alphaleonis.Win32.Filesystem.DirectoryInfo(folder.FullName).GetAccessControl(AccessControlSections.Access);
 
             // Sanity check.
             UnitTestConstants.TestAccessRules(sysIO, alphaFS);
+
+            Assert.IsTrue(sysIO.AreAccessRulesProtected);
+            CollectionAssert.AreEquivalent(originalExplicitRules, UnitTestConstants.DescribeAccessRules(sysIO));
 
 
             // Restore inherited properties.
@@ -84,11 +91,14 @@ namespace AlphaFS.UnitTest
             Alphaleonis.Win32.Filesystem.Directory.SetAccessControl(folder.FullName, alphaFS, AccessControlSections.Access);
 
 
-            sysIO = Alphaleonis.Win32.Filesystem.Directory.GetAccessControl(folder.FullName, AccessControlSections.Access);
+            sysIO = System.IO.FileSystemAclExtensions.GetAccessControl(new System.IO.DirectoryInfo(folder.FullName), AccessControlSections.Access);
             alphaFS = Alphaleonis.Win32.Filesystem.Directory.GetAccessControl(folder.FullName, AccessControlSections.Access);
 
             // Sanity check.
             UnitTestConstants.TestAccessRules(sysIO, alphaFS);
+
+            Assert.IsFalse(sysIO.AreAccessRulesProtected);
+            CollectionAssert.AreEquivalent(originalRules, UnitTestConstants.DescribeAccessRules(sysIO));
          }
 
          Console.WriteLine();

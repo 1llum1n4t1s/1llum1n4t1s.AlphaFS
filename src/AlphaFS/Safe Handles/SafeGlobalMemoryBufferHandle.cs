@@ -66,10 +66,7 @@ namespace Alphaleonis.Win32
 
       public static SafeGlobalMemoryBufferHandle FromStringUni(string str)
       {
-         if (str == null)
-         {
-            throw new ArgumentNullException("str");
-         }
+         ArgumentNullException.ThrowIfNull(str);
 
          return new SafeGlobalMemoryBufferHandle(Marshal.StringToHGlobalUni(str), str.Length * UnicodeEncoding.CharSize + UnicodeEncoding.CharSize);
       }

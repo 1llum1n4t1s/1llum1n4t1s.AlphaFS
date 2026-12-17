@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Alphaleonis.Win32.Network
 {
@@ -54,7 +53,7 @@ namespace Alphaleonis.Win32.Network
       /// <summary>Create a ServerStatisticsInfo instance from the specified host name.</summary>
       internal WorkstationStatisticsInfo(string hostName, NativeMethods.STAT_WORKSTATION_0? workstationStat)
       {
-         HostName = !Utils.IsNullOrWhiteSpace(hostName) ? hostName : Environment.MachineName;
+         HostName = !string.IsNullOrWhiteSpace(hostName) ? hostName : Environment.MachineName;
 
          if (workstationStat.HasValue)
          {
@@ -182,7 +181,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>の合計数 connections to servers supporting the LanManager 2.0 dialect that have succeeded.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Lanman")]
       public int Lanman20Connects
       {
          get { return (int) _workstationStat.Lanman20Connects; }
@@ -190,7 +188,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>の合計数 connections to servers supporting the LanManager 2.1 dialect that have succeeded.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Lanman")]
       public int Lanman21Connects
       {
          get { return (int) _workstationStat.Lanman21Connects; }
@@ -198,9 +195,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>の合計数 connections to servers supporting the NTLM dialect that have succeeded.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Nt")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Lanman")]
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Nt")]
       public int LanmanNtConnects
       {
          get { return (int) _workstationStat.LanmanNtConnects; }
@@ -208,7 +202,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>の合計数 read requests the workstation has sent to servers that are greater than twice the size of the server's negotiated buffer size.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Smbs")]
       public int LargeReadSmbs
       {
          get { return (int) _workstationStat.LargeReadSmbs; }
@@ -216,7 +209,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>の合計数 write requests the workstation has sent to servers that are greater than twice the size of the server's negotiated buffer size.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Smbs")]
       public int LargeWriteSmbs
       {
          get { return (int) _workstationStat.LargeWriteSmbs; }
@@ -350,7 +342,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>の合計数 read requests the workstation has sent to servers.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Smbs")]
       public int ReadSmbs
       {
          get { return (int) _workstationStat.ReadSmbs; }
@@ -379,7 +370,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>の合計数 read requests the workstation has sent to servers that are less than 1/4 of the size of the server's negotiated buffer size.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Smbs")]
       public int SmallReadSmbs
       {
          get { return (int) _workstationStat.SmallReadSmbs; }
@@ -387,7 +377,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>の合計数 write requests the workstation has sent to servers that are less than 1/4 of the size of the server's negotiated buffer size.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Smbs")]
       public int SmallWriteSmbs
       {
          get { return (int) _workstationStat.SmallWriteSmbs; }
@@ -409,7 +398,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>の合計数 server message blocks (SMBs) received by the workstation.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Smbs")]
       public long SmbsReceived
       {
          get { return _workstationStat.SmbsReceived; }
@@ -417,7 +405,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>の合計数 SMBs transmitted by the workstation.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Smbs")]
       public long SmbsTransmitted
       {
          get { return _workstationStat.SmbsTransmitted; }
@@ -439,7 +426,6 @@ namespace Alphaleonis.Win32.Network
 
 
       /// <summary>の合計数 write requests the workstation has sent to servers.</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Smbs")]
       public int WriteSmbs
       {
          get { return (int) _workstationStat.WriteSmbs; }

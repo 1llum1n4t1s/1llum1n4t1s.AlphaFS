@@ -20,10 +20,6 @@
  */
 
 using Microsoft.Win32.SafeHandles;
-using System;
-using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security;
 using System.Text;
@@ -46,15 +42,16 @@ namespace Alphaleonis.Win32.Filesystem
       {
          NativeMethods.IsValidHandle(handle);
 
-         var buffer = new StringBuilder(NativeMethods.MaxPathUnicode);
-
          using (new NativeMethods.ChangeErrorMode(NativeMethods.ErrorMode.FailCriticalErrors))
          {
-            if (NativeMethods.IsAtLeastWindowsVista)
+            // 大多数のパスは MaxPath に収まる。収まらない場合は、返された必要サイズで再試行する。
+            var finalPathBuffer = new StringBuilder(NativeMethods.MaxPath);
+
+            while (true)
             {
                // MSDN: GetFinalPathNameByHandle(): If the function fails for any other reason, the return value is zero.
 
-               var returnValue = NativeMethods.GetFinalPathNameByHandle(handle, buffer, (uint) buffer.Capacity, finalPath);
+               var returnValue = NativeMethods.GetFinalPathNameByHandle(handle, finalPathBuffer, (uint) finalPathBuffer.Capacity, finalPath);
 
                if (returnValue == Win32Errors.ERROR_SUCCESS)
                {
@@ -62,128 +59,16 @@ namespace Alphaleonis.Win32.Filesystem
                }
 
 
-               return buffer.ToString();
-            }
-         }
-
-         
-         // 古いオペレーティングシステム
-
-         // ファイルハンドルからファイル名を取得する
-         // http://msdn.microsoft.com/en-us/library/aa366789%28VS.85%29.aspx
-
-         // 不明な "File" 型オブジェクトの hFile ハンドルのサイズを確認するために GetFileSizeEx を使用する場合は注意が必要。
-         // これはファイルハンドルからファイル名を返すことに関連している。ハンドルが名前付きパイプの場合、スレッドがハングする可能性がある。
-         // チェック対象: FileTypes.DiskFile
-
-         // 0バイトのファイルはマップできない。
-         if (NativeMethods.GetFileSizeEx(handle, out var fileSizeHi) && fileSizeHi == 0)
-         {
-            return string.Empty;
-         }
-
-
-         // PAGE_READONLY
-         // Allows views to be mapped for read-only or copy-on-write access. An attempt to write to a specific region results in an access violation.
-         // The file handle that the hFile parameter specifies must be created with the GENERIC_READ access right.
-         // PageReadOnly = 0x02,
-         using (var handle2 = NativeMethods.CreateFileMapping(handle, null, 2, 0, 1, null))
-         {
-            NativeMethods.IsValidHandle(handle2, Marshal.GetLastWin32Error());
-
-            // FILE_MAP_READ
-            // Read = 4
-            using (var pMem = NativeMethods.MapViewOfFile(handle2, 4, 0, 0, (UIntPtr)1))
-            {
-               if (NativeMethods.IsValidHandle(pMem, Marshal.GetLastWin32Error()))
+               // 成功時の戻り値は終端を除く長さなので、容量以上ならバッファー不足。
+               if (returnValue < finalPathBuffer.Capacity)
                {
-                  // Process インスタンスを保持せずに .Handle だけ渡すと、ネイティブ呼び出しの前に Process が
-                  // 回収されてハンドルが閉じられ得る。using で呼び出し完了まで生存させる。
-                  using (var process = Process.GetCurrentProcess())
-                  {
-                     NativeMethods.GetMappedFileName(process.Handle, pMem, buffer, (uint) buffer.Capacity);
-                  }
-               }
-            }
-         }
-
-
-         // GetMappedFileName() のデフォルト出力: "\Device\HarddiskVolumeX\path\filename.ext"
-         var dosDevice = buffer.Length > 0 ? buffer.ToString() : string.Empty;
-
-
-         // 出力形式を選択する。
-         switch (finalPath)
-         {
-            // As-is: "\Device\HarddiskVolumeX\path\filename.ext"
-            case FinalPathFormats.VolumeNameNT:
-               return dosDevice;
-
-
-            // To: "\path\filename.ext"
-            case FinalPathFormats.VolumeNameNone:
-               return DosDeviceToDosPath(dosDevice, string.Empty);
-
-
-            // To: "\\?\Volume{GUID}\path\filename.ext"
-            case FinalPathFormats.VolumeNameGuid:
-               var dosPath = DosDeviceToDosPath(dosDevice, null);
-
-               if (!Utils.IsNullOrWhiteSpace(dosPath))
-               {
-                  var driveLetter = RemoveTrailingDirectorySeparator(GetPathRoot(dosPath, false));
-                  var file = GetFileName(dosPath, true);
-
-
-                  if (!Utils.IsNullOrWhiteSpace(file))
-                  { 
-                     foreach (var drive in Directory.EnumerateLogicalDrivesCore(false, false)
-                        
-                        .Select(drv => drv.Name).Where(drv => driveLetter.Equals(RemoveTrailingDirectorySeparator(drv), StringComparison.OrdinalIgnoreCase)))
-
-                        return CombineCore(false, Volume.GetUniqueVolumeNameForPath(drive), GetSuffixedDirectoryNameWithoutRootCore(null, dosPath, PathFormat.FullPath), file);
-                  }
+                  return finalPathBuffer.ToString();
                }
 
-               break;
-         }
 
-
-         // To: "\\?\C:\path\filename.ext"
-         return !Utils.IsNullOrWhiteSpace(dosDevice) ? LongPathPrefix + DosDeviceToDosPath(dosDevice, null) : string.Empty;
-      }
-
-
-      /// <summary>DosDevicePath、ボリュームGUIDを変換します。例: "\Device\HarddiskVolumeX\path\filename.ext" は "\path\filename.ext" または "\\?\Volume{GUID}\path\filename.ext" に変換できます。</summary>
-      /// <returns>変換されたDOSパス。</returns>
-      /// <param name="dosDevice">DosDevicePath。例: \Device\HarddiskVolumeX\path\filename.ext。</param>
-      /// <param name="deviceReplacement">代替パス/デバイステキスト。通常は <c>string.Empty</c> または <c>null</c>。</param>
-      [SuppressMessage("Microsoft.Design", "CA1031:DoNotCatchGeneralExceptionTypes")]
-      [SecurityCritical]
-      private static string DosDeviceToDosPath(string dosDevice, string deviceReplacement)
-      {
-         if (Utils.IsNullOrWhiteSpace(dosDevice))
-         {
-            return string.Empty;
-         }
-
-
-         foreach (var drive in Directory.EnumerateLogicalDrivesCore(false, false).Select(drv => drv.Name))
-         {
-            try
-            {
-               var path = RemoveTrailingDirectorySeparator(drive);
-
-               foreach (var devNt in Volume.QueryAllDosDevices().Where(device => device.StartsWith(path, StringComparison.OrdinalIgnoreCase)))
-
-                  return dosDevice.ReplaceIgnoreCase(devNt, deviceReplacement ?? path);
-            }
-            catch
-            {
+               finalPathBuffer = new StringBuilder((int) returnValue + 1);
             }
          }
-
-         return string.Empty;
       }
    }
 }

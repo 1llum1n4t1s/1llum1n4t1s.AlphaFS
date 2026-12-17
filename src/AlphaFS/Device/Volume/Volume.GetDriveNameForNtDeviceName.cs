@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace Alphaleonis.Win32.Filesystem
@@ -30,8 +29,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>[AlphaFS] MS-DOS デバイス名からドライブ文字を取得します。例: "\Device\HarddiskVolume2" は "C:\" を返します。</summary>
       /// <param name="deviceName">MS-DOS デバイス名。</param>
       /// <returns>MS-DOS デバイス名からのドライブ文字。</returns>
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "Nt")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Nt")]
       public static string GetDriveNameForNtDeviceName(string deviceName)
       {
          return (from drive in Directory.EnumerateLogicalDrivesCore(false, false)

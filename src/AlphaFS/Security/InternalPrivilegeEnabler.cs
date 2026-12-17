@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Security;
 using System.Security.Principal;
@@ -36,14 +35,10 @@ namespace Alphaleonis.Win32.Security
    {
       /// <summary><see cref="PrivilegeEnabler"/>クラスの新しいインスタンスを初期化し、現在実行中のプロセスに対して指定された特権を有効にします。</summary>
       /// <param name="privilegeName">特権の名前。</param>
-      [SuppressMessage("Microsoft.Security", "CA2122:DoNotIndirectlyExposeMethodsWithLinkDemands")]
       [SecurityCritical]
       public InternalPrivilegeEnabler(Privilege privilegeName)
       {
-         if (null == privilegeName)
-         {
-            throw new ArgumentNullException("privilegeName");
-         }
+         ArgumentNullException.ThrowIfNull(privilegeName);
 
          EnabledPrivilege = privilegeName;
          AdjustPrivilege(true);

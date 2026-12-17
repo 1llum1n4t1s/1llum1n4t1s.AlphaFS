@@ -23,9 +23,6 @@
  * AlphaFS has written permission from the author to include the CRC code.
  */
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Security.Cryptography;
 
 namespace Alphaleonis.Win32.Security
@@ -37,7 +34,6 @@ namespace Alphaleonis.Win32.Security
    ///   HashAlgorithmインターフェースを使用するか、あるComputeの呼び出し結果を次のCompute呼び出しのシードとして
    ///   渡す前に ~ (XOR) する必要があることを覚えておいてください。
    /// </remarks>
-   [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Crc")]
    internal sealed class Crc32 : HashAlgorithm
    {
       private const uint DefaultPolynomial = 0xedb88320u;

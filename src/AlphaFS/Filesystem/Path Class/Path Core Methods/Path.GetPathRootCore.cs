@@ -43,9 +43,9 @@ namespace Alphaleonis.Win32.Filesystem
             return null;
          }
 
-         if (path.Trim().Length == 0)
+         if (string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, "path");
+            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, nameof(path));
          }
 
 

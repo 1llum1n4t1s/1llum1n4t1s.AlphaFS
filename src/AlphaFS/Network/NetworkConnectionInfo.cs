@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Net.NetworkInformation;
 
@@ -74,8 +73,7 @@ namespace Alphaleonis.Win32.Network
 
       private void ThrowIfDisposed()
       {
-         if (null == _networkConnection)
-            throw new ObjectDisposedException(GetType().FullName);
+         ObjectDisposedException.ThrowIf(null == _networkConnection, this);
       }
 
       #endregion // プライベートヘルパー
@@ -84,7 +82,6 @@ namespace Alphaleonis.Win32.Network
       #region プロパティ
 
       /// <summary>この接続の一意の識別子を取得します。このプロパティの値はキャッシュされません。</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "ID")]
       public Guid ConnectionId
       {
          get { ThrowIfDisposed(); return _networkConnection.GetConnectionId(); }

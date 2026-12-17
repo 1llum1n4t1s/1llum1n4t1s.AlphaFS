@@ -38,7 +38,7 @@ namespace Alphaleonis.Win32.Filesystem
       {
          var fsName = new VolumeInfo(drivePath, true, true).FileSystemName;
 
-         return Utils.IsNullOrWhiteSpace(fsName) ? null : fsName;
+         return string.IsNullOrWhiteSpace(fsName) ? null : fsName;
       }
    }
 }

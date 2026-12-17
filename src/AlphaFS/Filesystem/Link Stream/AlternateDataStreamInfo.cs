@@ -62,7 +62,7 @@ namespace Alphaleonis.Win32.Filesystem
       /// <value>ロングパス形式でのストリームへのフルパス。</value>
       public string FullPath
       {
-         get { return string.Format(CultureInfo.InvariantCulture, "{0}{1}", _fullPath, !Utils.IsNullOrWhiteSpace(StreamName) ? Path.StreamSeparator + StreamName : string.Empty); }
+         get { return string.Format(CultureInfo.InvariantCulture, "{0}{1}", _fullPath, !string.IsNullOrWhiteSpace(StreamName) ? Path.StreamSeparator + StreamName : string.Empty); }
       }
       
 
@@ -147,7 +147,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          if (streamName[0] != Path.StreamSeparatorChar)
          {
-            throw new ArgumentException(Resources.Invalid_Stream_Name, "streamName");
+            throw new ArgumentException(Resources.Invalid_Stream_Name, nameof(streamName));
          }
 
 

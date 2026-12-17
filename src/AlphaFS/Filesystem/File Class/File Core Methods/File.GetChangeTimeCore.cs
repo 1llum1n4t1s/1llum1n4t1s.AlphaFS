@@ -21,7 +21,6 @@
 
 using Microsoft.Win32.SafeHandles;
 using System;
-using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -37,7 +36,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <remarks><para>Use either <paramref name="path"/> or <paramref name="safeFileHandle"/>, not both.</para></remarks>
       /// <exception cref="ArgumentException"/>
       /// <exception cref="ArgumentNullException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="safeFileHandle">情報を取得するファイルまたはディレクトリへのオープンハンドル。</param>
       /// <param name="isFolder"><paramref name="path"/>がファイルかディレクトリかを指定します。</param>
@@ -48,18 +46,12 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static DateTime GetChangeTimeCore(KernelTransaction transaction, SafeFileHandle safeFileHandle, bool isFolder, string path, bool getUtc, PathFormat pathFormat)
       {
-         if (!NativeMethods.IsAtLeastWindowsVista)
-         {
-            throw new PlatformNotSupportedException(new Win32Exception((int) Win32Errors.ERROR_OLD_WIN_VERSION).Message);
-         }
-
-
          var callerHandle = null != safeFileHandle;
          if (!callerHandle)
          {
-            if (pathFormat != PathFormat.LongFullPath && Utils.IsNullOrWhiteSpace(path))
+            if (pathFormat != PathFormat.LongFullPath && string.IsNullOrWhiteSpace(path))
             {
-               throw new ArgumentNullException("path");
+               throw new ArgumentNullException(nameof(path));
             }
 
             var pathLp = Path.GetExtendedLengthPathCore(transaction, path, pathFormat, GetFullPathOptions.RemoveTrailingDirectorySeparator | GetFullPathOptions.CheckInvalidPathChars);
@@ -79,7 +71,7 @@ namespace Alphaleonis.Win32.Filesystem
             var lastError = Marshal.GetLastWin32Error();
             if (!success)
             {
-               NativeError.ThrowException(lastError, !Utils.IsNullOrWhiteSpace(path) ? path : null);
+               NativeError.ThrowException(lastError, !string.IsNullOrWhiteSpace(path) ? path : null);
             }
 
 

@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Alphaleonis.Win32.Filesystem
 {
@@ -75,7 +74,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>MOVE_FILE_CREATE_HARDLINK
       /// <para>Reserved for future use.</para>
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Hardlink")]
       CreateHardlink = NativeMethods.MOVE_FILE_FLAGS.MOVE_FILE_CREATE_HARDLINK,
 
 
@@ -83,7 +81,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <para>The function fails if the source file is a link source, but the file cannot be tracked after the move.</para>
       /// <para>This situation can occur if the destination is a volume formatted with the FAT file system.</para>
       /// </summary>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Trackable")]
       FailIfNotTrackable = NativeMethods.MOVE_FILE_FLAGS.MOVE_FILE_FAIL_IF_NOT_TRACKABLE
    }
 }

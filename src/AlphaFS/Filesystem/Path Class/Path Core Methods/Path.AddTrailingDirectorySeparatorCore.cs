@@ -19,7 +19,6 @@
  *  THE SOFTWARE. 
  */
 
-using System;
 using System.Security;
 
 namespace Alphaleonis.Win32.Filesystem

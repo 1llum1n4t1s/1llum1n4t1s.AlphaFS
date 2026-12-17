@@ -73,7 +73,6 @@ namespace Alphaleonis.Win32.Network
       #region プロパティ
 
       /// <summary>ローカルまたはリモートホスト。</summary>
-      [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
       [Obsolete("Use HostName")]
       public string Host { get; private set; }
 

@@ -23,6 +23,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Security;
+using Alphaleonis.Win32.Filesystem;
 using Path = Alphaleonis.Win32.Filesystem.Path;
 
 namespace Alphaleonis.Win32.Network
@@ -46,7 +47,14 @@ namespace Alphaleonis.Win32.Network
       [SecurityCritical]
       public static string GetUncName(string computerName)
       {
-         return Utils.IsNullOrWhiteSpace(computerName) ? GetUncName() : (computerName.StartsWith(Path.UncPrefix, StringComparison.Ordinal) ? computerName.Trim() : Path.UncPrefix + computerName.Trim());
+         return string.IsNullOrWhiteSpace(computerName) ? GetUncName() : (computerName.StartsWith(Path.UncPrefix, StringComparison.Ordinal) ? computerName.Trim() : Path.UncPrefix + computerName.Trim());
+      }
+
+
+      /// <summary>ホスト名を通常形式のパスにして検証し、UNC 接頭辞を取り除く。</summary>
+      private static string GetHostNameWithoutUncPrefix(string hostName)
+      {
+         return Path.GetRegularPathCore(hostName, GetFullPathOptions.CheckInvalidPathChars, false).Replace(Path.UncPrefix, string.Empty);
       }
    }
 }

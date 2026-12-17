@@ -51,7 +51,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          var rootPath = Path.GetPathRoot(pathLp, false);
 
-         return Utils.IsNullOrWhiteSpace(rootPath) ? null : rootPath;
+         return string.IsNullOrWhiteSpace(rootPath) ? null : rootPath;
       }
    }
 }

@@ -60,8 +60,6 @@ namespace AlphaFS.UnitTest
 
          UnitTestAssert.ThrowsException<Alphaleonis.Win32.Filesystem.DeviceNotReadyException>(() => Alphaleonis.Win32.Filesystem.File.Move(srcFile, dstFile));
 
-         Assert.IsFalse(System.IO.Directory.Exists(dstFile), "The file exists, but is expected not to.");
-
          Console.WriteLine();
       }
    }

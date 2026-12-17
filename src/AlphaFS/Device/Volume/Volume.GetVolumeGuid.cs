@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Security;
 using System.Text;
@@ -38,13 +37,12 @@ namespace Alphaleonis.Win32.Filesystem
       ///   マウントフォルダーのパス（例: "Y:\MountX\"）またはドライブ文字（例: "X:\"）。
       /// </param>
       /// <returns>"\\?\Volume{GUID}\" 形式の一意のボリューム名。</returns>
-      [SuppressMessage("Microsoft.Interoperability", "CA1404:CallGetLastErrorImmediatelyAfterPInvoke", Justification = "Marshal.GetLastWin32Error() is manipulated.")]
       [SecurityCritical]
       public static string GetVolumeGuid(string volumeMountPoint)
       {
-         if (Utils.IsNullOrWhiteSpace(volumeMountPoint))
+         if (string.IsNullOrWhiteSpace(volumeMountPoint))
          {
-            throw new ArgumentNullException("volumeMountPoint");
+            throw new ArgumentNullException(nameof(volumeMountPoint));
          }
 
          // 文字列は末尾のバックスラッシュ ('\') で終わる必要があります。

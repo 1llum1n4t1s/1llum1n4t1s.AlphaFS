@@ -54,7 +54,7 @@ namespace AlphaFS.UnitTest
 
          foreach (var fsei in Alphaleonis.Win32.Filesystem.Directory.EnumerateFileSystemEntryInfos<string>(tempPath))
          {
-            Assert.IsTrue(fsei.GetType().IsEquivalentTo(typeof(string)));
+            Assert.StartsWith(tempPath, fsei, StringComparison.OrdinalIgnoreCase);
             count++;
          }
 

@@ -47,14 +47,13 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">行を追記するファイル。ファイルが存在しない場合は作成されます。</param>
       /// <param name="contents">ファイルに追記する行。</param>
       [SecurityCritical]
       public static void AppendAllLinesTransacted(KernelTransaction transaction, string path, IEnumerable<string> contents)
       {
-         WriteAppendAllLinesCore(transaction, path, contents, NativeMethods.DefaultFileEncoding, true, false, PathFormat.RelativePath);
+         WriteAppendAllLinesCore(transaction, path, contents, NativeMethods.DefaultFileEncoding, true, true, PathFormat.RelativePath);
       }
 
 
@@ -74,7 +73,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">行を追記するファイル。ファイルが存在しない場合は作成されます。</param>
       /// <param name="contents">ファイルに追記する行。</param>
@@ -82,7 +80,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static void AppendAllLinesTransacted(KernelTransaction transaction, string path, IEnumerable<string> contents, Encoding encoding)
       {
-         WriteAppendAllLinesCore(transaction, path, contents, encoding, true, false, PathFormat.RelativePath);
+         WriteAppendAllLinesCore(transaction, path, contents, encoding, true, true, PathFormat.RelativePath);
       }
 
       #endregion // .NET
@@ -104,7 +102,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">行を追記するファイル。ファイルが存在しない場合は作成されます。</param>
       /// <param name="contents">ファイルに追記する行。</param>
@@ -112,7 +109,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static void AppendAllLinesTransacted(KernelTransaction transaction, string path, IEnumerable<string> contents, PathFormat pathFormat)
       {
-         WriteAppendAllLinesCore(transaction, path, contents, NativeMethods.DefaultFileEncoding, true, false, pathFormat);
+         WriteAppendAllLinesCore(transaction, path, contents, NativeMethods.DefaultFileEncoding, true, true, pathFormat);
       }
 
 
@@ -132,7 +129,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">行を追記するファイル。ファイルが存在しない場合は作成されます。</param>
       /// <param name="contents">ファイルに追記する行。</param>
@@ -141,7 +137,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static void AppendAllLinesTransacted(KernelTransaction transaction, string path, IEnumerable<string> contents, Encoding encoding, PathFormat pathFormat)
       {
-         WriteAppendAllLinesCore(transaction, path, contents, encoding, true, false, pathFormat);
+         WriteAppendAllLinesCore(transaction, path, contents, encoding, true, true, pathFormat);
       }
    }
 }

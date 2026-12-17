@@ -41,6 +41,10 @@ namespace AlphaFS.UnitTest
          var workstationStat = Alphaleonis.Win32.Network.Host.GetWorkstationStatistics(host);
 
          UnitTestConstants.Dump(workstationStat);
+
+         // ネイティブ構造体を正しく読めていれば、収集開始日時は過去の現実的な値になる。
+         Assert.IsGreaterThan(new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc), workstationStat.StatisticsStartTimeUtc);
+         Assert.IsLessThan(DateTime.UtcNow.AddDays(1), workstationStat.StatisticsStartTimeUtc);
       }
    }
 }

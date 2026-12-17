@@ -23,7 +23,6 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.NetworkInformation;
 using System.Security;
-using Alphaleonis.Win32.Filesystem;
 
 namespace Alphaleonis.Win32.Network
 {
@@ -98,7 +97,7 @@ namespace Alphaleonis.Win32.Network
 
          // hostName is allowed to be null.
 
-         var stripUnc = !Utils.IsNullOrWhiteSpace(hostName) ? Path.GetRegularPathCore(hostName, GetFullPathOptions.CheckInvalidPathChars, false).Replace(Path.UncPrefix, string.Empty) : null;
+         var stripUnc = !string.IsNullOrWhiteSpace(hostName) ? GetHostNameWithoutUncPrefix(hostName) : null;
 
          var lastError = NativeMethods.NetStatisticsGet(stripUnc, isServer ? "LanmanServer" : "LanmanWorkstation", 0, 0, out var safeBuffer);
 

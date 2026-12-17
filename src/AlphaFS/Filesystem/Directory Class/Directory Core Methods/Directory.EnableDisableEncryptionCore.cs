@@ -45,9 +45,9 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static void EnableDisableEncryptionCore(string path, bool enable, PathFormat pathFormat)
       {
-         if (Utils.IsNullOrWhiteSpace(path))
+         if (string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentNullException("path");
+            throw new ArgumentNullException(nameof(path));
          }
 
          var pathLp = Path.GetExtendedLengthPathCore(null, path, pathFormat, GetFullPathOptions.RemoveTrailingDirectorySeparator | GetFullPathOptions.FullCheck);

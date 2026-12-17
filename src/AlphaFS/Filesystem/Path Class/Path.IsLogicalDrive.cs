@@ -47,9 +47,9 @@ namespace Alphaleonis.Win32.Filesystem
       {
          if (pathFormat != PathFormat.LongFullPath)
          {
-            if (Utils.IsNullOrWhiteSpace(path))
+            if (string.IsNullOrWhiteSpace(path))
             {
-               throw new ArgumentNullException("path");
+               throw new ArgumentNullException(nameof(path));
             }
 
             CheckSupportedPathFormat(path, true, true);

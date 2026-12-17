@@ -186,7 +186,7 @@ namespace Alphaleonis.Win32.Filesystem
          // DelayUntilReboot を拒否する。
          if ((moveOptions & MoveOptions.DelayUntilReboot) != 0)
          {
-            throw new ArgumentException("The DelayUntilReboot flag is invalid for this method.", "moveOptions");
+            throw new ArgumentException("The DelayUntilReboot flag is invalid for this method.", nameof(moveOptions));
          }
 
          var cmr = CopyToMoveToCore(destinationPath, false, null, moveOptions, null, progressHandler, userProgressData, out var destinationPathLp, PathFormat.RelativePath);
@@ -228,7 +228,7 @@ namespace Alphaleonis.Win32.Filesystem
          // DelayUntilReboot を拒否する。
          if ((moveOptions & MoveOptions.DelayUntilReboot) != 0)
          {
-            throw new ArgumentException("The DelayUntilReboot flag is invalid for this method.", "moveOptions");
+            throw new ArgumentException("The DelayUntilReboot flag is invalid for this method.", nameof(moveOptions));
          }
 
          var cmr = CopyToMoveToCore(destinationPath, false, null, moveOptions, null, progressHandler, userProgressData, out var destinationPathLp, pathFormat);

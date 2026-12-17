@@ -49,6 +49,13 @@ namespace AlphaFS.UnitTest
             var fid = Alphaleonis.Win32.Filesystem.Directory.GetFileIdInfo(folder.FullName);
 
             Console.WriteLine("\n\tToString(): {0}", fid);
+
+
+            var sameFolder = Alphaleonis.Win32.Filesystem.Directory.GetFileIdInfo(folder.FullName.ToUpperInvariant());
+            var otherFolder = Alphaleonis.Win32.Filesystem.Directory.GetFileIdInfo(tempRoot.CreateDirectory().FullName);
+
+            Assert.AreEqual(fid, sameFolder, "The same directory is expected to have the same ID.");
+            Assert.AreNotEqual(fid, otherFolder, "Different directories are expected to have different IDs.");
          }
 
          Console.WriteLine();

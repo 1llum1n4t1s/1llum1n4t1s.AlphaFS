@@ -55,7 +55,7 @@ namespace Alphaleonis.Win32.Network
                MaxUses = s503.shi503_max_uses;
                NetName = s503.shi503_netname;
                Password = s503.shi503_passwd;
-               Path = Utils.IsNullOrWhiteSpace(s503.shi503_path) ? null : s503.shi503_path;
+               Path = string.IsNullOrWhiteSpace(s503.shi503_path) ? null : s503.shi503_path;
                Permissions = s503.shi503_permissions;
                Remark = s503.shi503_remark;
                ServerName = s503.shi503_servername == "*" ? host : s503.shi503_servername;
@@ -70,7 +70,7 @@ namespace Alphaleonis.Win32.Network
                MaxUses = s502.shi502_max_uses;
                NetName = s502.shi502_netname;
                Password = s502.shi502_passwd;
-               Path = Utils.IsNullOrWhiteSpace(s502.shi502_path) ? null : s502.shi502_path;
+               Path = string.IsNullOrWhiteSpace(s502.shi502_path) ? null : s502.shi502_path;
                Permissions = s502.shi502_permissions;
                Remark = s502.shi502_remark;
                ServerName = host;
@@ -85,7 +85,7 @@ namespace Alphaleonis.Win32.Network
                MaxUses = s2.shi2_max_uses;
                NetName = s2.shi2_netname;
                Password = s2.shi2_passwd;
-               Path = Utils.IsNullOrWhiteSpace(s2.shi2_path) ? null : s2.shi2_path;
+               Path = string.IsNullOrWhiteSpace(s2.shi2_path) ? null : s2.shi2_path;
                Permissions = s2.shi2_permissions;
                Remark = s2.shi2_remark;
                ServerName = host;
@@ -206,7 +206,7 @@ namespace Alphaleonis.Win32.Network
       {
          get
          {
-            if (_shareResourceType == ShareResourceTypes.None && !Utils.IsNullOrWhiteSpace(NetName))
+            if (_shareResourceType == ShareResourceTypes.None && !string.IsNullOrWhiteSpace(NetName))
             {
                _shareResourceType = Host.GetShareInfoCore(ShareInfoLevel.Info1005, ServerName, NetName, true).ResourceType;
             }

@@ -21,7 +21,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Security;
 using System.Security.AccessControl;
@@ -41,7 +40,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="SecurityException"/>
       /// <exception cref="DirectoryNotFoundException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="transaction">トランザクション。</param>
       /// <param name="path">書き込むファイル。</param>
       /// <param name="contents">ファイルに書き込む行。</param>
@@ -49,19 +47,12 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="isAppend"><c>true</c> for file Append, <c>false</c> for file Write.</param>
       /// <param name="addNewLine"><c>true</c> to add a line terminator, <c>false</c> to ommit the line terminator.</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
-      [SuppressMessage("Microsoft.Usage", "CA2202:Do not dispose objects multiple times", Justification = "Disposing is controlled.")]
       [SecurityCritical]
       internal static void WriteAppendAllLinesCore(KernelTransaction transaction, string path, IEnumerable<string> contents, Encoding encoding, bool isAppend, bool addNewLine, PathFormat pathFormat)
       {
-         if (null == contents)
-         {
-            throw new ArgumentNullException("contents");
-         }
+         ArgumentNullException.ThrowIfNull(contents);
 
-         if (null == encoding)
-         {
-            throw new ArgumentNullException("encoding");
-         }
+         ArgumentNullException.ThrowIfNull(encoding);
 
 
          using var stream = OpenCore(transaction, path, isAppend ? FileMode.OpenOrCreate : FileMode.Create, FileSystemRights.AppendData, FileShare.ReadWrite, ExtendedFileAttributes.Normal, null, null, pathFormat);

@@ -61,6 +61,15 @@ namespace Alphaleonis.Win32.Filesystem
 
          var attributes = Enum.GetValues<FileAttributes>();
          var props = Enum.GetNames<FileAttributes>().OrderBy(attrs => attrs).ToDictionary<string, string, long>(name => name, name => 0);
+
+         // 加算先のキーは列挙の前に 1 度だけ作る。attributes と同じ添字で対応する。
+         var attributeKeys = new string[attributes.Length];
+
+         for (var i = 0; i < attributes.Length; i++)
+         {
+            attributeKeys[i] = ((attributes[i] & FileAttributes.Directory) != 0 ? FileAttributes.Directory : attributes[i]).ToString();
+         }
+
          var pathLp = Path.GetExtendedLengthPathCore(transaction, path, pathFormat, GetFullPathOptions.RemoveTrailingDirectorySeparator | GetFullPathOptions.FullCheck);
 
 
@@ -79,11 +88,13 @@ namespace Alphaleonis.Win32.Filesystem
                fileCount++;
             }
 
-            var fsei1 = fsei;
-
-            foreach (var attributeMarker in attributes.Cast<FileAttributes>().Where(attributeMarker => (fsei1.Attributes & attributeMarker) != 0))
-
-               props[((attributeMarker & FileAttributes.Directory) != 0 ? FileAttributes.Directory : attributeMarker).ToString()]++;
+            for (var i = 0; i < attributes.Length; i++)
+            {
+               if ((fsei.Attributes & attributes[i]) != 0)
+               {
+                  props[attributeKeys[i]]++;
+               }
+            }
          }
 
          // Adjust regular files count.

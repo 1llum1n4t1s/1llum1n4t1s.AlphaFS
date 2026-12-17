@@ -44,21 +44,21 @@ namespace Alphaleonis.Win32.Filesystem
       /// <summary>DiskSpaceInfo インスタンスを初期化します。</summary>
       /// <param name="drivePath">有効なドライブパスまたはドライブ文字。大文字または小文字の 'a' ～ 'z'、または \\server\share 形式のネットワーク共有を指定できます。</param>
       /// <Remark>これは遅延読み込みオブジェクトです。プロパティにアクセスする前に <see cref="Refresh()"/> を呼び出して全プロパティを設定してください。</Remark>
-      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "Utils.IsNullOrWhiteSpace validates arguments.")]
+      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "string.IsNullOrWhiteSpace validates arguments.")]
       [SecurityCritical]
       public DiskSpaceInfo(string drivePath)
       {
-         if (Utils.IsNullOrWhiteSpace(drivePath))
+         if (string.IsNullOrWhiteSpace(drivePath))
          {
-            throw new ArgumentNullException("drivePath");
+            throw new ArgumentNullException(nameof(drivePath));
          }
 
 
          drivePath = drivePath.Length == 1 ? drivePath + Path.VolumeSeparatorChar : Path.GetPathRoot(drivePath, false);
 
-         if (Utils.IsNullOrWhiteSpace(drivePath))
+         if (string.IsNullOrWhiteSpace(drivePath))
          {
-            throw new ArgumentException(Resources.InvalidDriveLetterArgument, "drivePath");
+            throw new ArgumentException(Resources.InvalidDriveLetterArgument, nameof(drivePath));
          }
 
 

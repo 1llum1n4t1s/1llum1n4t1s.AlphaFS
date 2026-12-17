@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Security;
 
 namespace Alphaleonis.Win32.Filesystem
@@ -36,7 +35,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="fileName">新しいファイルの名前。このパラメータではディレクトリの名前を指定できません。</param>
       /// <param name="existingFileName">既存のファイルの名前。このパラメータではディレクトリの名前を指定できません。</param>      
       [Obsolete("Use CreateHardLink method.")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Hardlink")]
       [SecurityCritical]
       public static void CreateHardlink(string fileName, string existingFileName)
       {
@@ -52,7 +50,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <param name="existingFileName">既存のファイルの名前。このパラメータではディレクトリの名前を指定できません。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>      
       [Obsolete("Use CreateHardLink method.")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Hardlink")]
       [SecurityCritical]
       public static void CreateHardlink(string fileName, string existingFileName, PathFormat pathFormat)
       {

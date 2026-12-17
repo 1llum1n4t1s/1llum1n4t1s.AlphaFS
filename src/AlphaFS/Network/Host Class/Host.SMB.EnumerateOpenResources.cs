@@ -82,8 +82,8 @@ namespace Alphaleonis.Win32.Network
       [SecurityCritical]
       internal static IEnumerable<OpenResourceInfo> EnumerateOpenResourcesCore(string host, string basePath, string typeName, bool continueOnException)
       {
-         basePath = Utils.IsNullOrWhiteSpace(basePath) ? null : Path.GetRegularPathCore(basePath, GetFullPathOptions.CheckInvalidPathChars, false);
-         typeName = Utils.IsNullOrWhiteSpace(typeName) ? null : typeName;
+         basePath = string.IsNullOrWhiteSpace(basePath) ? null : Path.GetRegularPathCore(basePath, GetFullPathOptions.CheckInvalidPathChars, false);
+         typeName = string.IsNullOrWhiteSpace(typeName) ? null : typeName;
 
 
          var fd = new FunctionData {ExtraData1 = basePath, ExtraData2 = typeName};
@@ -96,7 +96,7 @@ namespace Alphaleonis.Win32.Network
                // However, the resulting Host property will be empty.
                // So, explicitly state Environment.MachineName to prevent this.
                // Furthermore, the UNC prefix: \\ is not required and always removed.
-               var stripUnc = Utils.IsNullOrWhiteSpace(host) ? Environment.MachineName : Path.GetRegularPathCore(host, GetFullPathOptions.CheckInvalidPathChars, false).Replace(Path.UncPrefix, string.Empty);
+               var stripUnc = string.IsNullOrWhiteSpace(host) ? Environment.MachineName : GetHostNameWithoutUncPrefix(host);
 
                return NativeMethods.NetFileEnum(stripUnc, fd.ExtraData1, fd.ExtraData2, 3, out buffer, NativeMethods.MaxPreferredLength, out entriesRead, out totalEntries, ref resumeHandle);
 

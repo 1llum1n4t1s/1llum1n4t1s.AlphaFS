@@ -43,10 +43,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       internal static void DeleteFileCore(KernelTransaction transaction, string path, bool ignoreReadOnly, FileAttributes attributes, PathFormat pathFormat)
       {
-         if (null == path)
-         {
-            throw new ArgumentNullException("path");
-         }
+         ArgumentNullException.ThrowIfNull(path);
 
          if (pathFormat == PathFormat.RelativePath)
          {
@@ -65,9 +62,12 @@ namespace Alphaleonis.Win32.Filesystem
          }
 
 
+         // 属性を外しての再試行は1回だけ。外しても拒否される原因は属性ではない (ACL など)。
+         var retried = false;
+
          startDeleteFile:
 
-         if (!(null == transaction || !NativeMethods.IsAtLeastWindowsVista
+         if (!(null == transaction
 
             // DeleteFile() / DeleteFileTransacted()
             // 2013-01-13: MSDNはLongPathの使用を確認しています。
@@ -121,13 +121,14 @@ namespace Alphaleonis.Win32.Filesystem
                   }
 
 
-                  if (IsReadOnlyOrHidden(attributes))
+                  if (IsReadOnlyOrHidden(attributes) && !retried)
                   {
                      if (ignoreReadOnly)
                      {
                         // Reset attributes to Normal.
                         SetAttributesCore(transaction, false, pathLp, FileAttributes.Normal, PathFormat.LongFullPath);
 
+                        retried = true;
                         goto startDeleteFile;
                      }
 

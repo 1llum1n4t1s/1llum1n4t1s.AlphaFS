@@ -57,7 +57,7 @@ namespace Alphaleonis.Win32.Filesystem
          }
 
 
-         var success = null == transaction || !NativeMethods.IsAtLeastWindowsVista
+         var success = null == transaction
 
             // SetFileAttributes()
             // 2013-01-13: MSDNはLongPathの使用を確認しています。
@@ -76,7 +76,7 @@ namespace Alphaleonis.Win32.Filesystem
             if (lastError == Win32Errors.ERROR_INVALID_PARAMETER)
 
             {
-               throw new ArgumentException(Resources.Invalid_File_Attribute, "fileAttributes");
+               throw new ArgumentException(Resources.Invalid_File_Attribute, nameof(fileAttributes));
             }
 
 

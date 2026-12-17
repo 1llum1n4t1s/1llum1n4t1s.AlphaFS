@@ -32,5 +32,8 @@ using System.Runtime.InteropServices;
 
 [assembly: System.CLSCompliant(true)]
 
+// このアセンブリの P/Invoke 先はすべて System32 の DLL なので、アプリケーションフォルダーなどからの読み込みを防ぎます。
+[assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+
 // This will enable internal class members to be visible from the UnitTest namespace.
 [assembly: InternalsVisibleTo("AlphaFS.UnitTest")]

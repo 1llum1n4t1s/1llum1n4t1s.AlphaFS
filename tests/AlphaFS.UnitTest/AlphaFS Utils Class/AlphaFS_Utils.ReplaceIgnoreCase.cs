@@ -73,6 +73,20 @@ namespace AlphaFS.UnitTest
          Console.WriteLine(replaceResult);
 
          Assert.StartsWith(device, replaceResult);
+
+
+         // The casing of the input and of the value to replace differ; the rest of the path keeps its casing.
+         var roots = new[] {globalRootLowerCase, globalRootUpperCase, @"\\?\gLoBaLrOoT\"};
+         foreach (var inputRoot in roots)
+         {
+            foreach (var oldValue in roots)
+            {
+               var message = $"Input root: {inputRoot} - Old value: {oldValue}";
+
+               Assert.AreEqual(thePath, (inputRoot + thePath).ReplaceIgnoreCase(oldValue, string.Empty), message);
+               Assert.AreEqual("X" + thePath, (inputRoot + thePath).ReplaceIgnoreCase(oldValue, "X"), message);
+            }
+         }
       }
    }
 }

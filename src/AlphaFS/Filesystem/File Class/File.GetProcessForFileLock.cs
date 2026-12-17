@@ -36,7 +36,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="ArgumentOutOfRangeException"/>
       /// <exception cref="InvalidOperationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="filePath">ファイルへのパス。</param>
       public static Collection<Process> GetProcessForFileLock(string filePath)
       {
@@ -53,7 +52,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="ArgumentOutOfRangeException"/>
       /// <exception cref="InvalidOperationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="filePath">ファイルへのパス。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
       public static Collection<Process> GetProcessForFileLock(string filePath, PathFormat pathFormat)
@@ -71,7 +69,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="ArgumentOutOfRangeException"/>
       /// <exception cref="InvalidOperationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="filePaths">1つ以上のファイルパスのリスト。</param>
       public static Collection<Process> GetProcessForFileLock(Collection<string> filePaths)
       {
@@ -88,7 +85,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="ArgumentOutOfRangeException"/>
       /// <exception cref="InvalidOperationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="filePaths">1つ以上のファイルパスのリスト。</param>
       /// <param name="pathFormat">パスパラメータの形式を示します。</param>
       public static Collection<Process> GetProcessForFileLock(Collection<string> filePaths, PathFormat pathFormat)

@@ -82,6 +82,8 @@ namespace AlphaFS.UnitTest
 
                count++;
             }
+
+            Assert.AreEqual(3, count, "The number of created directories does not match.");
          }
 
          Console.WriteLine();

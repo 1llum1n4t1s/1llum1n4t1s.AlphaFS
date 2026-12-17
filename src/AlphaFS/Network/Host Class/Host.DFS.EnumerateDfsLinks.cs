@@ -21,8 +21,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using System.Net.NetworkInformation;
 using System.Security;
 
@@ -34,22 +32,13 @@ namespace Alphaleonis.Win32.Network
       /// <returns><see cref="IEnumerable{DfsInfo}"/> of DFS namespaces.</returns>
       /// <exception cref="ArgumentNullException"/>
       /// <exception cref="NetworkInformationException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       /// <param name="dfsName">DFS ルートまたはリンクの汎用名前付け規則 (UNC) パス。</param>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "dfs")]
       [SecurityCritical]
       public static IEnumerable<DfsInfo> EnumerateDfsLinks(string dfsName)
       {
-         if (!Filesystem.NativeMethods.IsAtLeastWindowsVista)
+         if (string.IsNullOrWhiteSpace(dfsName))
          {
-            throw new PlatformNotSupportedException(new Win32Exception((int) Win32Errors.ERROR_OLD_WIN_VERSION).Message);
-         }
-
-
-         if (Utils.IsNullOrWhiteSpace(dfsName))
-         {
-            throw new ArgumentNullException("dfsName");
+            throw new ArgumentNullException(nameof(dfsName));
          }
 
 

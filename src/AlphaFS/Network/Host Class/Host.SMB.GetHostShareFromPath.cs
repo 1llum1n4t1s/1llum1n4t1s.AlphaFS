@@ -34,11 +34,11 @@ namespace Alphaleonis.Win32.Network
       ///   its is returned as string[0] = "SERVER001" and string[1] = "\C$\WINDOWS\System32".
       /// <para>If the conversion from local path to UNC path fails, <c>null</c> is returned.</para>
       /// </returns>
-      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "Utils.IsNullOrWhiteSpace validates arguments.")]
+      [SuppressMessage("Microsoft.Design", "CA1062:Validate arguments of public methods", MessageId = "0", Justification = "string.IsNullOrWhiteSpace validates arguments.")]
       [SecurityCritical]
       public static string[] GetHostShareFromPath(string uncPath)
       {
-         if (Utils.IsNullOrWhiteSpace(uncPath))
+         if (string.IsNullOrWhiteSpace(uncPath))
          {
             return null;
          }

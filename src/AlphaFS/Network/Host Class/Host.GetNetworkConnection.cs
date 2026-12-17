@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Security;
 
@@ -31,7 +30,6 @@ namespace Alphaleonis.Win32.Network
       /// <summary>[AlphaFS] 指定されたネットワーク接続 ID に基づいてネットワークを取得します.</summary>
       /// <param name="networkConnectionID">A <see cref="Guid"/> that specifies the network connection ID.</param>
       /// <returns>A <see cref="NetworkConnectionInfo"/> instance that represents the network connection ID. The caller must dispose this object when done.</returns>
-      [SuppressMessage("Microsoft.Naming", "CA1709:IdentifiersShouldBeCasedCorrectly", MessageId = "ID")]
       [SecurityCritical]
       public static NetworkConnectionInfo GetNetworkConnection(Guid networkConnectionID)
       {

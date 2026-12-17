@@ -42,7 +42,6 @@ namespace Alphaleonis.Win32.Filesystem
       /// <exception cref="IOException"/>
       /// <exception cref="NotSupportedException"/>
       /// <exception cref="UnauthorizedAccessException"/>
-      /// <exception cref="PlatformNotSupportedException">The operating system is older than Windows Vista.</exception>
       [SecurityCritical]
       internal static CopyMoveResult CopyMoveCore(CopyMoveArguments cma)
       {
@@ -115,14 +114,12 @@ namespace Alphaleonis.Win32.Filesystem
 
                else if (File.HasCopySymbolicLink(cma.CopyOptions) && null != sourceEntryInfo && sourceEntryInfo.IsSymbolicLink)
                {
-                  var lvi = File.GetLinkTargetInfoCore(cma.Transaction, cma.SourcePathLp, true, PathFormat.LongFullPath);
+                  // 読み取れない場合は例外にする。飛ばすと、何もコピーせず成功扱いになる。
+                  var lvi = File.GetLinkTargetInfoCore(cma.Transaction, cma.SourcePathLp, false, PathFormat.LongFullPath);
 
-                  if (null != lvi)
-                  {
-                     File.CreateSymbolicLinkCore(cma.Transaction, cma.DestinationPathLp, lvi.SubstituteName, SymbolicLinkTarget.Directory, PathFormat.LongFullPath);
+                  File.CreateSymbolicLinkCore(cma.Transaction, cma.DestinationPathLp, lvi.SubstituteName, SymbolicLinkTarget.Directory, PathFormat.LongFullPath);
 
-                     copyMoveResult.TotalFolders = 1;
-                  }
+                  copyMoveResult.TotalFolders = 1;
                }
 
                else

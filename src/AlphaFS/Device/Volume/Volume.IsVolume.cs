@@ -33,7 +33,7 @@ namespace Alphaleonis.Win32.Filesystem
       [SecurityCritical]
       public static bool IsVolume(string volumeMountPoint)
       {
-         return !Utils.IsNullOrWhiteSpace(GetVolumeGuid(volumeMountPoint));
+         return !string.IsNullOrWhiteSpace(GetVolumeGuid(volumeMountPoint));
       }
    }
 }

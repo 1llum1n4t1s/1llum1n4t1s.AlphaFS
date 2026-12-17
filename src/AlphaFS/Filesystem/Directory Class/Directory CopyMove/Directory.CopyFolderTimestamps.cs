@@ -19,6 +19,8 @@
  *  THE SOFTWARE. 
  */
 
+using System;
+
 namespace Alphaleonis.Win32.Filesystem
 {
    public static partial class Directory
@@ -31,7 +33,7 @@ namespace Alphaleonis.Win32.Filesystem
          foreach (var fseiSource in EnumerateFileSystemEntryInfosCore<FileSystemEntryInfo>(true, cma.Transaction, cma.SourcePathLp, Path.WildcardStarMatchAll, null,
                      DirectoryEnumerationOptions.Recursive | DirectoryEnumerationOptions.SkipReparsePoints, cma.DirectoryEnumerationFilters, PathFormat.LongFullPath))
          {
-            var destinationPath = cma.DestinationPathLp + fseiSource.LongFullPath.Substring(cma.SourcePathLp.Length);
+            var destinationPath = string.Concat(cma.DestinationPathLp, fseiSource.LongFullPath.AsSpan(cma.SourcePathLp.Length));
 
             File.CopyTimestampsCore(cma.Transaction, true, fseiSource.LongFullPath, destinationPath, false, PathFormat.LongFullPath);
          }

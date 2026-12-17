@@ -46,14 +46,11 @@ namespace Alphaleonis.Win32.Filesystem
          }
 
 
-         if (null == sourcePath)
-         {
-            throw new ArgumentNullException("sourcePath");
-         }
+         ArgumentNullException.ThrowIfNull(sourcePath);
 
-         if (sourcePath.Trim().Length == 0)
+         if (string.IsNullOrWhiteSpace(sourcePath))
          {
-            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, "sourcePath");
+            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, nameof(sourcePath));
          }
 
 
@@ -68,12 +65,12 @@ namespace Alphaleonis.Win32.Filesystem
          // File Move action: destinationPath is allowed to be null when MoveOptions.DelayUntilReboot is specified.
          if (!cma.DelayUntilReboot && null == destinationPath)
          {
-            throw new ArgumentNullException("destinationPath");
+            throw new ArgumentNullException(nameof(destinationPath));
          }
 
-         if (null != destinationPath && destinationPath.Trim().Length == 0)
+         if (null != destinationPath && string.IsNullOrWhiteSpace(destinationPath))
          {
-            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, "destinationPath");
+            throw new ArgumentException(Resources.Path_Is_Zero_Length_Or_Only_White_Space, nameof(destinationPath));
          }
 
 

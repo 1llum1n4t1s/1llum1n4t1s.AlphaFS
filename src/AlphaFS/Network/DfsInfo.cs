@@ -22,7 +22,6 @@
 using Alphaleonis.Win32.Filesystem;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 
 namespace Alphaleonis.Win32.Network
@@ -31,7 +30,6 @@ namespace Alphaleonis.Win32.Network
    /// <para>この構造体には、ルートまたはリンクの名前、状態、GUID、タイムアウト、ターゲット数、および各ターゲットに関する情報が含まれます。</para>
    /// </summary>
    [Serializable]
-   [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
    public sealed class DfsInfo
    {
       #region コンストラクター
@@ -121,7 +119,6 @@ namespace Alphaleonis.Win32.Network
       public long Timeout { get; internal set; }
 
       /// <summary>DFS 名前空間、ルート、またはリンクの特定のプロパティを記述するフラグのセットを指定します。</summary>
-      [SuppressMessage("Microsoft.Naming", "CA1726:UsePreferredTerms", MessageId = "Flags")]
       public DfsPropertyFlags PropertyFlags { get; internal set; }
       
       /// <summary>ドメインベースの DFS 名前空間の場合、対応する Active Directory データ BLOB のサイズ（バイト単位）を指定します。

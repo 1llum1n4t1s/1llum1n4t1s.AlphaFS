@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 
 namespace Alphaleonis.Win32.Network
@@ -30,7 +29,6 @@ namespace Alphaleonis.Win32.Network
       /// <summary>Contains the name, status, GUID, time-out, property flags, metadata size, DFS target information, link reparse point security descriptor, and a list of DFS targets for a root or link.</summary>
       /// <remarks>サポートされる最小クライアント: Windows Vista with SP1</remarks>
       /// <remarks>サポートされる最小サーバー: Windows Server 2008</remarks>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
       internal struct DFS_INFO_9
       {

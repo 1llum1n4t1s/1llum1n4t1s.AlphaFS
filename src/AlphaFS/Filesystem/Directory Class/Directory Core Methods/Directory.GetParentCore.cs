@@ -39,7 +39,7 @@ namespace Alphaleonis.Win32.Filesystem
 
          var dirName = Path.GetDirectoryName(pathLp, false);
 
-         return !Utils.IsNullOrWhiteSpace(dirName) ? new DirectoryInfo(transaction, dirName, PathFormat.RelativePath) : null;
+         return !string.IsNullOrWhiteSpace(dirName) ? new DirectoryInfo(transaction, dirName, PathFormat.RelativePath) : null;
       }
    }
 }

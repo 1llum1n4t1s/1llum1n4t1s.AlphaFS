@@ -49,9 +49,9 @@ namespace AlphaFS.UnitTest
 
             UnitTestConstants.Dump(fsei);
 
-            Assert.IsTrue(fsei.GetType().IsEquivalentTo(typeof(Alphaleonis.Win32.Filesystem.FileSystemEntryInfo)));
+            Assert.AreEqual(file.Length, fsei.FileSize, "The file sizes do not match, but are expected to.");
 
-            Assert.AreNotEqual(System.IO.FileAttributes.Directory, fsei.Attributes, "The directory attribute is found, but is not expected.");
+            Assert.AreEqual((System.IO.FileAttributes)0, fsei.Attributes & System.IO.FileAttributes.Directory, "The directory attribute is found, but is not expected.");
 
             Assert.AreEqual(file.FullName, fsei.FullPath, "The paths are not equal, but are expected to be.");
          }

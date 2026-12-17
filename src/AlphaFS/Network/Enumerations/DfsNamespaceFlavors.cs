@@ -20,7 +20,6 @@
  */
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Alphaleonis.Win32.Network
 {
@@ -29,7 +28,6 @@ namespace Alphaleonis.Win32.Network
       /// <summary>DFS 名前空間の名前と種類（ドメインベースまたはスタンドアロン）を含みます.</summary>
       /// <remarks>サポートされる最小クライアント: Windows XP with SP1 [desktop apps only]</remarks>
       /// <remarks>サポートされる最小サーバー: Windows Server 2003 [desktop apps only]</remarks>
-      [SuppressMessage("Microsoft.Naming", "CA1704:IdentifiersShouldBeSpelledCorrectly", MessageId = "Dfs")]
       [Flags]
       internal enum DfsNamespaceFlavors
       {

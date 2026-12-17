@@ -112,13 +112,13 @@ namespace Alphaleonis.Win32.Network
          uint lastError;
 
          // 常にバックスラッシュを削除します。
-         if (!Utils.IsNullOrWhiteSpace(arguments.LocalName))
+         if (!string.IsNullOrWhiteSpace(arguments.LocalName))
          {
             arguments.LocalName = Path.RemoveTrailingDirectorySeparator(arguments.LocalName).ToUpperInvariant();
          }
 
 
-         if (!Utils.IsNullOrWhiteSpace(arguments.RemoteName))
+         if (!string.IsNullOrWhiteSpace(arguments.RemoteName))
          {
             if (!arguments.RemoteName.StartsWith(Path.UncPrefix, StringComparison.Ordinal))
             {
@@ -127,7 +127,7 @@ namespace Alphaleonis.Win32.Network
 
 
             // 常にバックスラッシュを削除します。
-            if (!Utils.IsNullOrWhiteSpace(arguments.RemoteName))
+            if (!string.IsNullOrWhiteSpace(arguments.RemoteName))
             {
                arguments.RemoteName = Path.RemoveTrailingDirectorySeparator(arguments.RemoteName);
             }
@@ -141,7 +141,7 @@ namespace Alphaleonis.Win32.Network
             var force = arguments.Prompt; // Use value of prompt variable for force value.
             var target = arguments.IsDeviceMap ? arguments.LocalName : arguments.RemoteName;
 
-            if (Utils.IsNullOrWhiteSpace(target))
+            if (string.IsNullOrWhiteSpace(target))
             {
                throw new ArgumentNullException(arguments.IsDeviceMap ? "localName" : "remoteName");
             }
@@ -162,7 +162,7 @@ namespace Alphaleonis.Win32.Network
 
          // arguments.LocalName は null または空が許可されています。
 
-         if (Utils.IsNullOrWhiteSpace(arguments.RemoteName) && !arguments.IsDeviceMap)
+         if (string.IsNullOrWhiteSpace(arguments.RemoteName) && !arguments.IsDeviceMap)
          {
             throw new ArgumentNullException("arguments.RemoteName");
          }
@@ -171,7 +171,7 @@ namespace Alphaleonis.Win32.Network
          // 提供された場合、NetworkCredential インスタンスのデータを使用します。
          if (arguments.Credential != null)
          {
-            arguments.UserName = Utils.IsNullOrWhiteSpace(arguments.Credential.Domain)
+            arguments.UserName = string.IsNullOrWhiteSpace(arguments.Credential.Domain)
                ? arguments.Credential.UserName
                : string.Format(CultureInfo.InvariantCulture, @"{0}\{1}", arguments.Credential.Domain, arguments.Credential.UserName);
 
@@ -328,9 +328,9 @@ namespace Alphaleonis.Win32.Network
       [SecurityCritical]
       internal static NativeMethods.REMOTE_NAME_INFO GetRemoteNameInfoCore(string path, bool continueOnException)
       {
-         if (Utils.IsNullOrWhiteSpace(path))
+         if (string.IsNullOrWhiteSpace(path))
          {
-            throw new ArgumentNullException("path");
+            throw new ArgumentNullException(nameof(path));
          }
 
 

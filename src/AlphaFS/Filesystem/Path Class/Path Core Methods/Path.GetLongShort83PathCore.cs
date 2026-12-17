@@ -55,7 +55,7 @@ namespace Alphaleonis.Win32.Filesystem
                // GetShortPathName() / GetLongPathName()
                // 2014-01-29: MSDN confirms LongPath usage.
 
-               ? NativeMethods.GetShortPathName(pathLp, buffer, (uint) buffer.Capacity) : transaction == null || !NativeMethods.IsAtLeastWindowsVista
+               ? NativeMethods.GetShortPathName(pathLp, buffer, (uint) buffer.Capacity) : transaction == null
 
                   ? NativeMethods.GetLongPathName(pathLp, buffer, (uint) buffer.Capacity)
 
