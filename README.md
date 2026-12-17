@@ -165,3 +165,18 @@ Directory.SetAccessControl(path, security, AccessControlSections.Access | Access
 
 なお `BackupFileStream.SetAccessControl` は `GetAccessControl` が全セクションを読むバックアップ用途のため、
 `All` のまま変更していません。
+
+### 8. Windows Vista / 7 / 8 向けの分岐を撤去
+
+.NET 11 の対応 OS では常に同じ側になる OS バージョン判定を撤去し、Windows 8 以降の経路だけを残しました。
+差が出るのは、Windows の互換モードで実行して OS が古く報告される場合だけです。
+
+| 対象 | Before | After |
+|---|---|---|
+| `KernelTransaction` の作成・`Commit` / `Rollback`、シンボリックリンクの作成、`File.EnumerateHardLinks`、`File.GetChangeTime`、`File.GetProcessForFileLock`、`Directory.EnumerateFileIdBothDirectoryInfo`、DFS の照会 | Vista より前と報告されると `PlatformNotSupportedException` | OS バージョンでは例外を投げず、Win32 API を呼ぶ |
+| `KernelTransaction` を渡すファイルシステム操作 | Vista より前と報告されると、トランザクションを黙って無視して非トランザクションの API を呼ぶ | 常に TxF の API にトランザクションを渡す |
+| 列挙結果を `FileSystemInfo` で受け取る場合と `BasicSearch` 指定時の短い名前（8.3 形式の `AlternateFileName`） | 7 より前と報告されると取得する | 対応 OS の通常の動作と同じく取得しない |
+| `GetFileIdInfo`（パスを指定するもの） | 8 より前と報告されると 64 ビットのファイル ID | 常に `FILE_ID_INFO`（128 ビット） |
+| `Path.GetFinalPathNameByHandle` | Vista より前と報告されると独自の代替処理 | 常に Win32 の `GetFinalPathNameByHandle` |
+
+公開型の `OperatingSystem` と `EnumOsName` は残しています。

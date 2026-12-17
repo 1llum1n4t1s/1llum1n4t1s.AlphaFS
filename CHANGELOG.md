@@ -1,6 +1,31 @@
 Changelog
 =========
 
+## [3.1.0] - 2026-12-18
+
+Windows Vista / 7 / 8 向けの分岐を撤去し、削除・追記・列挙・ディレクトリ作成・リンクコピーの不具合を修正しました。
+
+### 💥 破壊的変更
+
+- Windows Vista / 7 / 8 向けの分岐を撤去。互換モードで実行して OS が古く報告される場合も Windows 8 以降の経路を使い、渡したトランザクションは TxF の API に渡るようになります（従来は Vista より前と報告されると、黙って非トランザクションの API を呼んでいました）
+  - 互換モードを使わない場合の動作は変わりません。利用者から見える差は README の「Breaking Changes from Upstream」の 8 を参照してください
+
+### 🔧 変更
+
+- `System.Security.Permissions` を 11.0.1 へ更新
+- ネイティブ DLL の検索先を System32 に限定（`DefaultDllImportSearchPaths`）。アセンブリと同じフォルダーに置いた同名の DLL は読み込まれません
+- `Device.EnumerateDevices` のリフレクション利用をやめ、`[RequiresUnreferencedCode]` を削除
+
+### 🐛 不具合修正
+
+- `ignoreReadOnly` を指定した読み取り専用（または隠し属性）のファイル・ディレクトリの削除で、属性を解除してもアクセス拒否になる場合に再試行を繰り返して終わらない問題を修正し、例外を送出
+- `encoding` または `pathFormat` を取る `File.AppendAllLines` のオーバーロードと、`File.AppendAllLinesTransacted` の各オーバーロードが行の後に改行を書かず、行が連結される問題を修正
+- 相対パス（`.`、`..`、`a\..\sub` など、またはカレントディレクトリに入力と同じ名前が含まれる場合）を指定した列挙と `GetFileSystemEntryInfo` で結果の `FullPath` が誤る問題を修正し、`System.IO` と同じく指定した入力にそれより下の相対パスを続けた値を返すように修正
+  - カレントディレクトリに入力と同じ名前が含まれる場合などに絶対パスを返していた結果も、他の相対パス指定と同じく入力からの相対になります
+- 列挙の途中で、呼び出し元スレッドのエラーモードが変わったままになる問題を修正
+- `PathFormat.LongFullPath` を指定した `Directory.CreateDirectory` に null / 空文字を渡すと `NullReferenceException` / `IndexOutOfRangeException` になる問題を修正し、`ArgumentNullException` / `ArgumentException` を送出
+- `CopyOptions.CopySymbolicLink` を指定したコピーで、コピー元のディレクトリのシンボリックリンクを開けないと `ObjectDisposedException` になる問題を修正し、開けなかった原因の例外（アクセス拒否など）を送出
+
 ## [3.0.4] - 2026-11-18
 
 配信の起動方式を変更しました。ライブラリの動作に変更はありません。
