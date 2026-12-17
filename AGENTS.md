@@ -25,6 +25,8 @@ dotnet test tests/AlphaFS.UnitTest/AlphaFS.UnitTest.csproj --filter "FullyQualif
 dotnet pack src/AlphaFS/AlphaFS.csproj -c Release -o artifacts
 ```
 
+`icon/app.ico` を作り直すときは `pwsh -NoProfile -File icon/generate_icon.ps1` を実行する（手元のビルドは `app_icon.png` かスクリプトが `app.ico` より新しいと自動で実行し、GitHub Actions では実行しない）。
+
 テストは MSTest 4.x を Microsoft.Testing.Platform (MTP) で動かす。`--logger` など VSTest 専用の引数を渡すと、MTP はテストを1件も実行せずに終了するため使わない。
 
 昇格、NTFS の機能、ネットワーク構成を必要とするテストが多く、環境によっては skip や失敗になる。失敗を環境依存と扱うのは、基点のコミット（`main` など）を別の worktree に取り出し、同じ失敗を再現できた場合だけとする。再現できなければリグレッションとして扱う。

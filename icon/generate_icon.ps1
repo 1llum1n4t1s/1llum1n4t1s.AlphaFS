@@ -141,7 +141,8 @@ if (Test-Path $appIconPath) {
     $success = Create-IconFromPng -PngPath $appIconPath -OutputIcoPath $appIcoPath
     if (-not $success) { $allSuccess = $false }
 } else {
-    Write-Host ('WARNING: app_icon.png not found: ' + $appIconPath) -ForegroundColor Yellow
+    Write-Host ('ERROR: app_icon.png not found: ' + $appIconPath) -ForegroundColor Red
+    $allSuccess = $false
 }
 
 if ($allSuccess) {
@@ -149,5 +150,6 @@ if ($allSuccess) {
     Write-Host 'Icon generation completed successfully!' -ForegroundColor Green
 } else {
     Write-Host ''
-    Write-Host 'Icon generation completed with some warnings.' -ForegroundColor Yellow
+    Write-Host 'Icon generation failed.' -ForegroundColor Red
+    exit 1
 }
