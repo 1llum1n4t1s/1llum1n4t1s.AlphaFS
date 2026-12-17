@@ -23,6 +23,14 @@ The file system support in .NET is pretty good for most uses. However there are 
 * Folder/file enumerator supporting custom filtering and error reporting/recovery (access denied exceptions)
 * ...and much more!
 
+## Installation
+
+Requires Windows and a project targeting `net11.0-windows` or later.
+
+```bash
+dotnet add package 1llum1n4t1s.AlphaFS
+```
+
 ## What does AlphaFS provide?
 
 AlphaFS provides a namespace (`Alphaleonis.Win32.Filesystem`) containing a number of classes. Most notable
@@ -65,7 +73,7 @@ The library is Open Source, licensed under the MIT license.
 
 ## Breaking Changes from Upstream (alphaleonis/AlphaFS)
 
-本フォークでは .NET 10 / NativeAOT 対応のために COM Interop 実装を刷新しました。
+本フォークでは NativeAOT 対応のために COM Interop 実装を刷新しました。
 これに伴い、以下の公開 API に破壊的変更があります。
 
 ### 1. `NetworkConnectionInfo.NetworkInfo` プロパティ → `GetNetworkInfo()` メソッド

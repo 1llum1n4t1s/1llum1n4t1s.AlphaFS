@@ -1,88 +1,51 @@
-# 1llum1n4t1s.AlphaFS Design
+# 1llum1n4t1s.AlphaFS 設計
 
-## Purpose and scope
+## 目的と範囲
 
-1llum1n4t1s.AlphaFS is a Windows-only .NET library that exposes Win32 filesystem, volume, security, transaction, SMB, and DFS capabilities through APIs shaped like `System.IO`. It preserves AlphaFS features such as extended-length paths, alternate data streams, links, native backup streams, and TxF while maintaining the archived upstream code for .NET 11 and NativeAOT consumers.
+Win32 のファイルシステム、ボリューム、セキュリティ、トランザクション、SMB、DFS の機能を、`System.IO` に似た API で提供する Windows 専用の .NET ライブラリ。アーカイブ済みの上流コードを、拡張長パス、代替データストリーム、リンク、ネイティブバックアップ、TxF などの機能を保ったまま、.NET 11 と NativeAOT の利用者向けに保守する。
 
-The library targets `net11.0-windows`. Its boundary is the Windows API: platform-independent filesystem abstraction and non-Windows implementations are outside this repository.
+対象は `net11.0-windows`。プラットフォーム非依存の抽象化と、Windows 以外の実装は扱わない。
 
-## Components and responsibilities
+## 構成と責務
 
-| Component | Location | Responsibility and boundary |
+| 要素 | 場所 | 責務と境界 |
 | --- | --- | --- |
-| Filesystem API | `src/AlphaFS/Filesystem/` | Public `File`, `Directory`, `Path`, `FileInfo`, and `DirectoryInfo` surfaces; path handling; enumeration; copy/move; links; streams; transactions; Shell integration. |
-| Device and volume API | `src/AlphaFS/Device/` | Drives, volumes, disk-space data, devices, and volume mount operations. These files intentionally use the `Alphaleonis.Win32.Filesystem` namespace. |
-| Network API | `src/AlphaFS/Network/` | `Host`, SMB/DFS queries, mapped connections, and Network List Manager COM projections. |
-| Security API | `src/AlphaFS/Security/` | Token privileges, access-control support, security-descriptor interop, and CRC utilities. |
-| Native boundary | `src/AlphaFS/**/Native Methods/` | Domain-specific P/Invoke and COM declarations. Higher-level APIs do not duplicate native declarations. |
-| Lifetime and errors | `src/AlphaFS/Safe Handles/`, `src/AlphaFS/NativeError.cs` | Ownership of native handles and mapping Win32 status codes to managed exceptions. |
-| Verification | `tests/AlphaFS.UnitTest/` | MSTest coverage for local, network, elevated, NTFS-specific, and machine-state-dependent behavior. |
+| ファイルシステム API | `src/AlphaFS/Filesystem/` | `File`、`Directory`、`Path`、`FileInfo`、`DirectoryInfo` の公開面。パス処理、列挙、コピー・移動、リンク、ストリーム、トランザクション、Shell 連携 |
+| デバイス・ボリューム API | `src/AlphaFS/Device/` | ドライブ、ボリューム、容量、デバイス、マウント操作。名前空間は意図して `Alphaleonis.Win32.Filesystem` を使う |
+| ネットワーク API | `src/AlphaFS/Network/` | `Host`、SMB/DFS の照会、接続の割り当て、Network List Manager の COM 投影 |
+| セキュリティ API | `src/AlphaFS/Security/` | トークン特権、アクセス制御、セキュリティ記述子の相互運用、CRC |
+| ネイティブ境界 | `src/AlphaFS/**/Native Methods/` | 領域ごとの P/Invoke と COM の宣言。上位の API では宣言を重複させない |
+| 寿命とエラー | `src/AlphaFS/Safe Handles/`、`src/AlphaFS/NativeError.cs` | ネイティブハンドルの所有と、Win32 エラーから例外への変換 |
+| 検証 | `tests/AlphaFS.UnitTest/` | ローカル、ネットワーク、昇格、NTFS 固有、マシン状態に依存する動作の MSTest |
 
-The solution contains one packable library project and one x64 test project. The library itself remains AnyCPU so it can load in both x64 and Arm64 native .NET processes.
+ソリューションは、パッケージ化するライブラリと x64 のテストの2プロジェクトからなる。
 
-## API structure
+## API の構造
 
-- Static facades (`File`, `Directory`, and `Path`) mirror familiar `System.IO` entry points.
-- Info objects (`FileInfo`, `DirectoryInfo`, volume and network information types) retain paths or native metadata for object-oriented use.
-- Large public types are partial classes split by operation family. Shared core methods own normalization, native calls, error handling, and common option processing.
-- Normal and transactional overloads converge on the same core path. Transactional calls carry a `KernelTransaction` and its safe handle to the corresponding TxF native API.
+- 静的ファサード（`File`、`Directory`、`Path`）は `System.IO` の入口に対応する。Info オブジェクトは、パスやネイティブのメタデータを保持する。
+- 大きな公開型は、操作の系統ごとに partial class のファイルへ分ける。正規化、ネイティブ呼び出し、エラー処理、共通オプションは共有のコアメソッドが担う。
+- 通常版とトランザクション版のオーバーロードは同じコア処理に合流する。後者は `KernelTransaction` を対応する TxF の API へ渡す。
 
-The API is System.IO-shaped rather than an exact clone. Intentional differences and fork-specific breaking changes are documented in [README.md](README.md#breaking-changes-from-upstream-alphaleonisalphafs).
+API は `System.IO` の完全な複製ではない。意図した差異は [README.md](README.md#breaking-changes-from-upstream-alphaleonisalphafs) に記載する。
 
-## Operation flows
+## 詳細
 
-### Filesystem operation
+- [ファイルシステム操作](docs/design/filesystem-operations.md): パスの正規化からネイティブ呼び出しまでの流れと、ツリーのコピー・移動の方式。
+- [ネイティブ資源の寿命](docs/design/native-resource-lifetime.md): ハンドル、COM 参照、NetAPI バッファの所有と解放。
+- [配信と依存更新](docs/design/release-and-dependencies.md): NuGet 公開の検証と、Dependabot の自動マージ。
 
-1. A static facade or Info object receives a path and operation options.
-2. Shared core code validates and normalizes the path, including UNC and `\\?\` extended-length forms. Recursive copy/move also rejects a destination at or below its source before traversal begins.
-3. A domain-specific `NativeMethods` declaration invokes the Windows API; transactional overloads also pass the kernel transaction handle.
-4. Tree copy/move preserves requested reparse points as links instead of traversing their targets. Emulated moves retain the source until the destination has completed successfully.
-5. Safe-handle types own returned handles. Managed result types project native structures where an object result is required.
-6. `NativeError` maps failed Win32 results to the library's managed exception contract.
+## 不変条件
 
-### Network and Shell operation
+- 拡張パスは `MaxPathUnicode`（32,700 文字）まで扱う。通常形式と拡張形式を取り違えて渡さない。
+- 不正なパスや拡張パスの正規化は、意図して `System.IO` より厳格に保つ。
+- 再帰的なコピー・移動は、コピー元自身とその配下をコピー先にしない。リンクとしてコピーするリパースポイントの参照先へは入らない。
+- エミュレートした移動は、移動先が完成してから移動元を削除する。置換の巻き戻しで、移動元と有効な移動先の両方を失わせない。
+- ネイティブハンドルは SafeHandle 派生型が所有し、追跡されない生の寿命管理に置き換えない。
+- ネットワークの結果オブジェクトは、解放後の NetAPI バッファを指すポインターを保持しない。
+- `NetworkInfo`、`NetworkConnectionInfo`、`Shell32Info` は COM 資源を保持するため `IDisposable` を保つ。
+- 通常版とトランザクション版の挙動の差は、トランザクションの境界だけとする。
+- `SetAccessControl` の既定は DACL だけを書く。所有者、グループ、SACL は `AccessControlSections` を取るオーバーロードで書く。`BackupFileStream` は全セクションを対象とする。
+- `System.Security.Permissions` への直接参照を保つ。`NativeError` が `ERROR_BAD_RECOVERY_POLICY` で投げる `PolicyException` が、このパッケージへ型フォワードされているため。
+- ライブラリに `PlatformTarget` を固定しない。固定すると Arm64 ネイティブのプロセスが読み込めなくなる。テストホストは x64 なので、他のアーキテクチャの動作はテストだけでは保証されない。
 
-1. `Host` or Shell-facing APIs call Win32 networking functions or COM wrappers.
-2. Native or COM data is projected into `NetworkInfo`, `NetworkConnectionInfo`, `Shell32Info`, or related managed types. Security descriptors exposed by `DfsInfo` and `ShareInfo` are copied into owned memory before their NetAPI result buffers are released.
-3. Types that retain COM references implement `IDisposable`; callers release them with `using`.
-
-### Build and publication
-
-1. `Directory.Build.props` is the single product-version source for both projects.
-2. `global.json` selects Microsoft.Testing.Platform for `dotnet test`.
-3. Pushing a lightweight tag `vX.Y.Z` on a `main` commit runs restore, Release build, tests, and pack on Windows.
-4. The workflow requires the ref to be a lightweight tag pointing at the run's commit, that commit to be an ancestor of the default branch, and the tag (without `v`) to equal the package version before NuGet Trusted Publishing obtains a short-lived credential and uploads the package.
-
-## Invariants
-
-- Extended paths support up to `MaxPathUnicode` (32,700 characters); standard and extended path forms must not be mixed incorrectly.
-- Path normalization deliberately remains stricter than `System.IO` for malformed or extended paths.
-- Recursive copy/move never uses a destination at or below its source, and reparse points selected for link copying are not traversed.
-- An emulated move deletes its source only after the destination is complete; replacement rollback must not leave the caller without either the original source or a valid destination.
-- Native handles are represented by SafeHandle-derived owners. Native or COM ownership must not be replaced with untracked raw lifetime management.
-- Managed network result objects never retain borrowed pointers into NetAPI enumeration buffers after those buffers are freed.
-- `NetworkInfo`, `NetworkConnectionInfo`, and `Shell32Info` retain COM resources and therefore remain disposable.
-- Transactional and non-transactional overloads share behavior except for the transaction boundary.
-- Default `SetAccessControl` overloads write DACL changes; overloads with `AccessControlSections` are required for owner, group, or SACL writes. `BackupFileStream` keeps its all-sections backup behavior.
-- `System.Security.Permissions` remains a direct dependency because `NativeError` exposes `System.Security.Policy.PolicyException` for `ERROR_BAD_RECOVERY_POLICY` through that package's type forwarding.
-- The library project has no fixed `PlatformTarget`; the test host is x64 because several tests exercise Windows-native behavior under that architecture.
-- Tests that need SMB shares, elevation, NTFS features, or permanent machine-state changes declare those environmental requirements. `ALPHAFS_SKIP_NETWORK_TESTS` skips only network halves, and `ALPHAFS_ENABLE_MACHINE_STATE_TESTS` is an explicit opt-in.
-- Release publication accepts only a lightweight tag `vx.y.z` on an ancestor of the default branch when `Directory.Build.props` contains the same `x.y.z`; NuGet credentials remain short-lived through Trusted Publishing.
-
-## Adopted design decisions
-
-| Decision | Reason | Trade-off |
-| --- | --- | --- |
-| Preserve System.IO-shaped facades | Existing AlphaFS callers can migrate with small namespace-level changes. | Newer `System.IO` members and return types cannot always be matched exactly. |
-| Split large types into feature-based partial files | Keeps hundreds of filesystem operations navigable without changing their public type identity. | A complete behavior trace can cross several files and shared core methods. |
-| Normalize paths before native calls | Centralizes long-path, UNC, and validation behavior across public overloads. | AlphaFS can reject malformed paths that current `System.IO` handles differently. |
-| Use P/Invoke and SafeHandle ownership | Exposes Windows-only capabilities while making native cleanup deterministic and exception-safe. | The implementation is platform-specific and requires Windows-focused tests. |
-| Stage destructive directory replacement and defer source deletion | Keeps emulated cross-volume moves recoverable when copying or replacement fails partway through. | Replacement needs temporary sibling paths and additional cleanup logic. |
-| Make COM-backed projections disposable | NativeAOT-compatible wrappers can release retained COM references predictably. | This is a breaking lifetime contract compared with archived upstream APIs. |
-| Keep the library AnyCPU and tests x64 | Consumers can load the library in x64 or Arm64 processes while native tests retain their established environment. | The local test host does not by itself validate every architecture. |
-| Use Git, the official .NET installer, and PowerShell OIDC exchange for publication | The release workflow runs without Node-based Actions and retains short-lived NuGet credentials. | SDK installation requires access to the official .NET distribution endpoints. |
-| Group dependency minor/patch updates but isolate majors | Reduces routine PR volume while keeping breaking changes independently reviewable. | Monthly grouped updates can delay individual patch adoption until the scheduled run. |
-
-## Verification boundary
-
-Required developer commands, environment-dependent test behavior, and packaging commands are maintained in [AGENTS.md](AGENTS.md). User-visible capabilities and compatibility notes are maintained in [README.md](README.md).
+ビルド、テスト、環境依存テストの扱いは [AGENTS.md](AGENTS.md) に記載する。

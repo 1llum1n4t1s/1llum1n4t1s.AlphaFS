@@ -1,55 +1,50 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code and other coding agents working in this repository.
+このリポジトリで作業するコーディングエージェント向けの指示。
 
-## Project Overview
+## 概要
 
-1llum1n4t1s.AlphaFS is a maintained fork of the archived [alphaleonis/AlphaFS](https://github.com/alphaleonis/AlphaFS) library. It is a .NET library providing extended Win32 file system functionality beyond `System.IO`, including extended-length paths (up to 32,000 chars), NTFS alternate data streams, junctions/hardlinks, transactional file operations (TxF), and SMB/DFS network access.
+1llum1n4t1s.AlphaFS は、アーカイブ済みの [alphaleonis/AlphaFS](https://github.com/alphaleonis/AlphaFS) を引き継いで保守する .NET ライブラリのフォーク。拡張長パス、NTFS 代替データストリーム、ジャンクション・ハードリンク、TxF、SMB/DFS など、`System.IO` にない Win32 ファイルシステム機能を提供する。
 
-- **Target:** .NET 11.0-windows; the library is AnyCPU, the test host is x64, and the library is NativeAOT compatible (`IsAotCompatible=true`)
-- **Language:** C# with `AllowUnsafeBlocks`
-- **NuGet Package:** `1llum1n4t1s.AlphaFS`
+- 対象は `net11.0-windows`。ライブラリは AnyCPU、テストホストは x64。
+- ライブラリは NativeAOT 互換（`IsAotCompatible=true`）を保つ。
+- NuGet パッケージは `1llum1n4t1s.AlphaFS`。版は `Directory.Build.props` の `<Version>` だけで管理し、csproj には書かない。
 
-## Build & Test Commands
+## ビルドとテスト
 
 ```bash
-# Build
 dotnet build AlphaFS.slnx
 
-# Build Release
-dotnet build AlphaFS.slnx -c Release
-
-# Run all tests
+# 全テスト
 dotnet test AlphaFS.slnx
 
-# Run a specific test by name
+# 名前で絞り込む
 dotnet test tests/AlphaFS.UnitTest/AlphaFS.UnitTest.csproj --filter "FullyQualifiedName~TestMethodName"
 
-# Pack NuGet package (outputs to artifacts/)
+# NuGet パッケージを artifacts/ に作る
 dotnet pack src/AlphaFS/AlphaFS.csproj -c Release -o artifacts
 ```
 
-Tests use **MSTest 4.x** with Microsoft.Testing.Platform (MTP); the exact package versions are defined in `tests/AlphaFS.UnitTest/AlphaFS.UnitTest.csproj`. Many tests require elevated privileges or specific NTFS/network configurations, so some may skip or fail in non-privileged environments. Treat a failure as environment-dependent only after reproducing the same failure on the base commit (for example `main`) in a separate worktree; otherwise treat it as a regression.
+テストは MSTest 4.x を Microsoft.Testing.Platform (MTP) で動かす。`--logger` など VSTest 専用の引数を渡すと、MTP はテストを1件も実行せずに終了するため使わない。
 
-Two environment variables change which tests run:
+昇格、NTFS の機能、ネットワーク構成を必要とするテストが多く、環境によっては skip や失敗になる。失敗を環境依存と扱うのは、基点のコミット（`main` など）を別の worktree に取り出し、同じ失敗を再現できた場合だけとする。再現できなければリグレッションとして扱う。
 
-| Variable | Default | Effect |
+実行されるテストは次の環境変数で変わる。どちらも `0` / `false` は未設定と同じ扱い。
+
+| 変数 | 未設定時 | 設定時 |
 |---|---|---|
-| `ALPHAFS_SKIP_NETWORK_TESTS` | unset (network tests run) | Set to any value other than `0`/`false` to make the network half of each test `Assert.Inconclusive`. Used by CI, where no SMB admin share exists. The local half still runs first, so regressions are still caught. |
-| `ALPHAFS_ENABLE_MACHINE_STATE_TESTS` | unset (test is skipped) | Opt-in for tests that permanently modify machine state. Currently gates `AlphaFS_DirectoryInfo_MoveTo_DelayUntilReboot_Local_Success`, which writes to `HKLM` (`PendingFileRenameOperations`). Leave unset unless you intend that change. |
+| `ALPHAFS_SKIP_NETWORK_TESTS` | 管理共有へ到達できればネットワーク側も検証する | ネットワーク側を `Assert.Inconclusive` にする。ローカル側は先に実行されるため、リグレッションは検知できる。SMB 管理共有のない CI で使う |
+| `ALPHAFS_ENABLE_MACHINE_STATE_TESTS` | 対象のテストを skip する | マシンの状態を恒久的に変えるテストを実行する。現在の対象は `HKLM` の `PendingFileRenameOperations` へ書き込む `AlphaFS_DirectoryInfo_MoveTo_DelayUntilReboot_Local_Success`。取り消せないため、その変更を意図する場合だけ設定する |
 
-Note that elevation is **not** an opt-out: tests guarded by `RequireElevation` skip only in *non*-elevated processes. GitHub runners are elevated, so those tests run in CI even when they are skipped on a local non-elevated shell.
+`RequireElevation` で守られたテストは、非昇格のプロセスでだけ skip される。GitHub のランナーは昇格しているため、手元の非昇格シェルで skip されたテストも CI では実行される。
 
-## Architecture
+## 設計
 
-The current component boundaries, operation flows, invariants, and design decisions are maintained in [DESIGN.md](DESIGN.md). Read it before changing public filesystem APIs, path normalization, native/COM resource lifetime, transactional operations, or release boundaries.
+公開ファイルシステム API、パスの正規化、ネイティブ・COM 資源の寿命、トランザクション操作、配信の境界を変える前に [DESIGN.md](DESIGN.md) を読む。構成と、守るべき不変条件をまとめている。
 
-## Breaking Changes from Upstream
-
-This fork modernized COM interop for NativeAOT. Key API changes:
-1. `NetworkConnectionInfo.NetworkInfo` property → `GetNetworkInfo()` method
-2. `NetworkInfo`, `NetworkConnectionInfo`, `Shell32Info` now implement `IDisposable` — use `using` statements (full list including `Shell32Info` is in [README.md §"Breaking Changes from Upstream"](README.md))
+上流から変わった公開 API は [README.md の Breaking Changes](README.md#breaking-changes-from-upstream-alphaleonisalphafs) が正本。特に `NetworkInfo`、`NetworkConnectionInfo`、`Shell32Info` は `IDisposable` なので、使うコードでは `using` で解放する。
 
 ## CI/CD
 
-NuGet publishing is triggered by pushing a lightweight tag `vX.Y.Z` on a `main` commit (no release branch, no GitHub Release) via `.github/workflows/publish.yml`. The workflow restores, builds, tests, packs, obtains a short-lived credential through NuGet.org Trusted Publishing, and pushes the package. Do not create or store a long-lived NuGet API key.
+- `.github/workflows/publish.yml`: `main` のコミットに付けた軽量タグ `vX.Y.Z` の push で NuGet へ公開する。release ブランチと GitHub Release は使わない。認証は NuGet.org の Trusted Publishing が発行する短期資格情報で行うため、長期の NuGet API キーを作成・保存しない。
+- `.github/workflows/dependency-validation.yml`: `main` への push と Dependabot の PR を検証する。Dependabot の自動マージはこの結果を条件にする。
